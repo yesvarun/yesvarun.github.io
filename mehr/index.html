@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#2a0f1f">
+<title>Mehr · ਮਿਹਰ · मेहर</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Mehr","short_name":"Mehr","start_url":".","display":"standalone","background_color":"%232a0f1f","theme_color":"%232a0f1f"}'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Poppins:wght@400;500;600&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#3b1430;--bg2:#120812;--gold:#e9b85c;--rose:#e85d7a;--ink:#fff3e6;--muted:#d9b9c4;--glass:rgba(30,10,24,.62)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Poppins,"Noto Sans Devanagari","Noto Sans Gurmukhi",sans-serif;color:var(--ink);
+background:radial-gradient(120% 70% at 50% 18%,#7a2a4a 0%,var(--bg1) 38%,var(--bg2) 100%)}
+#stage{position:fixed;inset:0;display:block}
+#bokeh{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,200,120,.35),rgba(255,200,120,0) 70%);animation:float 14s linear infinite}
+@keyframes float{from{transform:translateY(20px)}to{transform:translateY(-40px)}}
+header{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px;display:flex;align-items:center;gap:10px;z-index:5}
+.title{font-family:"Yatra One",cursive;font-size:22px;color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.5);flex:1;line-height:1.1}
+.title small{display:block;font-family:Poppins;font-size:11px;color:var(--muted);letter-spacing:.06em}
+.chip{font-size:12px;padding:5px 10px;border-radius:20px;background:var(--glass);border:1px solid rgba(233,184,92,.35);white-space:nowrap}
+.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(233,184,92,.35);background:var(--glass);color:var(--ink);font-size:18px;display:grid;place-items:center}
+#panel{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:0 10px calc(env(safe-area-inset-bottom) + 10px);
+background:linear-gradient(to top,rgba(18,8,18,.95) 55%,rgba(18,8,18,0));pointer-events:none}
+#log{max-height:30vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:30px 2px 8px;pointer-events:auto;scrollbar-width:none;
+-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30px)}
+#log::-webkit-scrollbar{display:none}
+.msg{max-width:84%;padding:8px 12px;border-radius:16px;font-size:15px;line-height:1.45;word-wrap:break-word}
+.me{align-self:flex-end;background:#5b2140;border-bottom-right-radius:4px}
+.her{align-self:flex-start;background:var(--glass);border:1px solid rgba(233,184,92,.25);border-bottom-left-radius:4px}
+.her .tag{display:block;font-size:10px;color:var(--gold);opacity:.8;margin-bottom:2px;letter-spacing:.05em}
+.sys{align-self:center;font-size:12px;color:var(--muted);text-align:center;max-width:92%}
+#bar{display:flex;gap:8px;align-items:center;pointer-events:auto}
+#langs{display:flex;background:var(--glass);border-radius:22px;border:1px solid rgba(233,184,92,.3);overflow:hidden}
+#langs button{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;padding:9px 9px;min-width:38px}
+#langs button.on{background:var(--gold);color:#2a0f1f;font-weight:600}
+#txt{flex:1;min-width:0;border-radius:22px;border:1px solid rgba(233,184,92,.35);background:rgba(0,0,0,.35);color:var(--ink);font:inherit;font-size:15px;padding:10px 14px;outline:none}
+#mic,#send{width:44px;height:44px;flex:none;border-radius:50%;border:0;font-size:19px;display:grid;place-items:center;color:#2a0f1f;background:var(--gold)}
+#mic.rec{background:var(--rose);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(232,93,122,.25)}}
+#cover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(18,8,18,.55);backdrop-filter:blur(3px)}
+#cover button{font-family:"Yatra One",cursive;font-size:22px;padding:14px 26px;border-radius:30px;border:1px solid var(--gold);background:rgba(42,15,31,.85);color:var(--gold)}
+#cover p{margin:10px 0 0;color:var(--muted);font-size:13px;text-align:center}
+dialog{border:1px solid rgba(233,184,92,.4);border-radius:18px;background:#1f0c19;color:var(--ink);width:min(92vw,420px);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h3{margin:0 0 12px;font-family:"Yatra One";color:var(--gold);font-weight:400}
+dialog label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+dialog input,dialog select{width:100%;padding:9px 10px;border-radius:10px;border:1px solid rgba(233,184,92,.3);background:#120812;color:var(--ink);font:inherit;font-size:14px}
+dialog .row{display:flex;gap:8px;margin-top:14px}
+dialog .row button{flex:1;padding:10px;border-radius:12px;border:0;font:inherit;font-weight:600}
+.pri{background:var(--gold);color:#2a0f1f}.sec{background:#3a1a2e;color:var(--ink)}
+.check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}.check input{width:auto}
+#faces{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#faces button{padding:9px 4px;border-radius:10px;border:1px solid rgba(233,184,92,.25);background:#2a1022;color:var(--ink);font:inherit;font-size:12px}
+.note{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.4}
+</style>
+</head>
+<body>
+<div id="bokeh"></div>
+<canvas id="stage"></canvas>
+
+<header>
+  <div class="title">Mehr <small>ਮਿਹਰ · मेहर · your trilingual friend</small></div>
+  <span class="chip" id="mood">● neutral</span>
+  <button class="iconbtn" id="facesBtn" title="Expressions">🎭</button>
+  <button class="iconbtn" id="setBtn" title="Settings">⚙</button>
+</header>
+
+<div id="panel">
+  <div id="log"></div>
+  <div id="bar">
+    <div id="langs">
+      <button data-l="en" class="on">EN</button><button data-l="hi">हिं</button><button data-l="pa">ਪੰ</button>
+    </div>
+    <input id="txt" placeholder="Say something…" autocomplete="off" enterkeyhint="send">
+    <button id="mic" title="Speak">🎤</button>
+    <button id="send" title="Send">➤</button>
+  </div>
+</div>
+
+<div id="cover"><div style="text-align:center"><button id="start">Meet Mehr ✨</button><p>Tap to start — voice needs a tap first</p></div></div>
+
+<dialog id="settings">
+  <h3>Settings</h3>
+  <label>Gemini API key (stored only on this phone)</label>
+  <input id="sKey" type="password" placeholder="AIza…">
+  <label>Model</label>
+  <input id="sModel" list="models">
+  <datalist id="models"><option value="gemini-3.5-flash-lite"><option value="gemini-3.6-flash"><option value="gemini-3.8-flash"></datalist>
+  <label>Your name (optional)</label>
+  <input id="sName" placeholder="So Mehr can call you by name">
+  <div class="check"><input type="checkbox" id="sVoice"> <span>Speak replies aloud</span></div>
+  <div class="check"><input type="checkbox" id="sAuto"> <span>Auto-send when I stop talking</span></div>
+  <label>Voice pitch</label>
+  <input id="sPitch" type="range" min="0.8" max="1.4" step="0.05">
+  <p class="note" id="voiceInfo"></p>
+  <div class="row"><button class="sec" id="sClear">Clear chat</button><button class="pri" id="sSave">Save</button></div>
+</dialog>
+
+<dialog id="facesDlg">
+  <h3>Expressions</h3>
+  <div id="faces"></div>
+  <div class="row"><button class="sec" onclick="facesDlg.close()">Close</button></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+'use strict';
+/* ---------------- bokeh background ---------------- */
+const bk = document.getElementById('bokeh');
+for (let i = 0; i < 14; i++) {
+  const d = document.createElement('i'), s = 40 + Math.random() * 120;
+  Object.assign(d.style, {width: s + 'px', height: s + 'px', left: Math.random() * 100 + '%', top: Math.random() * 60 + '%',
+    animationDuration: (10 + Math.random() * 12) + 's', animationDirection: Math.random() < .5 ? 'alternate' : 'alternate-reverse', opacity: .3 + Math.random() * .5});
+  bk.appendChild(d);
+}
+
+/* ---------------- expressions ----------------
+   Expression set modelled on the emotional range of the reference clip
+   (disbelief, embarrassment, resentment, fear, suppressed rage, heartbreak, smug satisfaction…)
+   plus conversational states. */
+const BASE = {browY:0,browIn:0,browAsym:0,lid:1,lidLow:0,smile:0,open:0,width:1,smirk:0,pout:0,blush:0,tilt:0,pitch:0,yaw:0,gx:0,gy:0,wink:0,tear:0};
+const EX = {
+  neutral:{},
+  listening:{browY:.2,smile:.2,tilt:.12,pitch:.03},
+  happy:{browY:.15,lid:.85,lidLow:.35,smile:.75,open:.12,width:1.08,blush:.35,tilt:.06},
+  laugh:{browY:.3,browIn:.1,lid:.3,lidLow:.6,smile:1,open:.75,width:1.15,blush:.5,pitch:-.18,tilt:.1},
+  excited:{browY:.7,lid:1.18,smile:.9,open:.5,width:1.15,blush:.4,pitch:-.06},
+  shy:{browY:.1,browIn:.35,lid:.55,lidLow:.2,smile:.45,width:.9,blush:1,tilt:.28,pitch:.2,yaw:.28,gx:.5,gy:-.45},
+  tender:{browY:.15,browIn:.4,lid:.72,lidLow:.2,smile:.5,blush:.5,tilt:.18,pitch:.05},
+  playful:{browY:.25,browAsym:.45,lid:.9,smile:.6,smirk:.5,open:.05,blush:.3,tilt:.14,wink:1},
+  smug:{browY:.1,browAsym:.35,lid:.6,lidLow:.25,smile:.4,smirk:.85,pitch:-.12,tilt:-.1},
+  surprised:{browY:.95,browIn:.2,lid:1.3,open:.65,width:.8,pout:.5,pitch:-.08},
+  disbelief:{browY:.5,browAsym:.7,lid:1.05,smile:-.1,open:.3,width:.85,smirk:.3,tilt:-.14,pitch:.06},
+  confused:{browY:.3,browAsym:.9,browIn:.3,lid:.95,smile:-.15,smirk:-.4,pout:.2,tilt:.22,gx:.3},
+  thinking:{browY:.2,browAsym:.5,lid:.85,smile:.05,smirk:.3,pout:.25,gx:-.55,gy:.6,tilt:.1,yaw:-.12},
+  sad:{browY:-.1,browIn:.85,lid:.7,lidLow:.1,smile:-.6,width:.9,pitch:.16,gy:-.35},
+  heartbreak:{browIn:1,lid:.55,smile:-.8,open:.15,pout:.3,pitch:.2,gy:-.3,tear:1,tilt:-.08},
+  fear:{browY:.75,browIn:.95,lid:1.3,smile:-.3,open:.4,width:1.15,pitch:.05,yaw:.12},
+  angry:{browY:-.5,browIn:-1,lid:.85,lidLow:.35,smile:-.35,open:.1,width:.95,pitch:.12,gy:.1,blush:.15},
+  resentment:{browY:-.3,browIn:-.55,browAsym:.3,lid:.7,lidLow:.3,smile:-.25,smirk:-.45,yaw:-.22,gx:.45,tilt:-.07},
+  suppressed_rage:{browY:-.6,browIn:-1,lid:.95,lidLow:.45,smile:-.1,width:.8,pout:-.6,blush:.45,pitch:.14}
+};
+const EMOTIONS = Object.keys(EX).filter(k => k !== 'listening');
+const P = {...BASE}, T = {...BASE};
+let currentEmotion = 'neutral';
+function setEmotion(name, intensity = 1) {
+  if (!EX[name]) name = 'neutral';
+  currentEmotion = name;
+  const e = EX[name];
+  for (const k in BASE) T[k] = BASE[k] + ((e[k] ?? BASE[k]) - BASE[k]) * intensity;
+  document.getElementById('mood').textContent = '● ' + name.replace('_', ' ');
+}
+
+/* ---------------- three.js scene ---------------- */
+const canvas = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, 1, .1, 100);
+
+scene.add(new THREE.HemisphereLight(0xffe7d6, 0x3b1430, .75));
+const key = new THREE.DirectionalLight(0xfff1e0, .95); key.position.set(2.5, 3, 5); scene.add(key);
+const rim = new THREE.DirectionalLight(0xff7aa8, .6); rim.position.set(-4, 2, -3); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xffc48a, .3); fill.position.set(-3, -1, 4); scene.add(fill);
+
+const M = (c, r = .55, m = 0, extra = {}) => new THREE.MeshStandardMaterial({color:c, roughness:r, metalness:m, ...extra});
+const skin = M(0xc68863, .62), skinDark = M(0xb57552, .65), hairM = M(0x160c0a, .42, .05),
+      gold = M(0xe2b048, .28, .85), white = M(0xfbf7f2, .35), saree = M(0xc2185b, .5), sareeB = M(0x8e0f43, .55),
+      blouse = M(0x6a0d38, .55), flower = M(0xfffbf0, .7); void flower;
+
+const root = new THREE.Group(); scene.add(root);
+const headG = new THREE.Group(); root.add(headG);              // rotates for head motion
+const HS = new THREE.Vector3(.82, 1.08, .92);                    // head ellipsoid scale
+
+const head = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), skin); head.scale.copy(HS); headG.add(head);
+// chin + cheeks soften the egg
+const chin = new THREE.Mesh(new THREE.SphereGeometry(.34, 32, 24), skin); chin.position.set(0, -.88, .45); chin.scale.set(1, .8, .9); headG.add(chin);
+
+/* face paint layer (brows, lips, blush, bindi, tears) on a sphere patch */
+const W = Math.PI * .62, T0 = Math.PI * .28, TL = Math.PI * .5, C = 1024;
+const fc = document.createElement('canvas'); fc.width = fc.height = C;
+const fx = fc.getContext('2d');
+const faceTex = new THREE.CanvasTexture(fc); faceTex.encoding = THREE.sRGBEncoding; faceTex.anisotropy = 4;
+const shell = new THREE.Mesh(new THREE.SphereGeometry(1.012, 64, 48, Math.PI / 2 - W / 2, W, T0, TL),
+  new THREE.MeshStandardMaterial({map:faceTex, transparent:true, depthWrite:false, roughness:.5, polygonOffset:true, polygonOffsetFactor:-2}));
+head.add(shell);
+// the chin/cheek blobs protrude past the head sphere: push paint layer a bit forward where needed
+shell.renderOrder = 2;
+const uv = (a, y) => [(a + W / 2) / W * C, (Math.acos(Math.max(-1, Math.min(1, y))) - T0) / TL * C];
+// point on head surface (local to headG) for horizontal angle a, height y, inset k
+const surf = (a, y, k = 1) => { const st = Math.sqrt(1 - y * y); return new THREE.Vector3(Math.sin(a) * st * HS.x * k, y * HS.y * k, Math.cos(a) * st * HS.z * k); };
+
+/* nose */
+const nose = new THREE.Group(); nose.position.copy(surf(0, -.18, .97)); headG.add(nose);
+const bridge = new THREE.Mesh(new THREE.SphereGeometry(.07, 24, 16), skin); bridge.scale.set(1, 2.6, 1.1); bridge.position.set(0, .1, .04); nose.add(bridge);
+const tip = new THREE.Mesh(new THREE.SphereGeometry(.085, 24, 16), skin); tip.position.set(0, -.07, .1); nose.add(tip);
+for (const s of [-1, 1]) { const n = new THREE.Mesh(new THREE.SphereGeometry(.06, 20, 14), skinDark); n.position.set(s * .07, -.1, .05); nose.add(n); }
+const pin = new THREE.Mesh(new THREE.SphereGeometry(.016, 12, 10), gold); pin.position.set(.105, -.08, .09); nose.add(pin);
+
+/* eyes */
+// polar texture: top of canvas = centre of the iris cap, bottom = rim
+function irisTexture() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 128);
+  gr.addColorStop(0, '#040101'); gr.addColorStop(.36, '#060201'); gr.addColorStop(.4, '#2a1206');
+  gr.addColorStop(.6, '#6a3414'); gr.addColorStop(.85, '#3e1c0a'); gr.addColorStop(.93, '#160803'); gr.addColorStop(1, '#2b1a14');
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 128);
+  g.strokeStyle = 'rgba(170,100,45,.35)'; g.lineWidth = 1.5;
+  for (let i = 0; i < 70; i++) { const x = Math.random() * 256; g.beginPath(); g.moveTo(x, 52); g.lineTo(x + (Math.random() - .5) * 6, 112); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+}
+const irisMat = new THREE.MeshStandardMaterial({map:irisTexture(), roughness:.12});
+const glint = new THREE.MeshBasicMaterial({color:0xffffff});
+const kajal = M(0x0a0505, .6);
+const ER = .125;
+const eyes = [];
+for (const s of [-1, 1]) {
+  const socket = new THREE.Group();
+  socket.position.copy(surf(s * .36, .12, .9)); socket.rotation.y = s * .22; headG.add(socket);
+  const ball = new THREE.Group(); socket.add(ball);
+  ball.add(new THREE.Mesh(new THREE.SphereGeometry(ER, 32, 24), white));
+  const iris = new THREE.Mesh(new THREE.SphereGeometry(ER * 1.006, 40, 16, 0, Math.PI * 2, 0, .66), irisMat); iris.rotation.x = Math.PI / 2;
+  ball.add(iris);
+  const g1 = new THREE.Mesh(new THREE.SphereGeometry(.017, 10, 8), glint); g1.position.set(-.035, .04, ER * .98); socket.add(g1);
+  const g2 = new THREE.Mesh(new THREE.SphereGeometry(.007, 8, 6), glint); g2.position.set(.03, -.03, ER * 1.0); socket.add(g2);
+  // upper lid: top hemisphere, rotate on x to open/close
+  const up = new THREE.Group(); socket.add(up);
+  up.add(new THREE.Mesh(new THREE.SphereGeometry(ER * 1.08, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), skin));
+  const line = new THREE.Mesh(new THREE.TorusGeometry(ER * 1.08, .013, 8, 40, Math.PI), kajal); line.rotation.x = Math.PI / 2; up.add(line);
+  const wing = new THREE.Mesh(new THREE.ConeGeometry(.012, .07, 8), kajal);
+  wing.position.set(s * ER * 1.08, .006, .0); wing.rotation.z = s * -1.1; up.add(wing);
+  // lashes: thin dark fan along front of lid edge
+  for (let i = 0; i < 9; i++) { const a = .25 + i / 8 * (Math.PI - .5); const l = new THREE.Mesh(new THREE.CylinderGeometry(.003, .0015, .045, 4), kajal);
+    l.position.set(Math.cos(a) * ER * 1.1, .012, Math.sin(a) * ER * 1.1); l.rotation.set(Math.sin(a) * .9, 0, -Math.cos(a) * .9); up.add(l); }
+  const low = new THREE.Group(); socket.add(low);
+  low.add(new THREE.Mesh(new THREE.SphereGeometry(ER * 1.06, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), skin));
+  const ll = new THREE.Mesh(new THREE.TorusGeometry(ER * 1.06, .007, 6, 40, Math.PI), kajal); ll.rotation.x = Math.PI / 2; low.add(ll);
+  eyes.push({s, socket, ball, up, low});
+}
+
+/* ears + jhumkas */
+const jhumkas = [];
+for (const s of [-1, 1]) {
+  const ear = new THREE.Mesh(new THREE.SphereGeometry(.13, 20, 16), skin); ear.scale.set(.45, 1, .7);
+  ear.position.set(s * .79, -.02, .05); headG.add(ear);
+  const j = new THREE.Group(); j.position.set(s * .84, -.15, .09); headG.add(j);
+  const stud = new THREE.Mesh(new THREE.SphereGeometry(.028, 12, 10), gold); j.add(stud);
+  const chain = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .08, 6), gold); chain.position.y = -.05; j.add(chain);
+  const bell = new THREE.Mesh(new THREE.ConeGeometry(.07, .11, 20, 1, true), new THREE.MeshStandardMaterial({color:0xe2b048, roughness:.28, metalness:.85, side:THREE.DoubleSide}));
+  bell.position.y = -.14; j.add(bell);
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; const b = new THREE.Mesh(new THREE.SphereGeometry(.011, 8, 6), white); b.position.set(Math.cos(a) * .07, -.2, Math.sin(a) * .07); j.add(b); }
+  jhumkas.push({j, v:0, a:0});
+}
+
+/* hair */
+const cap = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 32, 0, Math.PI * 2, 0, 1.40), hairM);
+cap.scale.set(HS.x * 1.07, HS.y * 1.05, HS.z * 1.07); cap.rotation.x = -.474; cap.position.set(0, .02, -.02); headG.add(cap);
+// soft centre parting: two lobes
+for (const s of [-1, 1]) { const lobe = new THREE.Mesh(new THREE.SphereGeometry(.5, 32, 20), hairM); lobe.scale.set(.85, .45, 1.2); lobe.position.set(s * .3, .78, .12); lobe.rotation.z = s * .5; headG.add(lobe); }
+const back = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), hairM); back.scale.set(.98, 1.45, .62); back.position.set(0, -.55, -.42); headG.add(back);
+for (const s of [-1, 1]) {
+  const side = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), hairM); side.scale.set(.2, .95, .42);
+  side.position.set(s * .8, -.25, -.4); side.rotation.z = s * .08; headG.add(side);
+}
+// a rose tucked above the right ear
+const rose = new THREE.Group(); rose.position.set(.72, .42, -.05); headG.add(rose);
+for (let i = 0; i < 7; i++) { const pt = new THREE.Mesh(new THREE.SphereGeometry(.07 - i * .006, 12, 10), M(i % 2 ? 0xb3123c : 0xd01a4a, .6));
+  pt.position.set(Math.cos(i * 2.4) * .04, Math.sin(i * 2.4) * .04, i * .008); pt.scale.set(1, 1, .5); rose.add(pt); }
+
+/* body */
+const body = new THREE.Group(); root.add(body);
+const neck = new THREE.Mesh(new THREE.CylinderGeometry(.27, .32, .9, 32), skin); neck.position.y = -1.3; body.add(neck);
+const chest = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), blouse); chest.scale.set(1.6, .8, .72); chest.position.y = -2.3; body.add(chest);
+const collar = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), skin); collar.scale.set(.8, .5, .5); collar.position.set(0, -1.62, 0); body.add(collar);
+const trim = new THREE.Mesh(new THREE.TorusGeometry(1, .03, 8, 64), gold); trim.scale.set(1.08, 1, .62); trim.rotation.x = Math.PI / 2 - .12; trim.position.set(0, -1.66, 0); body.add(trim);
+const pallu = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), saree); pallu.scale.set(.42, 1.0, .4); pallu.position.set(1.05, -2.1, .12); pallu.rotation.z = -.22; body.add(pallu);
+const palluB = new THREE.Mesh(new THREE.TorusGeometry(1, .025, 6, 48, Math.PI), gold); palluB.scale.set(.42, 1.0, .4); palluB.rotation.set(0, Math.PI / 2 - .5, Math.PI / 2); palluB.position.set(1.05, -2.1, .12); body.add(palluB);
+const neckl = new THREE.Mesh(new THREE.TorusGeometry(.33, .022, 10, 48, Math.PI), gold); neckl.rotation.x = Math.PI / 2 + .55; neckl.position.set(0, -1.64, .2); body.add(neckl);
+const pend = new THREE.Mesh(new THREE.SphereGeometry(.045, 16, 12), M(0xc0143c, .2, .3)); pend.position.set(0, -1.87, .5); body.add(pend);
+
+/* ---------------- face paint drawing ---------------- */
+function drawFace(speakOpen) {
+  fx.clearRect(0, 0, C, C);
+  // blush
+  if (P.blush > .02) for (const s of [-1, 1]) {
+    const [x, y] = uv(s * .5, -.22); const g = fx.createRadialGradient(x, y, 5, x, y, 120);
+    g.addColorStop(0, `rgba(230,70,90,${.42 * P.blush})`); g.addColorStop(1, 'rgba(230,70,90,0)'); fx.fillStyle = g; fx.fillRect(x - 130, y - 130, 260, 260);
+  }
+  // brows
+  for (const s of [-1, 1]) {
+    const asym = s > 0 ? P.browAsym : -P.browAsym * .3;
+    const lift = (P.browY + asym) * .065;
+    const inner = uv(s * .14, .34 + lift + P.browIn * .045 - .01);
+    const mid = uv(s * .33, .405 + lift + P.browIn * .012);
+    const outer = uv(s * .53, .335 + lift - P.browIn * .02);
+    fx.fillStyle = '#1a0d0a';
+    fx.beginPath();
+    fx.moveTo(inner[0], inner[1] - 9);
+    fx.quadraticCurveTo(mid[0], mid[1] - 14, outer[0], outer[1]);
+    fx.quadraticCurveTo(mid[0], mid[1] + 2, inner[0], inner[1] + 9);
+    fx.closePath(); fx.fill();
+  }
+  // bindi
+  { const [x, y] = uv(0, .33 + P.browY * .02); fx.fillStyle = '#b0102c'; fx.beginPath(); fx.arc(x, y, 10, 0, 7); fx.fill();
+    fx.fillStyle = '#f3c66a'; fx.beginPath(); fx.arc(x, y - 20, 3.5, 0, 7); fx.fill(); }
+  // tear
+  if (P.tear > .05) for (const s of [-1, 1]) {
+    const [x, y] = uv(s * .4, .0); const len = 80 * P.tear;
+    const g = fx.createLinearGradient(x, y, x, y + len); g.addColorStop(0, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,.1)');
+    fx.strokeStyle = g; fx.lineWidth = 7; fx.lineCap = 'round'; fx.beginPath(); fx.moveTo(x, y); fx.quadraticCurveTo(x + s * 6, y + len * .5, x + s * 2, y + len); fx.stroke();
+  }
+  // mouth
+  const [cx, cy] = uv(0, -.52);
+  const k = 2.2, w = 56 * k * P.width * (1 - Math.max(0, P.pout) * .18);
+  const sm = P.smile, o = Math.min(1, P.open + speakOpen) * 34 * k;
+  const thick = 1 + Math.max(0, P.pout) * .45 + Math.min(0, P.pout) * .55;
+  const yL = -sm * 13 * k + P.smirk * 7 * k, yR = -sm * 13 * k - P.smirk * 7 * k;
+  const xL = cx - w, xR = cx + w;
+  const upOuter = -11 * k * thick, upInner = -1 * k - o * .22, loInner = 1 * k + o * .78, loOuter = loInner + 12 * k * thick - o * .05;
+  const sag = sm * 7 * k; // smile pulls the inner line into a curve
+  fx.save(); fx.translate(0, cy);
+  // interior
+  if (o > 2) {
+    fx.fillStyle = '#3a0b14';
+    fx.beginPath(); fx.moveTo(xL, yL);
+    fx.bezierCurveTo(cx - w * .5, upInner + sag * .4 + yL * .3, cx + w * .5, upInner + sag * .4 + yR * .3, xR, yR);
+    fx.bezierCurveTo(cx + w * .5, loInner + sag * .7, cx - w * .5, loInner + sag * .7, xL, yL); fx.fill();
+    // teeth
+    fx.save(); fx.clip();
+    fx.fillStyle = '#f6efe6'; fx.beginPath(); fx.ellipse(cx, upInner + sag * .35 + 4, w * .62, Math.min(16 * k, o * .35 + 6), 0, 0, Math.PI); fx.fill();
+    fx.fillStyle = '#8a2232'; fx.beginPath(); fx.ellipse(cx, loInner + sag * .5, w * .45, o * .25 + 2, 0, Math.PI, 0); fx.fill();
+    fx.restore();
+  }
+  const lipG = fx.createLinearGradient(0, upOuter - 10, 0, loOuter + 10);
+  lipG.addColorStop(0, '#8f1d33'); lipG.addColorStop(.5, '#a8283f'); lipG.addColorStop(1, '#b4384d');
+  fx.fillStyle = lipG;
+  // upper lip
+  fx.beginPath(); fx.moveTo(xL, yL);
+  fx.bezierCurveTo(cx - w * .7, upOuter * .4 + yL * .6, cx - w * .45, upOuter, cx - w * .22, upOuter);
+  fx.quadraticCurveTo(cx - w * .08, upOuter, cx, upOuter + 4 * k);
+  fx.quadraticCurveTo(cx + w * .08, upOuter, cx + w * .22, upOuter);
+  fx.bezierCurveTo(cx + w * .45, upOuter, cx + w * .7, upOuter * .4 + yR * .6, xR, yR);
+  fx.bezierCurveTo(cx + w * .5, upInner + sag * .4 + yR * .3, cx - w * .5, upInner + sag * .4 + yL * .3, xL, yL);
+  fx.fill();
+  // lower lip
+  fx.beginPath(); fx.moveTo(xL, yL);
+  fx.bezierCurveTo(cx - w * .5, loInner + sag * .7, cx + w * .5, loInner + sag * .7, xR, yR);
+  fx.bezierCurveTo(cx + w * .65, loOuter + sag * .4 + yR * .3, cx - w * .65, loOuter + sag * .4 + yL * .3, xL, yL);
+  fx.fill();
+  // gloss
+  fx.fillStyle = 'rgba(255,220,225,.28)'; fx.beginPath(); fx.ellipse(cx + w * .1, loInner + sag * .6 + 6 * k, w * .25, 3.5 * k, 0, 0, 7); fx.fill();
+  // corner shadows
+  fx.fillStyle = 'rgba(90,30,20,.35)'; for (const [x, y] of [[xL, yL], [xR, yR]]) { fx.beginPath(); fx.arc(x, y, 4, 0, 7); fx.fill(); }
+  fx.restore();
+  faceTex.needsUpdate = true;
+}
+
+/* ---------------- animation loop ---------------- */
+let speaking = false, speakT = 0, mouthPulse = 0, nextBlink = 2, blinkT = -1, sacT = 0, sac = {x:0, y:0};
+const clock = new THREE.Clock();
+function resize() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+  const portrait = w / h < .9;
+  camera.fov = portrait ? 34 : 30;
+  camera.position.set(0, -.4, portrait ? 7.4 : 6.6);
+  camera.lookAt(0, portrait ? -.74 : -.45, 0);
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+let lastDraw = '';
+function tick() {
+  requestAnimationFrame(tick);
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  const ease = 1 - Math.pow(.0015, dt);
+  for (const k in P) P[k] += (T[k] - P[k]) * ease;
+
+  // speech mouth: syllable-like oscillation
+  let so = 0;
+  if (speaking) { speakT += dt; mouthPulse *= Math.pow(.02, dt);
+    so = (.18 + .22 * Math.abs(Math.sin(speakT * 11.5)) * (.6 + .4 * Math.sin(speakT * 3.1)) + mouthPulse * .25) * (P.open > .5 ? .4 : 1); }
+
+  // blinking
+  nextBlink -= dt; if (nextBlink <= 0 && blinkT < 0) { blinkT = 0; nextBlink = 2 + Math.random() * 4; }
+  let blink = 0; if (blinkT >= 0) { blinkT += dt; blink = Math.sin(Math.min(1, blinkT / .16) * Math.PI); if (blinkT > .16) blinkT = -1; }
+
+  // micro saccades
+  sacT -= dt; if (sacT <= 0) { sacT = .6 + Math.random() * 2.2; sac = {x:(Math.random() - .5) * .12, y:(Math.random() - .5) * .08}; }
+
+  for (const e of eyes) {
+    const winkClose = e.s > 0 ? P.wink : 0;
+    const open = Math.max(0, P.lid * (1 - blink) * (1 - winkClose));
+    e.up.rotation.x = open <= 1 ? 1.45 + (-0.5 - 1.45) * open : -0.5 - (open - 1) * 1.3;
+    e.up.rotation.x += Math.max(0, -(P.gy + sac.y)) * .25; // lid follows downward gaze
+    e.low.rotation.x = .6 - P.lidLow * .55 - winkClose * .25;
+    e.ball.rotation.y = (P.gx + sac.x) * .38;
+    e.ball.rotation.x = -(P.gy + sac.y) * .3;
+  }
+  // head + breathing
+  headG.rotation.x = P.pitch * .55 + Math.sin(t * .7) * .02 + (speaking ? Math.sin(speakT * 2.3) * .025 : 0);
+  headG.rotation.y = P.yaw * .6 + Math.sin(t * .37) * .04;
+  headG.rotation.z = P.tilt * .5 + Math.sin(t * .5) * .015;
+  root.position.y = Math.sin(t * 1.4) * .012;
+  body.scale.y = 1 + Math.sin(t * 1.4) * .006;
+  // jhumka swing (pendulum driven by head roll)
+  for (const j of jhumkas) { const target = -headG.rotation.z * 1.2; j.v += (target - j.a) * 30 * dt; j.v *= Math.pow(.15, dt); j.a += j.v * dt; j.j.rotation.z = j.a; j.j.rotation.x = -headG.rotation.x * .8; }
+
+  const sig = [P.browY, P.browIn, P.browAsym, P.smile, P.open, P.width, P.smirk, P.pout, P.blush, P.tear, so].map(v => v.toFixed(3)).join();
+  if (sig !== lastDraw) { drawFace(so); lastDraw = sig; }
+  renderer.render(scene, camera);
+}
+setEmotion('neutral'); drawFace(0); tick();
+
+/* ---------------- settings ---------------- */
+const LS = k => localStorage.getItem('mehr_' + k), SS = (k, v) => localStorage.setItem('mehr_' + k, v);
+const cfg = {
+  key: LS('key') || '', model: LS('model') || 'gemini-3.5-flash-lite', name: LS('name') || '',
+  voice: LS('voice') !== '0', auto: LS('auto') !== '0', pitch: +(LS('pitch') || 1.12), lang: LS('lang') || 'en'
+};
+let history = []; try { history = JSON.parse(LS('hist') || '[]'); } catch (e) {}
+const $ = id => document.getElementById(id);
+function openSettings() {
+  $('sKey').value = cfg.key; $('sModel').value = cfg.model; $('sName').value = cfg.name;
+  $('sVoice').checked = cfg.voice; $('sAuto').checked = cfg.auto; $('sPitch').value = cfg.pitch;
+  const vs = speechSynthesis.getVoices();
+  const has = l => vs.some(v => v.lang.toLowerCase().replace('_', '-').startsWith(l));
+  $('voiceInfo').textContent = `Voices on this phone — English(IN): ${has('en-in') ? '✓' : '✗'}  Hindi: ${has('hi') ? '✓' : '✗'}  Punjabi: ${has('pa') ? '✓' : '✗'}. ` +
+    (has('pa') ? '' : 'For spoken Punjabi, install the Punjabi voice in Android Settings → Text-to-speech → Google → Install voice data.');
+  $('settings').showModal();
+}
+$('setBtn').onclick = openSettings;
+$('sSave').onclick = () => {
+  cfg.key = $('sKey').value.trim(); cfg.model = $('sModel').value.trim() || 'gemini-3.5-flash-lite'; cfg.name = $('sName').value.trim();
+  cfg.voice = $('sVoice').checked; cfg.auto = $('sAuto').checked; cfg.pitch = +$('sPitch').value;
+  SS('key', cfg.key); SS('model', cfg.model); SS('name', cfg.name); SS('voice', cfg.voice ? 1 : 0); SS('auto', cfg.auto ? 1 : 0); SS('pitch', cfg.pitch);
+  $('settings').close();
+};
+$('sClear').onclick = () => { history = []; SS('hist', '[]'); $('log').innerHTML = ''; $('settings').close(); };
+
+// expression tester
+const fg = $('faces');
+for (const e of EMOTIONS) { const b = document.createElement('button'); b.textContent = e.replace('_', ' '); b.onclick = () => { setEmotion(e); $('facesDlg').close(); }; fg.appendChild(b); }
+$('facesBtn').onclick = () => $('facesDlg').showModal();
+
+// language toggle (mic language + hint to model)
+const langBtns = [...document.querySelectorAll('#langs button')];
+function setLang(l) { cfg.lang = l; SS('lang', l); langBtns.forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  $('txt').placeholder = {en:'Say something…', hi:'कुछ कहिए…', pa:'ਕੁਝ ਕਹੋ…'}[l]; }
+langBtns.forEach(b => b.onclick = () => setLang(b.dataset.l)); setLang(cfg.lang);
+
+/* ---------------- chat log ---------------- */
+const log = $('log');
+function addMsg(role, text, tag) {
+  const d = document.createElement('div'); d.className = 'msg ' + role;
+  if (tag) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = tag; d.appendChild(s); }
+  d.appendChild(document.createTextNode(text)); log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+}
+for (const h of history.slice(-12)) addMsg(h.role === 'user' ? 'me' : 'her', h.text);
+
+/* ---------------- voice out ---------------- */
+let voices = []; const loadVoices = () => voices = speechSynthesis.getVoices();
+loadVoices(); speechSynthesis.onvoiceschanged = loadVoices;
+function pickVoice(lang) {
+  const want = {en:['en-in', 'en-gb', 'en'], hi:['hi-in', 'hi'], pa:['pa-in', 'pa']}[lang];
+  const norm = v => v.lang.toLowerCase().replace('_', '-');
+  const fem = v => /female|woman|zira|heera|kalpana|swara|neerja|aditi|veena|lekha|-x-[a-z]{2}a-|#female/i.test(v.name + ' ' + v.voiceURI);
+  for (const p of want) { const c = voices.filter(v => norm(v).startsWith(p)); if (c.length) return c.find(fem) || c[0]; }
+  return null;
+}
+let speakTimer;
+function speak(text, lang) {
+  return new Promise(res => {
+    if (!cfg.voice || !('speechSynthesis' in window)) { fakeSpeak(text).then(res); return; }
+    const v = pickVoice(lang);
+    if (!v) { fakeSpeak(text).then(res); if (lang === 'pa') sysNote('No Punjabi voice on this phone — showing text. See ⚙ for how to add one.'); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.pitch = cfg.pitch; u.rate = lang === 'en' ? 1 : .95;
+    const done = () => { clearTimeout(speakTimer); speaking = false; res(); };
+    u.onstart = () => { speaking = true; speakT = 0; };
+    u.onboundary = () => { mouthPulse = 1; };
+    u.onend = done; u.onerror = done;
+    speaking = true; speakT = 0;
+    speakTimer = setTimeout(done, 2500 + text.length * 110);   // Android sometimes never fires onend
+    speechSynthesis.speak(u);
+  });
+}
+function fakeSpeak(text) { speaking = true; speakT = 0; return new Promise(r => setTimeout(() => { speaking = false; r(); }, Math.min(6000, 600 + text.length * 45))); }
+let lastNote = 0; function sysNote(t) { if (Date.now() - lastNote > 20000) { addMsg('sys', t); lastNote = Date.now(); } }
+
+/* ---------------- brain (Gemini) ---------------- */
+function systemPrompt() {
+  return `You are Mehr (ਮਿਹਰ / मेहर), an original animated companion character: warm, witty, expressive and a little dramatic, with the grace of classic Hindi-cinema heroines — but you are your own character, not any real actress or celebrity. If asked to be, imitate or speak as a real person, playfully decline and stay Mehr.
+You are a friend${cfg.name ? ` to ${cfg.name}` : ''}, chatting by voice from Punjab.
+LANGUAGE: Reply in the language of the user's latest message. English → English. Hindi (Devanagari or romanized) → Hindi in Devanagari script. Punjabi (Gurmukhi or romanized) → Punjabi in Gurmukhi script. If the user asks you to switch language, switch. The user's microphone is currently set to "${cfg.lang}" — use it as a hint when the message is ambiguous.
+STYLE: This is spoken aloud. Keep replies to 1–3 short sentences (under 45 words). No emojis, no markdown, no lists. Natural, warm, sometimes teasing.
+FACE: Pick the one emotion your face shows while saying the reply, from the list, and an intensity 0.3–1. Use the full range when it fits — not just happy.`;
+}
+const schema = {type:'OBJECT', properties:{
+  reply:{type:'STRING'}, lang:{type:'STRING', enum:['en', 'hi', 'pa']},
+  emotion:{type:'STRING', enum:EMOTIONS}, intensity:{type:'NUMBER'}}, required:['reply', 'lang', 'emotion']};
+let noThinking = true;
+async function ask(userText) {
+  const contents = history.slice(-16).map(h => ({role:h.role, parts:[{text:h.text}]}));
+  contents.push({role:'user', parts:[{text:userText}]});
+  const body = {systemInstruction:{parts:[{text:systemPrompt()}]}, contents,
+    generationConfig:{temperature:.9, maxOutputTokens:300, responseMimeType:'application/json', responseSchema:schema}};
+  if (noThinking) body.generationConfig.thinkingConfig = {thinkingBudget:0};
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent?key=${encodeURIComponent(cfg.key)}`;
+  let r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  if (r.status === 400 && noThinking) { noThinking = false; return ask(userText); }   // model doesn't accept thinkingBudget
+  if (!r.ok) { const e = await r.text(); throw new Error(r.status === 404 ? `Model "${cfg.model}" not found — pick another in ⚙` : `Gemini ${r.status}: ${e.slice(0, 160)}`); }
+  const j = await r.json();
+  const raw = j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+  try { return JSON.parse(raw); } catch (e) { return {reply:raw.replace(/[{}"]/g, '').trim() || '…', lang:cfg.lang, emotion:'neutral', intensity:.6}; }
+}
+
+let busy = false;
+async function send(text) {
+  text = (text || '').trim(); if (!text || busy) return;
+  $('txt').value = ''; addMsg('me', text);
+  if (!cfg.key) { const m = {en:'Add your Gemini API key in settings first, then we can talk properly!', hi:'पहले सेटिंग्स में Gemini API key डालिए, फिर जी भर के बातें करेंगे!', pa:'ਪਹਿਲਾਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ Gemini API key ਪਾਓ, ਫਿਰ ਰੱਜ ਕੇ ਗੱਲਾਂ ਕਰਾਂਗੇ!'}[cfg.lang];
+    setEmotion('playful', .7); addMsg('her', m); speak(m, cfg.lang).then(() => setEmotion('neutral')); openSettings(); return; }
+  busy = true; setEmotion('thinking', .8);
+  const typing = addMsg('her', '…');
+  try {
+    const res = await ask(text);
+    history.push({role:'user', text}, {role:'model', text:res.reply}); history = history.slice(-40); SS('hist', JSON.stringify(history));
+    typing.remove(); addMsg('her', res.reply, res.emotion.replace('_', ' '));
+    setEmotion(res.emotion, Math.max(.3, Math.min(1, res.intensity ?? .8)));
+    await speak(res.reply, res.lang || cfg.lang);
+    setTimeout(() => { if (!busy && !speaking) setEmotion(['happy', 'tender', 'playful', 'smug'].includes(res.emotion) ? 'happy' : 'neutral', .35); }, 1500);
+  } catch (e) {
+    typing.remove(); addMsg('sys', e.message); setEmotion('confused', .8);
+  } finally { busy = false; }
+}
+$('send').onclick = () => send($('txt').value);
+$('txt').addEventListener('keydown', e => { if (e.key === 'Enter') send($('txt').value); });
+$('txt').addEventListener('focus', () => { if (!busy) setEmotion('listening'); });
+
+/* ---------------- voice in ---------------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recOn = false;
+$('mic').onclick = () => {
+  if (!SR) { addMsg('sys', 'Voice input needs Chrome on Android.'); return; }
+  if (recOn) { rec.stop(); return; }
+  speechSynthesis.cancel(); speaking = false;
+  rec = new SR(); rec.lang = {en:'en-IN', hi:'hi-IN', pa:'pa-IN'}[cfg.lang]; rec.interimResults = true; rec.continuous = false;
+  let finalText = '';
+  rec.onstart = () => { recOn = true; $('mic').classList.add('rec'); setEmotion('listening'); };
+  rec.onresult = e => { let s = ''; finalText = ''; for (const r of e.results) { s += r[0].transcript; if (r.isFinal) finalText += r[0].transcript; } $('txt').value = s; };
+  rec.onerror = e => { if (e.error !== 'no-speech' && e.error !== 'aborted') addMsg('sys', 'Mic: ' + e.error); };
+  rec.onend = () => { recOn = false; $('mic').classList.remove('rec'); const t = finalText || $('txt').value;
+    if (cfg.auto && t.trim()) send(t); else if (!busy) setEmotion('neutral'); };
+  rec.start();
+};
+
+/* ---------------- start ---------------- */
+$('start').onclick = () => {
+  $('cover').remove();
+  const g = {en:`Namaste${cfg.name ? ' ' + cfg.name : ''}! I'm Mehr. Talk to me in English, Hindi or Punjabi — I'm all ears.`,
+    hi:`नमस्ते${cfg.name ? ' ' + cfg.name : ''}! मैं मेहर हूँ। अंग्रेज़ी, हिंदी या पंजाबी — जिसमें चाहो बात करो।`,
+    pa:`ਸਤ ਸ੍ਰੀ ਅਕਾਲ${cfg.name ? ' ' + cfg.name : ''}! ਮੈਂ ਮਿਹਰ ਹਾਂ। ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ ਜਾਂ ਪੰਜਾਬੀ — ਜਿਸ ਵਿੱਚ ਮਰਜ਼ੀ ਗੱਲ ਕਰੋ।`}[cfg.lang];
+  setEmotion('excited', .7); if (!history.length) addMsg('her', g);
+  speak(g, cfg.lang).then(() => setEmotion('happy', .4));
+  if (!cfg.key) setTimeout(openSettings, 2500);
+};
+})();
+</script>
+</body>
+</html>
