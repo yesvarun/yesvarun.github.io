@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.yesvarun.oshomusic'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.yesvarun.oshomusic'
+        minSdk 23
+        targetSdk 34
+        versionCode = Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+        versionName = "1.0." + (System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+    }
+    // Built unsigned; signed afterwards with the private Osho Music key, which is NOT in this public repo.
+    buildTypes { release { minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}

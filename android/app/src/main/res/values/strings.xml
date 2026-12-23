@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">Osho Music</string>
+    <string name="launchUrl" translatable="false">https://yesvarun.github.io/osho-music/</string>
+    <string name="providerAuthority" translatable="false">com.yesvarun.oshomusic.fileprovider</string>
+    <string name="assetStatements" translatable="false">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://yesvarun.github.io\"}}]</string>
+</resources>
