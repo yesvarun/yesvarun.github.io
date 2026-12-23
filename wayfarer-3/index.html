@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#0a0908" />
+<title>Wayfarer · Travel Announcer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,800;9..144,900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --bg: #0a0908;
+    --bg-2: #1a1410;
+    --bg-3: #241a13;
+    --fg: #f5ebd6;
+    --fg-dim: #a89679;
+    --fg-faint: #5c4f3d;
+    --accent: #e8b04b;
+    --accent-2: #d4654a;
+    --line: rgba(245, 235, 214, 0.08);
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+  html, body { height: 100%; width: 100%; overflow: hidden; }
+  body {
+    background: radial-gradient(ellipse 120% 80% at 50% 0%, var(--bg-2) 0%, var(--bg) 70%);
+    color: var(--fg);
+    font-family: var(--serif);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    user-select: none;
+    -webkit-user-select: none;
+    overscroll-behavior: none;
+    position: fixed;
+    inset: 0;
+  }
+  /* film grain */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    z-index: 1;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  /* warm vignette */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(ellipse 100% 70% at 50% 100%, rgba(232,176,75,0.08), transparent 60%);
+  }
+
+  .app {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: max(env(safe-area-inset-top), 20px) 24px max(env(safe-area-inset-bottom), 20px);
+  }
+
+  /* ───── header ───── */
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+  }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--fg-faint);
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  .dot.live { background: var(--accent); animation: pulse 2s ease-in-out infinite; }
+  .dot.err  { background: var(--accent-2); }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(232,176,75,0.6); }
+    50%      { box-shadow: 0 0 0 8px rgba(232,176,75,0); }
+  }
+  .top .clock { font-variant-numeric: tabular-nums; }
+
+  /* ───── hero ───── */
+  .hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 0;
+    min-height: 0;
+  }
+  .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .label::before {
+    content: ''; width: 24px; height: 1px; background: var(--accent);
+  }
+  .place {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(48px, 14vw, 120px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 50;
+    color: var(--fg);
+    word-break: break-word;
+    transition: opacity 0.5s ease;
+  }
+  .place .arrival {
+    display: block;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.4em;
+    color: var(--fg-dim);
+    margin-bottom: 0.1em;
+    letter-spacing: 0;
+  }
+  .region {
+    margin-top: 14px;
+    font-size: clamp(15px, 3.8vw, 19px);
+    color: var(--fg-dim);
+    font-style: italic;
+    font-weight: 300;
+  }
+  .address {
+    margin-top: 28px;
+    font-size: clamp(13px, 3.4vw, 15px);
+    line-height: 1.5;
+    color: var(--fg-dim);
+    border-left: 1px solid var(--accent-dim, var(--accent));
+    border-left-color: var(--accent);
+    border-left-width: 2px;
+    padding-left: 14px;
+    max-width: 580px;
+  }
+  .address .tag {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-bottom: 6px;
+  }
+
+  /* ───── stats strip ───── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin: 20px 0 16px;
+  }
+  .stat {
+    background: transparent;
+    padding: 12px 10px;
+    text-align: left;
+  }
+  .stat .k {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-bottom: 4px;
+  }
+  .stat .v {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ───── controls ───── */
+  .controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 14px 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(232,176,75,0.06);
+  }
+  .btn.on {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+  .btn .icon {
+    width: 14px; height: 14px; display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* ───── start gate ───── */
+  .gate {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    text-align: center;
+  }
+  .gate h1 {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-style: italic;
+    font-size: clamp(48px, 16vw, 96px);
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    margin-bottom: 8px;
+  }
+  .gate .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 40px;
+  }
+  .gate p {
+    color: var(--fg-dim);
+    max-width: 380px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    font-size: 15px;
+  }
+  .gate .go {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 18px 36px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+  .gate .go:active { transform: scale(0.97); }
+
+  /* announcement flash */
+  .flash {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background: radial-gradient(circle at center, rgba(232,176,75,0.25), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .flash.show { opacity: 1; }
+
+  /* hide gate when started */
+  .hidden { display: none !important; }
+
+  /* compact phones */
+  @media (max-height: 640px) {
+    .app { padding: 12px 18px; }
+    .hero { padding: 12px 0; }
+    .address { margin-top: 18px; }
+    .stats { margin: 12px 0 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="flash" id="flash"></div>
+
+<!-- start gate (required for geolocation + audio on mobile) -->
+<div class="gate" id="gate">
+  <div class="tag">·  travel companion  ·</div>
+  <h1>Wayfarer</h1>
+  <p>I'll watch your location and announce each village, town, and city you pass through. Address refreshes every 30 seconds.</p>
+  <button class="go" id="startBtn">Begin journey</button>
+</div>
+
+<!-- main app -->
+<div class="app">
+  <div class="top">
+    <div class="brand">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Standing by</span>
+    </div>
+    <div class="clock" id="clock">—— : ——</div>
+  </div>
+
+  <div class="hero">
+    <div class="label">Now passing through</div>
+    <div class="place" id="place">
+      <span class="arrival">awaiting signal</span>
+      ———
+    </div>
+    <div class="region" id="region"></div>
+
+    <div class="address" id="addrBox" style="display:none">
+      <span class="tag">Full address</span>
+      <span id="addressText">—</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">Latitude</div>
+      <div class="v" id="lat">—</div>
+    </div>
+    <div class="stat">
+      <div class="k">Longitude</div>
+      <div class="v" id="lon">—</div>
+    </div>
+    <div class="stat">
+      <div class="k">Speed</div>
+      <div class="v" id="speed">—</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn primary on" id="voiceBtn">
+      <span class="icon">🔊</span><span id="voiceLabel">Voice on</span>
+    </button>
+    <button class="btn" id="repeatBtn">
+      <span class="icon">↻</span> Repeat
+    </button>
+    <button class="btn" id="fsBtn">
+      <span class="icon">⛶</span> Full
+    </button>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ───── state ─────
+  const state = {
+    lastPlaceKey: null,    // village/town/city that was last spoken
+    lastAddress: '',
+    voiceOn: true,
+    voices: [],
+    watching: false,
+    timer: null,
+    wakeLock: null,
+    inFlight: false,
+    fetchedAt: null,
+  };
+
+  // ───── element refs ─────
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    gate:        $('gate'),
+    startBtn:    $('startBtn'),
+    statusDot:   $('statusDot'),
+    statusText:  $('statusText'),
+    clock:       $('clock'),
+    place:       $('place'),
+    region:      $('region'),
+    addrBox:     $('addrBox'),
+    addressText: $('addressText'),
+    lat:         $('lat'),
+    lon:         $('lon'),
+    speed:       $('speed'),
+    voiceBtn:    $('voiceBtn'),
+    voiceLabel:  $('voiceLabel'),
+    repeatBtn:   $('repeatBtn'),
+    fsBtn:       $('fsBtn'),
+    flash:       $('flash'),
+  };
+
+  // ───── clock ─────
+  const tickClock = () => {
+    const d = new Date();
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    const ss = String(d.getSeconds()).padStart(2, '0');
+    els.clock.textContent = `${hh}:${mm}:${ss}`;
+  };
+  setInterval(tickClock, 1000);
+  tickClock();
+
+  // ───── status ─────
+  const setStatus = (text, kind = 'live') => {
+    els.statusText.textContent = text;
+    els.statusDot.className = 'dot ' + (kind === 'err' ? 'err' : kind === 'idle' ? '' : 'live');
+  };
+
+  // ───── speech ─────
+  const loadVoices = () => {
+    state.voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  };
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    speechSynthesis.onvoiceschanged = loadVoices;
+  }
+  const pickVoice = () => {
+    if (!state.voices.length) return null;
+    // prefer English voices; fall back to default
+    const en = state.voices.find(v => /en[-_]/i.test(v.lang));
+    return en || state.voices[0];
+  };
+  const speak = (text) => {
+    if (!state.voiceOn || !('speechSynthesis' in window) || !text) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = pickVoice();
+      if (v) u.voice = v;
+      u.rate = 0.92;
+      u.pitch = 1.0;
+      u.volume = 1.0;
+      speechSynthesis.speak(u);
+    } catch (e) { /* silent */ }
+  };
+
+  // visual ping when announcing
+  const flash = () => {
+    els.flash.classList.add('show');
+    setTimeout(() => els.flash.classList.remove('show'), 700);
+  };
+
+  // ───── wake lock ─────
+  const requestWakeLock = async () => {
+    if (!('wakeLock' in navigator)) return;
+    try {
+      state.wakeLock = await navigator.wakeLock.request('screen');
+      state.wakeLock.addEventListener('release', () => { state.wakeLock = null; });
+    } catch (e) { /* user can deny; fine */ }
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') requestWakeLock();
+  });
+
+  // ───── geolocation ─────
+  const getPosition = () => new Promise((resolve, reject) => {
+    if (!('geolocation' in navigator)) return reject(new Error('Geolocation not supported'));
+    navigator.geolocation.getCurrentPosition(
+      resolve,
+      reject,
+      { enableHighAccuracy: true, maximumAge: 15000, timeout: 20000 }
+    );
+  });
+
+  // ───── reverse geocoding via Nominatim ─────
+  const reverseGeocode = async (lat, lon) => {
+    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=14&addressdetails=1&accept-language=en`;
+    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+    if (!res.ok) throw new Error('Geocoder ' + res.status);
+    return res.json();
+  };
+
+  // pick the most useful "place" label from Nominatim's address object
+  const placeFromAddress = (a = {}) => {
+    const candidates = [
+      ['village',       a.village],
+      ['hamlet',        a.hamlet],
+      ['town',          a.town],
+      ['suburb',        a.suburb],
+      ['neighbourhood', a.neighbourhood],
+      ['city',          a.city],
+      ['municipality',  a.municipality],
+      ['county',        a.county],
+      ['state_district',a.state_district],
+      ['state',         a.state],
+    ];
+    for (const [kind, val] of candidates) {
+      if (val) return { kind, name: val };
+    }
+    return { kind: 'area', name: 'Unknown area' };
+  };
+
+  const regionLine = (a = {}) => {
+    const parts = [];
+    const big = a.city || a.town || a.village || a.municipality;
+    if (big && (a.county || a.state_district)) parts.push(a.county || a.state_district);
+    if (a.state) parts.push(a.state);
+    if (a.country) parts.push(a.country);
+    return parts.filter(Boolean).join(' · ');
+  };
+
+  // ───── main refresh ─────
+  const refresh = async (manual = false) => {
+    if (state.inFlight) return;
+    state.inFlight = true;
+    setStatus('Locating…');
+
+    try {
+      const pos = await getPosition();
+      const { latitude, longitude, speed } = pos.coords;
+
+      els.lat.textContent = latitude.toFixed(5) + '°';
+      els.lon.textContent = longitude.toFixed(5) + '°';
+      if (speed != null && !Number.isNaN(speed)) {
+        const kmh = Math.max(0, speed * 3.6);
+        els.speed.textContent = kmh.toFixed(0) + ' km/h';
+      } else {
+        els.speed.textContent = '—';
+      }
+
+      setStatus('Resolving address…');
+      const data = await reverseGeocode(latitude, longitude);
+      const addr = data.address || {};
+      const { kind, name } = placeFromAddress(addr);
+      const region = regionLine(addr);
+      const display = data.display_name || '—';
+
+      // render
+      const isNewPlace = name && name !== state.lastPlaceKey;
+      els.place.innerHTML = isNewPlace
+        ? `<span class="arrival">now entering</span>${name}`
+        : `<span class="arrival">passing through</span>${name}`;
+      els.region.textContent = region;
+      els.addrBox.style.display = '';
+      els.addressText.textContent = display;
+      state.lastAddress = display;
+      state.fetchedAt = new Date();
+
+      // announce on change (or manual repeat)
+      if (manual) {
+        speak(`You are in ${name}.`);
+        flash();
+      } else if (isNewPlace) {
+        // first run vs transition
+        if (state.lastPlaceKey === null) {
+          speak(`Starting in ${name}.`);
+        } else {
+          speak(`Now entering ${name}.`);
+        }
+        flash();
+      }
+      state.lastPlaceKey = name;
+
+      setStatus('Live · refreshes every 30s');
+    } catch (err) {
+      console.warn(err);
+      const msg = (err && err.code === 1) ? 'Location permission denied'
+                : (err && err.code === 2) ? 'Position unavailable'
+                : (err && err.code === 3) ? 'Location timed out'
+                : 'Network or signal issue';
+      setStatus(msg, 'err');
+    } finally {
+      state.inFlight = false;
+    }
+  };
+
+  // ───── controls ─────
+  els.voiceBtn.addEventListener('click', () => {
+    state.voiceOn = !state.voiceOn;
+    els.voiceBtn.classList.toggle('on', state.voiceOn);
+    els.voiceLabel.textContent = state.voiceOn ? 'Voice on' : 'Voice off';
+    if (!state.voiceOn && 'speechSynthesis' in window) speechSynthesis.cancel();
+  });
+
+  els.repeatBtn.addEventListener('click', () => {
+    if (state.lastPlaceKey) {
+      speak(`You are in ${state.lastPlaceKey}.`);
+      flash();
+    } else {
+      refresh(true);
+    }
+  });
+
+  els.fsBtn.addEventListener('click', async () => {
+    try {
+      if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+      else await document.exitFullscreen();
+    } catch (e) { /* unsupported */ }
+  });
+
+  // ───── start ─────
+  const start = async () => {
+    els.gate.classList.add('hidden');
+
+    // tiny silent utterance to unlock speech on iOS/Android
+    if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      try { speechSynthesis.speak(u); } catch (e) {}
+    }
+
+    requestWakeLock();
+
+    // try fullscreen on start (best effort)
+    try { await document.documentElement.requestFullscreen(); } catch (e) {}
+
+    // first fetch + 30s loop
+    refresh();
+    if (state.timer) clearInterval(state.timer);
+    state.timer = setInterval(refresh, 30000);
+    state.watching = true;
+  };
+
+  els.startBtn.addEventListener('click', start);
+})();
+</script>
+</body>
+</html>

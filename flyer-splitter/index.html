@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flyer Splitter — Sannyas Gatherings</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --maroon: #7a1f1f;
+    --gold: #c9a84c;
+    --cream: #fdf6ec;
+    --dark: #1a0f0f;
+    --soft: #f0e6d3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--maroon);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  header .lotus { font-size: 24px; }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream);
+    font-size: 1.2rem;
+    font-weight: 400;
+  }
+  header span {
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .main { padding: 24px 16px; max-width: 600px; margin: 0 auto; }
+
+  /* Drop zone */
+  .dropzone {
+    border: 2px dashed var(--gold);
+    border-radius: 16px;
+    background: white;
+    padding: 36px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .dropzone:hover, .dropzone.drag { background: var(--soft); }
+  .dropzone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+  .dropzone .icon { font-size: 48px; margin-bottom: 12px; }
+  .dropzone p { color: #666; font-size: 0.9rem; }
+  .dropzone strong { color: var(--maroon); }
+
+  /* Preview */
+  #preview-wrap { margin-top: 16px; display: none; }
+  #preview-wrap img { width: 100%; border-radius: 12px; border: 1px solid #ddd; }
+
+  /* Analyze button */
+  #analyze-btn {
+    display: none;
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px;
+    background: var(--maroon);
+    color: var(--cream);
+    border: none;
+    border-radius: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  #analyze-btn:hover { background: #5a1515; }
+  #analyze-btn:disabled { background: #aaa; cursor: not-allowed; }
+
+  /* Status */
+  #status {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+    min-height: 20px;
+  }
+
+  /* Cards */
+  #cards-section { margin-top: 28px; }
+  #cards-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--maroon);
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gold);
+  }
+
+  .event-card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #e8d5b5;
+    overflow: hidden;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(122,31,31,0.06);
+  }
+
+  .card-header {
+    background: var(--maroon);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card-header .month {
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .card-header .event-num {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.75rem;
+  }
+
+  .card-body { padding: 14px 16px; }
+  .card-body .title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--dark);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .card-body .organiser {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 10px;
+  }
+  .card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.8rem;
+    color: #555;
+    margin-bottom: 12px;
+  }
+  .card-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* Canvas preview */
+  .flyer-preview-wrap {
+    border-top: 1px solid #f0e6d3;
+    padding: 12px 16px;
+    background: var(--soft);
+    text-align: center;
+  }
+  .flyer-preview-wrap canvas {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .flyer-preview-wrap p {
+    font-size: 0.72rem;
+    color: #999;
+    margin-top: 6px;
+  }
+
+  /* Buttons */
+  .card-actions {
+    padding: 10px 16px 14px;
+    display: flex;
+    gap: 8px;
+  }
+  .btn-download {
+    flex: 1;
+    padding: 10px;
+    background: var(--maroon);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-download:hover { background: #5a1515; }
+  .btn-upload {
+    flex: 1;
+    padding: 10px;
+    background: white;
+    color: var(--maroon);
+    border: 2px solid var(--maroon);
+    border-radius: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+  .btn-upload:hover { background: var(--soft); }
+
+  /* Instructions banner */
+  .tip-banner {
+    background: #fff8ee;
+    border: 1px solid #f0d898;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.8rem;
+    color: #7a5a1f;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .tip-banner strong { color: var(--maroon); }
+
+  .spinner {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lotus">☸️</div>
+  <div>
+    <h1>Flyer Splitter</h1>
+    <span>for Sannyas Gatherings · oshocamps.com</span>
+  </div>
+</header>
+
+<div class="main">
+
+  <div class="dropzone" id="dropzone">
+    <input type="file" id="file-input" accept="image/*">
+    <div class="icon">🖼️</div>
+    <strong>Tap to upload a multi-event flyer</strong>
+    <p style="margin-top:6px">Calendar poster, WhatsApp flyer, Instagram screenshot — any image with multiple events</p>
+  </div>
+
+  <div id="preview-wrap">
+    <img id="preview-img" src="" alt="Uploaded flyer">
+  </div>
+
+  <button id="analyze-btn">✦ Extract All Events</button>
+  <div id="status"></div>
+
+  <div id="cards-section"></div>
+
+</div>
+
+<script>
+const COLORS = {
+  maroon: '#7a1f1f',
+  gold: '#c9a84c',
+  cream: '#fdf6ec',
+  soft: '#f0e6d3',
+  dark: '#1a0f0f',
+};
+
+let uploadedFile = null;
+let uploadedDataUrl = null;
+
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('file-input');
+const previewWrap = document.getElementById('preview-wrap');
+const previewImg = document.getElementById('preview-img');
+const analyzeBtn = document.getElementById('analyze-btn');
+const statusEl = document.getElementById('status');
+const cardsSection = document.getElementById('cards-section');
+
+fileInput.addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  handleFile(file);
+});
+
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropzone.classList.remove('drag');
+  const file = e.dataTransfer.files[0];
+  if (file) handleFile(file);
+});
+
+function handleFile(file) {
+  uploadedFile = file;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    uploadedDataUrl = ev.target.result;
+    previewImg.src = uploadedDataUrl;
+    previewWrap.style.display = 'block';
+    analyzeBtn.style.display = 'block';
+    cardsSection.innerHTML = '';
+    statusEl.textContent = '';
+  };
+  reader.readAsDataURL(file);
+}
+
+analyzeBtn.addEventListener('click', async () => {
+  if (!uploadedDataUrl) return;
+  analyzeBtn.disabled = true;
+  analyzeBtn.innerHTML = '<span class="spinner"></span> Analysing flyer…';
+  statusEl.textContent = 'Sending to Claude Vision…';
+  cardsSection.innerHTML = '';
+
+  try {
+    const base64 = uploadedDataUrl.split(',')[1];
+    const mimeType = uploadedDataUrl.split(';')[0].split(':')[1];
+
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{
+          role: 'user',
+          content: [
+            {
+              type: 'image',
+              source: { type: 'base64', media_type: mimeType, data: base64 }
+            },
+            {
+              type: 'text',
+              text: `Extract all events from this flyer image. Return ONLY a JSON array, no markdown, no explanation. Each object must have:
+{
+  "title": "event name",
+  "organiser": "facilitator/swami name",
+  "type": "Camp" or "Retreat" or "Workshop" or "Gathering",
+  "month": "Month name",
+  "start": "YYYY-MM-DD",
+  "end": "YYYY-MM-DD",
+  "start_time": "6:30 PM",
+  "end_time": "9:00 PM",
+  "city": "city name",
+  "state": "state name",
+  "country": "India",
+  "venue": "venue/centre name",
+  "phone": "contact number if present else empty string",
+  "description": "1 short sentence about the event"
+}`
+            }
+          ]
+        }]
+      })
+    });
+
+    const data = await response.json();
+    const raw = data.content.map(b => b.text || '').join('');
+    const clean = raw.replace(/```json|```/g, '').trim();
+    const events = JSON.parse(clean);
+
+    statusEl.textContent = `Found ${events.length} event${events.length !== 1 ? 's' : ''}. Generating individual flyer cards…`;
+
+    cardsSection.innerHTML = `
+      <div class="tip-banner">
+        ✦ <strong>How to submit:</strong> Download each card image, then go to <strong>oshocamps.com → Upload Flyer</strong> and upload it. Claude will auto-read the details.
+      </div>
+      <h2>✦ ${events.length} Events Extracted</h2>
+    `;
+
+    for (let i = 0; i < events.length; i++) {
+      const ev = events[i];
+      const canvas = await generateFlyerCard(ev, i + 1);
+      renderEventCard(ev, canvas, i + 1);
+    }
+
+    statusEl.textContent = '';
+
+  } catch (err) {
+    console.error(err);
+    statusEl.textContent = '⚠ Could not parse events. Please try again.';
+  }
+
+  analyzeBtn.disabled = false;
+  analyzeBtn.innerHTML = '✦ Extract All Events';
+});
+
+async function generateFlyerCard(ev, num) {
+  const W = 800, H = 480;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // Background gradient
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#fdf6ec');
+  bg.addColorStop(1, '#f5e8d0');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Decorative circle top-right
+  ctx.beginPath();
+  ctx.arc(W - 80, 80, 160, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(201,168,76,0.08)';
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(80, H - 60, 120, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(122,31,31,0.05)';
+  ctx.fill();
+
+  // Left accent bar
+  const barGrad = ctx.createLinearGradient(0, 0, 0, H);
+  barGrad.addColorStop(0, '#7a1f1f');
+  barGrad.addColorStop(1, '#c9a84c');
+  ctx.fillStyle = barGrad;
+  ctx.fillRect(0, 0, 8, H);
+
+  // Header strip
+  ctx.fillStyle = '#7a1f1f';
+  ctx.fillRect(0, 0, W, 70);
+
+  // Lotus symbol
+  ctx.font = '28px serif';
+  ctx.fillStyle = '#c9a84c';
+  ctx.fillText('☸', 28, 46);
+
+  // "Sannyas Gatherings" label
+  ctx.font = '500 13px "DM Sans", sans-serif';
+  ctx.fillStyle = 'rgba(253,246,236,0.7)';
+  ctx.letterSpacing = '2px';
+  ctx.fillText('SANNYAS GATHERINGS · OSHOCAMPS.COM', 68, 32);
+
+  ctx.font = 'italic 16px "Georgia", serif';
+  ctx.fillStyle = '#c9a84c';
+  ctx.fillText('Osho Camps · Retreats · Meditation', 68, 54);
+
+  // Month badge
+  if (ev.month) {
+    ctx.fillStyle = '#c9a84c';
+    const badgeW = ctx.measureText(ev.month.toUpperCase()).width + 32;
+    roundRect(ctx, W - badgeW - 24, 16, badgeW, 36, 18);
+    ctx.fillStyle = '#7a1f1f';
+    ctx.font = 'bold 13px "DM Sans", sans-serif';
+    ctx.fillText(ev.month.toUpperCase(), W - badgeW - 8, 40);
+  }
+
+  // Event number
+  ctx.font = '11px "DM Sans", sans-serif';
+  ctx.fillStyle = 'rgba(253,246,236,0.4)';
+  ctx.fillText(`EVENT ${num}`, W - 80, 62);
+
+  // Main title
+  ctx.fillStyle = '#1a0f0f';
+  ctx.font = 'bold 30px "Georgia", serif';
+  const titleLines = wrapText(ctx, ev.title || 'Meditation Camp', W - 80, 'bold 30px "Georgia", serif');
+  titleLines.forEach((line, i) => {
+    ctx.fillText(line, 28, 112 + i * 38);
+  });
+
+  const titleBottom = 112 + titleLines.length * 38;
+
+  // Gold divider
+  ctx.strokeStyle = '#c9a84c';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(28, titleBottom + 4);
+  ctx.lineTo(300, titleBottom + 4);
+  ctx.stroke();
+
+  // Organiser
+  ctx.font = 'italic 17px "Georgia", serif';
+  ctx.fillStyle = '#7a1f1f';
+  ctx.fillText(ev.organiser || '', 28, titleBottom + 28);
+
+  // Dates block
+  const dateY = titleBottom + 64;
+  const startStr = ev.start ? formatDate(ev.start) : '';
+  const endStr = ev.end ? formatDate(ev.end) : '';
+
+  ctx.font = '13px "DM Sans", sans-serif';
+  ctx.fillStyle = '#888';
+  ctx.fillText('OPENING', 28, dateY);
+  ctx.font = 'bold 16px "DM Sans", sans-serif';
+  ctx.fillStyle = '#1a0f0f';
+  ctx.fillText(`${startStr}  ${ev.start_time || ''}`, 28, dateY + 20);
+
+  ctx.font = '13px "DM Sans", sans-serif';
+  ctx.fillStyle = '#888';
+  ctx.fillText('CLOSING', 220, dateY);
+  ctx.font = 'bold 16px "DM Sans", sans-serif';
+  ctx.fillStyle = '#1a0f0f';
+  ctx.fillText(`${endStr}  ${ev.end_time || ''}`, 220, dateY + 20);
+
+  // Location
+  const locY = dateY + 58;
+  ctx.font = '14px "DM Sans", sans-serif';
+  ctx.fillStyle = '#555';
+  const locParts = [ev.venue, ev.city, ev.state, ev.country].filter(Boolean);
+  ctx.fillText('📍 ' + locParts.join(', '), 28, locY);
+
+  // Phone
+  if (ev.phone) {
+    ctx.font = '13px "DM Sans", sans-serif';
+    ctx.fillStyle = '#888';
+    ctx.fillText('📞 ' + ev.phone, 28, locY + 22);
+  }
+
+  // Type pill
+  const typeLabel = (ev.type || 'Camp').toUpperCase();
+  ctx.font = 'bold 11px "DM Sans", sans-serif';
+  const pillW = ctx.measureText(typeLabel).width + 24;
+  ctx.fillStyle = 'rgba(122,31,31,0.1)';
+  roundRect(ctx, W - pillW - 24, H - 44, pillW, 26, 13);
+  ctx.fillStyle = '#7a1f1f';
+  ctx.fillText(typeLabel, W - pillW - 12, H - 26);
+
+  // Bottom gold line
+  ctx.fillStyle = '#c9a84c';
+  ctx.fillRect(0, H - 4, W, 4);
+
+  return canvas;
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function wrapText(ctx, text, maxW, font) {
+  ctx.font = font;
+  const words = text.split(' ');
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxW && line) {
+      lines.push(line);
+      line = w;
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function formatDate(str) {
+  try {
+    const d = new Date(str + 'T00:00:00');
+    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+  } catch { return str; }
+}
+
+function renderEventCard(ev, canvas, num) {
+  const card = document.createElement('div');
+  card.className = 'event-card';
+
+  const startStr = ev.start ? formatDate(ev.start) : '—';
+  const endStr = ev.end ? formatDate(ev.end) : '—';
+
+  card.innerHTML = `
+    <div class="card-header">
+      <span class="month">${ev.month || ''}</span>
+      <span class="event-num">Event ${num}</span>
+    </div>
+    <div class="card-body">
+      <div class="title">${ev.title || 'Meditation Camp'}</div>
+      <div class="organiser">${ev.organiser || ''}</div>
+      <div class="card-meta">
+        <span>📅 ${startStr} ${ev.start_time || ''} → ${endStr} ${ev.end_time || ''}</span>
+        <span>📍 ${[ev.venue, ev.city, ev.state].filter(Boolean).join(', ')}</span>
+        ${ev.phone ? `<span>📞 ${ev.phone}</span>` : ''}
+      </div>
+    </div>
+    <div class="flyer-preview-wrap">
+      <p>Individual flyer card ready to upload ↓</p>
+    </div>
+    <div class="card-actions">
+      <button class="btn-download" data-num="${num}">⬇ Download Card</button>
+      <a class="btn-upload" href="https://oshocamps.com" target="_blank">☸ Upload to Site</a>
+    </div>
+  `;
+
+  // Insert canvas into preview
+  const previewDiv = card.querySelector('.flyer-preview-wrap');
+  previewDiv.insertBefore(canvas, previewDiv.firstChild);
+
+  // Download handler
+  card.querySelector('.btn-download').addEventListener('click', () => {
+    const link = document.createElement('a');
+    const safeName = (ev.title || 'event').replace(/[^a-z0-9]/gi, '_').toLowerCase();
+    link.download = `sannyas_${safeName}_${num}.jpg`;
+    link.href = canvas.toDataURL('image/jpeg', 0.95);
+    link.click();
+  });
+
+  cardsSection.appendChild(card);
+}
+</script>
+</body>
+</html>

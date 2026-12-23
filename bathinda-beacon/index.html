@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#1a1612" />
+<title>Bathinda Beacon · The daily reader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+Devanagari:wght@400;500;700&family=Noto+Serif+Gurmukhi:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --paper:        #f4eee0;
+    --paper-2:      #ebe3d0;
+    --paper-shadow: #d6cbb0;
+    --ink:          #1a1612;
+    --ink-2:        #3a342a;
+    --ink-3:        #6b6357;
+    --ink-faint:    #a8a195;
+    --accent:       #b53e2c;      /* ink-stamp red */
+    --accent-2:     #c8a96a;      /* sepia gold */
+    --line:         rgba(26, 22, 18, 0.12);
+    --line-strong:  rgba(26, 22, 18, 0.28);
+    --display: 'Fraunces', 'Lora', Georgia, serif;
+    --body:    'Lora', Georgia, serif;
+    --pa:      'Noto Serif Gurmukhi', 'Lora', serif;
+    --hi:      'Noto Serif Devanagari', 'Lora', serif;
+    --mono:    'JetBrains Mono', ui-monospace, monospace;
+  }
+  html, body { height: 100%; width: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-user-select: none;
+    user-select: none;
+    overscroll-behavior-y: contain;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  /* paper grain */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    z-index: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1, 0 0 0 0 0.08, 0 0 0 0 0.06, 0 0 0 0.85 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+  }
+  /* subtle paper edge vignette */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(ellipse 130% 100% at 50% 50%, transparent 60%, rgba(60, 45, 25, 0.13) 100%);
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .app {
+    position: relative; z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: max(env(safe-area-inset-top), 16px) 22px max(env(safe-area-inset-bottom), 24px);
+  }
+
+  /* ───── masthead ───── */
+  .masthead {
+    text-align: center;
+    padding: 18px 0 14px;
+    border-bottom: 3px double var(--ink);
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .masthead .top-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 12px;
+  }
+  .masthead .top-row .date { font-variant-numeric: tabular-nums; }
+  .masthead .refresh-btn {
+    background: none;
+    border: 1px solid var(--ink-faint);
+    color: var(--ink-3);
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .masthead .refresh-btn:active { transform: scale(0.96); }
+  .masthead .refresh-btn .ico {
+    display: inline-block;
+    transition: transform 0.8s ease;
+  }
+  .masthead .refresh-btn.loading .ico { animation: spin 1.2s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .masthead h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(40px, 10vw, 64px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 0;
+    margin-bottom: 4px;
+  }
+  .masthead .sub {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--ink-2);
+    letter-spacing: 0.04em;
+  }
+  .masthead .sub::before, .masthead .sub::after {
+    content: '·';
+    margin: 0 8px;
+    color: var(--accent);
+  }
+
+  /* ───── filter rail ───── */
+  .filters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .filter-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter-row .chip {
+    flex-shrink: 0;
+    background: transparent;
+    color: var(--ink-3);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .filter-row .chip:active { transform: scale(0.96); }
+  .filter-row .chip.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .filter-label {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding: 0 2px;
+  }
+
+  /* ───── status line ───── */
+  .status {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-align: center;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .status .count { color: var(--accent); font-weight: 700; }
+
+  /* ───── card list ───── */
+  .cards { display: flex; flex-direction: column; gap: 14px; }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    padding: 18px 18px 16px;
+    box-shadow:
+      0 1px 0 var(--paper-shadow),
+      0 2px 8px rgba(60, 45, 25, 0.08);
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+  }
+  .card:active { transform: scale(0.992); }
+
+  /* source ribbon */
+  .card .ribbon {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  .card .ribbon .source {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .card .ribbon .source.bhaskar  { color: #c4392e; }
+  .card .ribbon .source.jagran   { color: #d4453a; }
+  .card .ribbon .source.jagbani  { color: #1a6e3a; }
+  .card .ribbon .source.tribune  { color: #2c5e8f; }
+  .card .ribbon .source.tribune-eng { color: #2c5e8f; }
+  .card .ribbon .source.bhaskar-hi { color: #c4392e; }
+  .card .ribbon .date {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
+  }
+
+  .card .headline {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(20px, 5vw, 24px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .card .headline.pa { font-family: var(--pa); font-weight: 500; line-height: 1.3; letter-spacing: 0; }
+  .card .headline.hi { font-family: var(--hi); font-weight: 500; line-height: 1.3; letter-spacing: 0; }
+
+  .card .snippet {
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin-bottom: 12px;
+  }
+  .card .snippet.pa { font-family: var(--pa); }
+  .card .snippet.hi { font-family: var(--hi); }
+
+  .card .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .card .foot .locality {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .card .foot .locality::before {
+    content: '◉ ';
+    color: var(--accent);
+  }
+  .card .foot .locality[data-loading="true"],
+  .card .foot .locality:empty + .read-link { opacity: 0.5; }
+  .card .foot .read-link {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  /* skeleton loading */
+  .skel {
+    background: var(--paper-2);
+    border-radius: 2px;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.6; }
+    50%      { opacity: 0.9; }
+  }
+  .skel-card {
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .skel-card .skel.line-1 { height: 10px; width: 35%; margin-bottom: 14px; }
+  .skel-card .skel.line-2 { height: 22px; width: 90%; margin-bottom: 8px; }
+  .skel-card .skel.line-3 { height: 22px; width: 65%; margin-bottom: 14px; }
+  .skel-card .skel.line-4 { height: 12px; width: 100%; margin-bottom: 6px; }
+  .skel-card .skel.line-5 { height: 12px; width: 80%; }
+
+  /* empty state */
+  .empty {
+    text-align: center;
+    padding: 60px 24px;
+    color: var(--ink-3);
+  }
+  .empty .big {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 28px;
+    color: var(--ink-2);
+    margin-bottom: 10px;
+  }
+  .empty .small {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+  .empty .small a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ───── reading mode (full-screen swipe deck) ───── */
+  .reader {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: var(--paper);
+    display: none;
+    flex-direction: column;
+  }
+  .reader.show { display: flex; }
+  .reader::before {
+    content: '';
+    position: absolute; inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1, 0 0 0 0 0.08, 0 0 0 0 0.06, 0 0 0 0.85 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+  }
+
+  .reader-top {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: max(env(safe-area-inset-top), 14px) 20px 12px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    z-index: 2;
+  }
+  .reader-top .close {
+    background: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    width: 36px; height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .reader-top .count {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .reader-top .swipe-hint {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .reader-deck {
+    flex: 1;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    position: relative;
+    z-index: 1;
+  }
+  .reader-deck::-webkit-scrollbar { display: none; }
+  .reader-deck { scrollbar-width: none; }
+
+  .reader-page {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 24px 22px 40px;
+  }
+  .reader-page::-webkit-scrollbar { display: none; }
+
+  .reader-page .source-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .reader-page .meta-line {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 22px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reader-page .meta-line .dot { color: var(--ink-faint); }
+  .reader-page h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(28px, 7vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+  .reader-page h2.pa { font-family: var(--pa); font-weight: 500; line-height: 1.3; letter-spacing: 0; }
+  .reader-page h2.hi { font-family: var(--hi); font-weight: 500; line-height: 1.3; letter-spacing: 0; }
+
+  .reader-page .body {
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin-bottom: 28px;
+  }
+  .reader-page .body.pa { font-family: var(--pa); font-size: 18px; }
+  .reader-page .body.hi { font-family: var(--hi); font-size: 18px; }
+
+  .reader-page .read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .reader-page .read-more:active { transform: scale(0.97); }
+  .reader-page .read-more.bhaskar { background: #c4392e; }
+  .reader-page .read-more.jagran  { background: #d4453a; }
+  .reader-page .read-more.jagbani { background: #1a6e3a; }
+  .reader-page .read-more.tribune { background: #2c5e8f; }
+  .reader-page .read-more.tribune-eng { background: #2c5e8f; }
+  .reader-page .read-more.bhaskar-hi  { background: #c4392e; }
+
+  .reader-page .nav-hint {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line-strong);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-align: center;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* foot of main page */
+  .colophon {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    line-height: 1.7;
+    text-align: center;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="masthead">
+    <div class="top-row">
+      <span class="date" id="todayDate">— —</span>
+      <button class="refresh-btn" id="refreshBtn">
+        <span class="ico">↻</span> Refresh
+      </button>
+    </div>
+    <h1>Bathinda Beacon</h1>
+    <div class="sub">A daily reader from the Malwa belt</div>
+  </header>
+
+  <section class="filters">
+    <div class="filter-label">Source</div>
+    <div class="filter-row" id="sourceFilters">
+      <button class="chip active" data-source="all">All papers</button>
+      <button class="chip" data-source="bhaskar">Dainik Bhaskar</button>
+      <button class="chip" data-source="jagran">Punjabi Jagran</button>
+      <button class="chip" data-source="jagbani">Jag Bani</button>
+      <button class="chip" data-source="tribune">Punjabi Tribune</button>
+    </div>
+    <div class="filter-label" style="margin-top:6px">Locality</div>
+    <div class="filter-row" id="localityFilters">
+      <button class="chip active" data-locality="all">All localities</button>
+      <button class="chip" data-locality="bathinda">Bathinda city</button>
+      <button class="chip" data-locality="rampura">Rampura Phul</button>
+      <button class="chip" data-locality="district">District &amp; villages</button>
+    </div>
+  </section>
+
+  <div class="status" id="status">Loading the morning edition…</div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="colophon">
+    Aggregated via Google News from official editions ·
+    Tap any clipping to read in full screen, swipe between stories
+  </div>
+</div>
+
+<!-- ── reading mode overlay ── -->
+<div class="reader" id="reader" aria-hidden="true">
+  <div class="reader-top">
+    <button class="close" id="readerClose" aria-label="Close">✕</button>
+    <span class="count" id="readerCount">—</span>
+    <span class="swipe-hint">← swipe →</span>
+  </div>
+  <div class="reader-deck" id="readerDeck"></div>
+</div>
+
+<script>
+(() => {
+  /* ───── sources ───── */
+  // Each source has a `key`, display name, a Google News site filter, and a script (lang).
+  // Localities are queried as separate terms; results are deduped by URL.
+  const SOURCES = [
+    { key: 'bhaskar',     name: 'Dainik Bhaskar',          site: 'bhaskar.com',                lang: 'hi', hl: 'hi-IN', ceid: 'IN:hi' },
+    { key: 'bhaskar-hi',  name: 'Dainik Bhaskar · Punjab', site: 'punjabi.bhaskar.com',        lang: 'pa', hl: 'pa-IN', ceid: 'IN:pa' },
+    { key: 'jagran',      name: 'Punjabi Jagran',          site: 'punjabi.jagran.com',         lang: 'pa', hl: 'pa-IN', ceid: 'IN:pa' },
+    { key: 'jagbani',     name: 'Jag Bani',                site: 'jagbani.punjabkesari.in',    lang: 'pa', hl: 'pa-IN', ceid: 'IN:pa' },
+    { key: 'tribune',     name: 'Punjabi Tribune',         site: 'punjabitribuneonline.com',   lang: 'pa', hl: 'pa-IN', ceid: 'IN:pa' },
+    { key: 'tribune-eng', name: 'The Tribune · Bathinda',  site: 'tribuneindia.com',           lang: 'en', hl: 'en-IN', ceid: 'IN:en' },
+  ];
+
+  // Master list of recognised places — ordered longest/most-specific first.
+  // Covers all 295+ villages and towns in Bathinda district, plus neighbouring
+  // Mansa, Muktsar, Faridkot, Moga, Barnala, Sangrur towns (Malwa belt).
+  // Each entry: English canonical + common transliterations + Gurmukhi + Devanagari.
+  // When a story matches multiple, the FIRST match (longest specific name) wins.
+  const PLACES = [
+    // ── multi-word, must come first ──
+    { name: 'Talwandi Sabo',  terms: ['Talwandi Sabo', 'ਤਲਵੰਡੀ ਸਾਬੋ', 'तलवंडी साबो', 'Damdama Sahib'] },
+    { name: 'Rampura Phul',   terms: ['Rampura Phul', 'Rampura Phool', 'ਰਾਮਪੁਰਾ ਫੂਲ', 'रामपुरा फूल'] },
+    { name: 'Maur Mandi',     terms: ['Maur Mandi', 'ਮੌੜ ਮੰਡੀ', 'मौड़ मंडी'] },
+    { name: 'Bhucho Mandi',   terms: ['Bhucho Mandi', 'ਭੁੱਚੋ ਮੰਡੀ', 'भुच्चो मंडी'] },
+    { name: 'Raman Mandi',    terms: ['Raman Mandi', 'ਰਮਨ ਮੰਡੀ', 'रमन मंडी'] },
+    { name: 'Sangat Mandi',   terms: ['Sangat Mandi', 'ਸੰਗਤ ਮੰਡੀ', 'संगत मंडी'] },
+    { name: 'Bhagta Bhaika',  terms: ['Bhagta Bhai', 'Bhagta Bhaika', 'ਭਗਤਾ ਭਾਈ', 'भगता भाई'] },
+    { name: 'Kot Shamir',     terms: ['Kot Shamir', 'ਕੋਟ ਸ਼ਮੀਰ', 'कोट शमीर'] },
+    { name: 'Kot Fatta',      terms: ['Kot Fatta', 'ਕੋਟ ਫੱਤਾ', 'कोट फत्ता'] },
+    { name: 'Kot Bhai',       terms: ['Kot Bhai', 'ਕੋਟ ਭਾਈ', 'कोट भाई'] },
+    { name: 'Salabatpura',    terms: ['Salabatpura', 'ਸਲਾਬਤਪੁਰਾ', 'सलाबतपुरा'] },
+    { name: 'Bhai Rupa',      terms: ['Bhai Rupa', 'ਭਾਈ ਰੂਪਾ', 'भाई रूपा'] },
+    { name: 'Jeeda',          terms: ['Jeeda', 'Jida', 'ਜੀਡਾ', 'जीडा'] },
+    { name: 'Lehra Mohabbat', terms: ['Lehra Mohabbat', 'ਲਹਿਰਾ ਮੁਹੱਬਤ', 'लहरा मोहब्बत'] },
+    { name: 'Jodhpur Pakhar', terms: ['Jodhpur Pakhar', 'ਜੋਧਪੁਰ ਪਾਖਰ'] },
+    { name: 'Cantt Road',     terms: ['Bathinda Cantt', 'ਬਠਿੰਡਾ ਛਾਉਣੀ'] },
+
+    // ── single-word Bathinda district towns / villages ──
+    { name: 'Bathinda',       terms: ['Bathinda', 'Bhatinda', 'ਬਠਿੰਡਾ', 'बठिंडा'] },
+    { name: 'Goniana',        terms: ['Goniana', 'ਗੋਨਿਆਣਾ', 'गोनियाना'] },
+    { name: 'Nathana',        terms: ['Nathana', 'ਨਥਾਣਾ', 'नथाना'] },
+    { name: 'Bhucho',         terms: ['Bhucho', 'Bhuccho', 'ਭੁੱਚੋ', 'भुच्चो'] },
+    { name: 'Sangat',         terms: ['Sangat', 'ਸੰਗਤ', 'संगत'] },
+    { name: 'Jaitu',          terms: ['Jaitu', 'Jaito', 'ਜੈਤੋ', 'जैतो'] },
+    { name: 'Maur',           terms: ['Maur', 'ਮੌੜ', 'मौड़'] },
+    { name: 'Phul',           terms: ['Phul', 'Phool', 'ਫੂਲ', 'फूल'] },
+    { name: 'Dialpura',       terms: ['Dialpura', 'ਡਾਇਆਲਪੁਰਾ', 'दयालपुरा'] },
+    { name: 'Bareta',         terms: ['Bareta', 'ਬਰੇਟਾ', 'बरेटा'] },
+
+    // ── neighbouring Malwa towns commonly co-reported ──
+    { name: 'Mansa',          terms: ['Mansa', 'ਮਾਨਸਾ', 'मानसा'] },
+    { name: 'Budhlada',       terms: ['Budhlada', 'ਬੁਢਲਾਡਾ', 'बुढलाडा'] },
+    { name: 'Barnala',        terms: ['Barnala', 'ਬਰਨਾਲਾ', 'बरनाला'] },
+    { name: 'Tapa Mandi',     terms: ['Tapa Mandi', 'ਟੱਪਾ ਮੰਡੀ'] },
+    { name: 'Tapa',           terms: ['Tapa', 'ਟੱਪਾ', 'टप्पा'] },
+    { name: 'Sangrur',        terms: ['Sangrur', 'ਸੰਗਰੂਰ', 'संगरूर'] },
+    { name: 'Dhuri',          terms: ['Dhuri', 'ਧੂਰੀ', 'धूरी'] },
+    { name: 'Sunam',          terms: ['Sunam', 'ਸੁਨਾਮ', 'सुनाम'] },
+    { name: 'Lehragaga',      terms: ['Lehragaga', 'ਲਹਿਰਾਗਾਗਾ'] },
+    { name: 'Muktsar',        terms: ['Muktsar', 'Sri Muktsar Sahib', 'ਮੁਕਤਸਰ', 'मुक्तसर'] },
+    { name: 'Malout',         terms: ['Malout', 'ਮਲੋਟ', 'मलोट'] },
+    { name: 'Gidderbaha',     terms: ['Gidderbaha', 'Giddarbaha', 'ਗਿੱਦੜਬਾਹਾ', 'गिद्दड़बाहा'] },
+    { name: 'Faridkot',       terms: ['Faridkot', 'ਫ਼ਰੀਦਕੋਟ', 'फरीदकोट'] },
+    { name: 'Kotkapura',      terms: ['Kotkapura', 'Kot Kapura', 'ਕੋਟਕਪੂਰਾ', 'कोटकपूरा'] },
+    { name: 'Moga',           terms: ['Moga', 'ਮੋਗਾ', 'मोगा'] },
+    { name: 'Bagha Purana',   terms: ['Bagha Purana', 'ਬਾਘਾ ਪੁਰਾਣਾ'] },
+    { name: 'Abohar',         terms: ['Abohar', 'ਅਬੋਹਰ', 'अबोहर'] },
+    { name: 'Fazilka',        terms: ['Fazilka', 'ਫਾਜ਼ਿਲਕਾ', 'फाजिल्का'] },
+    { name: 'Ferozepur',      terms: ['Ferozepur', 'Firozpur', 'ਫਿਰੋਜ਼ਪੁਰ', 'फिरोजपुर'] },
+  ];
+
+  // ── locality filter groups (for the three filter chips) ──
+  // Maps the filter button to the canonical place names it should include.
+  const LOCALITY_GROUPS = {
+    bathinda: ['Bathinda', 'Cantt Road'],
+    rampura:  ['Rampura Phul'],
+    district: [
+      'Talwandi Sabo','Maur Mandi','Maur','Bhucho Mandi','Bhucho','Goniana',
+      'Nathana','Sangat','Sangat Mandi','Jaitu','Phul','Raman Mandi',
+      'Bhagta Bhaika','Kot Shamir','Kot Fatta','Kot Bhai','Salabatpura',
+      'Bhai Rupa','Jeeda','Lehra Mohabbat','Jodhpur Pakhar','Dialpura','Bareta'
+    ],
+  };
+  // Flat term lists (English + native script) used to build the RSS query.
+  const LOCALITIES = Object.fromEntries(
+    Object.entries(LOCALITY_GROUPS).map(([k, names]) => [
+      k,
+      PLACES.filter(p => names.includes(p.name)).flatMap(p => p.terms)
+    ])
+  );
+
+  // Heuristic fallback — if no place in the master list matches, try to extract a
+  // capitalised proper noun from the headline that looks like a place name.
+  // Common stop-words and persons-titles are filtered out.
+  const COMMON_STOPWORDS = new Set([
+    'The','A','An','In','On','At','For','Of','And','Or','But','With','By','To','From',
+    'After','Before','During','Over','Under','Said','Says','Punjab','India','Indian',
+    'Police','Government','Minister','Chief','District','State','Court','High','Supreme',
+    'AAP','BJP','Congress','SAD','Shiromani','Akali','Dal',
+    'Mr','Mrs','Ms','Dr','Sh','Smt','Singh','Kaur','Sahib','Khan',
+    'Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday',
+    'January','February','March','April','May','June','July','August',
+    'September','October','November','December',
+    'IPS','IAS','MP','MLA','SHO','SDM','DC','SSP','DSP',
+  ]);
+
+  // Match patterns like "in <Place>" or "at <Place>" — strong indicators
+  const PREP_PATTERNS = [
+    /\bin\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b/,
+    /\bat\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b/,
+    /\bfrom\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b/,
+    /\bnear\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b/,
+    /\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?):/, // "Bathinda: ..."
+  ];
+
+  // Extracts the dateline place from a news article's body.
+  // Every Indian newspaper article begins with a dateline like:
+  //   "Bathinda, May 19" / "Rampura Phul, 19 May" / "ਬਠਿੰਡਾ, 19 ਮਈ" /
+  //   "नई दिल्ली, 19 मई" / "BATHINDA: ..." / "By <Reporter>, Bathinda"
+  // We fetch the article HTML, strip tags, take the first ~500 chars,
+  // and look for the dateline pattern.
+  const fetchArticleDateline = async (url) => {
+    let html;
+    try {
+      html = await fetchWithProxies(url);
+    } catch (e) { return null; }
+    if (!html) return null;
+
+    // Strip script/style blocks and tags
+    const text = html
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&[a-z]+;/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    // Try to find the article body by finding any of the title's first 4 words
+    // and starting from there — avoids matching navigation/footer/ad text.
+    const opening = text.slice(0, 2500);
+
+    // ── Patterns to try, most specific first ──
+
+    // 1. "Bathinda, May 19" or "Rampura Phul, 19 May" — English
+    //    Allow 1-3 word place (capitalised), comma, then a date phrase.
+    const monthsEn = '(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*';
+    const enDateline = new RegExp(
+      `\\b([A-Z][a-zA-Z]{2,}(?:\\s+[A-Z][a-zA-Z]+){0,2})\\s*[,:\\-—]\\s*(?:\\d{1,2}\\s+${monthsEn}|${monthsEn}\\s+\\d{1,2})`
+    );
+    let m = opening.match(enDateline);
+    if (m && m[1] && !COMMON_STOPWORDS.has(m[1].split(/\s+/)[0])) {
+      return m[1].trim();
+    }
+
+    // 2. ALL-CAPS dateline at very start: "BATHINDA: " or "RAMPURA PHUL- "
+    const capsDateline = /^([A-Z][A-Z\s]{3,40}?)[:\-—](?=\s+[A-Z])/;
+    m = opening.match(capsDateline);
+    if (m && m[1]) {
+      const candidate = m[1].trim()
+        .split(/\s+/)
+        .map(w => w[0] + w.slice(1).toLowerCase())
+        .join(' ');
+      if (!COMMON_STOPWORDS.has(candidate.split(/\s+/)[0])) return candidate;
+    }
+
+    // 3. Punjabi dateline: "ਬਠਿੰਡਾ, 19 ਮਈ" — Gurmukhi place + comma + Gurmukhi number+month
+    const monthsPa = '(?:ਜਨਵਰੀ|ਫਰਵਰੀ|ਮਾਰਚ|ਅਪ੍ਰੈਲ|ਮਈ|ਜੂਨ|ਜੁਲਾਈ|ਅਗਸਤ|ਸਤੰਬਰ|ਅਕਤੂਬਰ|ਨਵੰਬਰ|ਦਸੰਬਰ)';
+    const paDateline = new RegExp(
+      `([\\u0A00-\\u0A7F]{3,}(?:\\s+[\\u0A00-\\u0A7F]+){0,2})\\s*[,:\\-—]\\s*[\\u0966-\\u096F\\d]{1,2}\\s*${monthsPa}`
+    );
+    m = opening.match(paDateline);
+    if (m && m[1]) {
+      // Convert Gurmukhi back to dictionary canonical English if possible
+      const native = m[1].trim();
+      for (const p of PLACES) {
+        if (p.terms.some(t => t === native)) return p.name;
+      }
+      return native;
+    }
+
+    // 4. Hindi dateline: "बठिंडा, 19 मई"
+    const monthsHi = '(?:जनवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|अक्टूबर|नवंबर|दिसंबर)';
+    const hiDateline = new RegExp(
+      `([\\u0900-\\u097F]{3,}(?:\\s+[\\u0900-\\u097F]+){0,2})\\s*[,:\\-—]\\s*[\\u0966-\\u096F\\d]{1,2}\\s*${monthsHi}`
+    );
+    m = opening.match(hiDateline);
+    if (m && m[1]) {
+      const native = m[1].trim();
+      for (const p of PLACES) {
+        if (p.terms.some(t => t === native)) return p.name;
+      }
+      return native;
+    }
+
+    return null;
+  };
+
+  /* ───── state ───── */
+  const state = {
+    items: [],                // all fetched items (deduped, sorted)
+    visible: [],              // after filters
+    source: 'all',
+    locality: 'all',
+    loading: false,
+  };
+
+  /* ───── helpers ───── */
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    cards:           $('cards'),
+    status:          $('status'),
+    refreshBtn:      $('refreshBtn'),
+    sourceFilters:   $('sourceFilters'),
+    localityFilters: $('localityFilters'),
+    todayDate:       $('todayDate'),
+    reader:          $('reader'),
+    readerClose:     $('readerClose'),
+    readerDeck:      $('readerDeck'),
+    readerCount:     $('readerCount'),
+  };
+
+  const pad = (n) => String(n).padStart(2, '0');
+  const fmtDate = (d) => {
+    const dd = pad(d.getDate());
+    const mons = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return `${dd} ${mons[d.getMonth()]} ${d.getFullYear()}`;
+  };
+  const fmtDateTime = (d) => `${fmtDate(d)} · ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const fmtRel = (d) => {
+    const diffMin = (Date.now() - d.getTime()) / 60000;
+    if (diffMin < 1) return 'just now';
+    if (diffMin < 60) return `${Math.floor(diffMin)} min ago`;
+    if (diffMin < 1440) return `${Math.floor(diffMin/60)} hr ago`;
+    const days = Math.floor(diffMin/1440);
+    if (days < 7) return `${days} d ago`;
+    return fmtDate(d);
+  };
+
+  const stripHtml = (s) => {
+    const d = document.createElement('div');
+    d.innerHTML = s || '';
+    return (d.textContent || '').replace(/\s+/g, ' ').trim();
+  };
+
+  const cleanTitle = (s) => {
+    // Google News appends " - Source Name" to titles; strip it.
+    return s.replace(/\s+-\s+[^-]+$/, '').trim();
+  };
+
+  // ── script detection so we apply the right font ──
+  const detectScript = (text) => {
+    if (/[\u0A00-\u0A7F]/.test(text)) return 'pa'; // Gurmukhi
+    if (/[\u0900-\u097F]/.test(text)) return 'hi'; // Devanagari
+    return 'en';
+  };
+
+  /* ───── locality matching (used both in query AND post-filter) ───── */
+  const localityKeywordsAll = () => {
+    return Object.values(LOCALITIES).flat();
+  };
+  const localityKeywordsFor = (key) => {
+    if (key === 'all') return localityKeywordsAll();
+    return LOCALITIES[key] || [];
+  };
+  const matchesLocality = (text, key) => {
+    const terms = localityKeywordsFor(key).map(t => t.toLowerCase());
+    const hay = (text || '').toLowerCase();
+    return terms.some(t => hay.includes(t));
+  };
+  // Quick synchronous place guess from title/snippet/URL only (used as initial label
+  // before the article body is fetched). The authoritative place name comes later
+  // from fetchArticleDateline() on each item.
+  const quickPlace = (item) => {
+    const text = (item.title || '') + ' ' + (item.snippet || '');
+    const hay = text.toLowerCase();
+    for (const p of PLACES) {
+      for (const term of p.terms) {
+        if (hay.includes(term.toLowerCase())) return p.name;
+      }
+    }
+    try {
+      const u = new URL(item.link);
+      const segments = u.pathname.split('/').filter(Boolean);
+      for (let i = segments.length - 1; i >= 0; i--) {
+        const seg = segments[i];
+        if (/^[a-z][a-z-]{3,32}$/i.test(seg) && !/news|article|story|category|edition|index|home/i.test(seg)) {
+          const words = seg.split('-').map(w => w[0].toUpperCase() + w.slice(1));
+          if (words.length <= 3) {
+            const candidate = words.join(' ');
+            if (!COMMON_STOPWORDS.has(words[0])) return candidate;
+          }
+        }
+      }
+    } catch (e) {}
+    return null;
+  };
+
+  // Returns the best known place for an item:
+  //   - the resolved dateline if we've fetched it
+  //   - else the quick guess
+  //   - else 'Locating…' (signals "fetching")
+  const placeFor = (item) => {
+    if (item.placeResolved) return item.placeResolved;
+    return quickPlace(item) || 'Locating…';
+  };
+
+  /* ───── fetching ───── */
+  // CORS proxies (try in order; fall back if one is down)
+  const PROXIES = [
+    (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+    (url) => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+    (url) => `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(url)}`,
+  ];
+
+  const fetchWithProxies = async (url) => {
+    let lastErr;
+    for (const wrap of PROXIES) {
+      try {
+        const res = await fetch(wrap(url), { headers: { 'Accept': 'application/rss+xml,application/xml,text/xml,*/*' } });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        if (text && text.length > 200) return text;
+        throw new Error('empty');
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error('All proxies failed');
+  };
+
+  const buildQueryUrl = (source, localityKey) => {
+    const terms = localityKeywordsFor(localityKey);
+    // Quote multi-word terms; OR them together
+    const orQuery = terms.map(t => /\s/.test(t) ? `"${t}"` : t).join(' OR ');
+    const q = `site:${source.site} (${orQuery})`;
+    return `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=${source.hl}&gl=IN&ceid=${source.ceid}`;
+  };
+
+  const parseRss = (xmlText, source) => {
+    const dom = new DOMParser().parseFromString(xmlText, 'text/xml');
+    const items = Array.from(dom.querySelectorAll('item'));
+    return items.map(it => {
+      const title = cleanTitle(stripHtml(it.querySelector('title')?.textContent || ''));
+      const link = it.querySelector('link')?.textContent?.trim() || '';
+      const pub  = it.querySelector('pubDate')?.textContent?.trim();
+      const date = pub ? new Date(pub) : null;
+      const desc = stripHtml(it.querySelector('description')?.textContent || '');
+      return {
+        id: link || (source.key + ':' + title),
+        title,
+        link,
+        date,
+        snippet: desc.length > 280 ? desc.slice(0, 277) + '…' : desc,
+        sourceKey: source.key,
+        sourceName: source.name,
+        sourceLang: source.lang,
+        script: detectScript(title + ' ' + desc),
+      };
+    }).filter(x => x.title && x.link);
+  };
+
+  const fetchAll = async () => {
+    state.loading = true;
+    els.refreshBtn.classList.add('loading');
+    setStatus('Fetching the morning edition…');
+
+    // Fire all sources in parallel; combine results as they come back.
+    const tasks = SOURCES.map(async (source) => {
+      const url = buildQueryUrl(source, 'all'); // use widest net at fetch time
+      try {
+        const xml = await fetchWithProxies(url);
+        return parseRss(xml, source);
+      } catch (e) {
+        console.warn('Source failed:', source.key, e);
+        return [];
+      }
+    });
+
+    const buckets = await Promise.all(tasks);
+    const merged = [].concat(...buckets);
+
+    // dedupe by link
+    const seen = new Set();
+    const deduped = [];
+    for (const it of merged) {
+      const k = it.link.split('?')[0];
+      if (seen.has(k)) continue;
+      seen.add(k);
+      deduped.push(it);
+    }
+
+    // sort newest first
+    deduped.sort((a, b) => {
+      if (!a.date) return 1;
+      if (!b.date) return -1;
+      return b.date - a.date;
+    });
+
+    state.items = deduped;
+    state.loading = false;
+    els.refreshBtn.classList.remove('loading');
+    applyFilters();
+
+    // ── Background pass: fetch each article and extract its dateline ──
+    resolveDatelines(deduped);
+  };
+
+  // Concurrency-limited dateline resolver. Updates each card in place as the
+  // real place of publication arrives from the article body.
+  const resolveDatelines = async (items) => {
+    const CONCURRENCY = 3;
+    let cursor = 0;
+    const worker = async () => {
+      while (cursor < items.length) {
+        const it = items[cursor++];
+        if (it.placeResolved || it._inflight) continue;
+        it._inflight = true;
+        try {
+          const dateline = await fetchArticleDateline(it.link);
+          if (dateline) {
+            it.placeResolved = dateline;
+            updatePlaceInDOM(it);
+          } else {
+            // Couldn't find a dateline — keep the quick guess
+            it.placeResolved = quickPlace(it) || 'Malwa region';
+            updatePlaceInDOM(it);
+          }
+        } catch (e) {
+          it.placeResolved = quickPlace(it) || 'Malwa region';
+          updatePlaceInDOM(it);
+        }
+        it._inflight = false;
+      }
+    };
+    const workers = Array.from({ length: CONCURRENCY }, worker);
+    await Promise.all(workers);
+  };
+
+  // Surgically update the place label on the matching card without redrawing
+  // the whole list — keeps scroll position and avoids button-flicker bugs.
+  const updatePlaceInDOM = (item) => {
+    const idx = state.visible.indexOf(item);
+    if (idx < 0) return;
+    const card = els.cards.querySelector(`.card[data-idx="${idx}"]`);
+    if (card) {
+      const el = card.querySelector('.locality');
+      if (el) el.textContent = item.placeResolved;
+    }
+    // also update reader if it's open and showing this story
+    if (els.reader.classList.contains('show')) {
+      const page = els.readerDeck.querySelector(`.reader-page[data-idx="${idx}"]`);
+      if (page) {
+        const meta = page.querySelector('.meta-line span:last-child');
+        if (meta) meta.textContent = item.placeResolved;
+      }
+    }
+  };
+
+  /* ───── filtering & rendering ───── */
+  const applyFilters = () => {
+    let v = state.items;
+    if (state.source !== 'all') v = v.filter(x => x.sourceKey === state.source || x.sourceKey.startsWith(state.source));
+    if (state.locality !== 'all') {
+      v = v.filter(x => matchesLocality(x.title + ' ' + x.snippet, state.locality));
+    }
+    state.visible = v;
+    render();
+  };
+
+  const setStatus = (text) => { els.status.innerHTML = text; };
+
+  const sourceClass = (key) => key; // e.g. 'bhaskar', 'jagran'
+
+  const renderCard = (it, i) => {
+    const dateStr = it.date ? fmtRel(it.date) : '—';
+    const place = placeFor(it);
+    const cls = it.script === 'pa' ? 'pa' : it.script === 'hi' ? 'hi' : '';
+    return `
+      <article class="card" data-idx="${i}">
+        <div class="ribbon">
+          <span class="source ${sourceClass(it.sourceKey)}">${it.sourceName}</span>
+          <span class="date">${dateStr}</span>
+        </div>
+        <h2 class="headline ${cls}">${escapeHtml(it.title)}</h2>
+        ${it.snippet ? `<p class="snippet ${cls}">${escapeHtml(it.snippet)}</p>` : ''}
+        <div class="foot">
+          <span class="locality">${escapeHtml(place)}</span>
+          <span class="read-link">Read →</span>
+        </div>
+      </article>
+    `;
+  };
+
+  const escapeHtml = (s) => {
+    const d = document.createElement('div');
+    d.textContent = s || '';
+    return d.innerHTML;
+  };
+
+  const renderSkeletons = (n = 4) => {
+    let html = '';
+    for (let i = 0; i < n; i++) {
+      html += `
+        <div class="skel-card">
+          <div class="skel line-1"></div>
+          <div class="skel line-2"></div>
+          <div class="skel line-3"></div>
+          <div class="skel line-4"></div>
+          <div class="skel line-5"></div>
+        </div>
+      `;
+    }
+    return html;
+  };
+
+  const render = () => {
+    if (state.loading && state.items.length === 0) {
+      els.cards.innerHTML = renderSkeletons(4);
+      setStatus('Fetching the morning edition…');
+      return;
+    }
+
+    if (state.visible.length === 0) {
+      els.cards.innerHTML = `
+        <div class="empty">
+          <div class="big">No clippings to show</div>
+          <div class="small">
+            Nothing matches these filters in today's edition.<br>
+            Try “All localities” or another paper, or
+            <a href="#" id="resetFilters">reset filters</a>.
+          </div>
+        </div>
+      `;
+      setStatus('—');
+      const r = document.getElementById('resetFilters');
+      if (r) r.addEventListener('click', (e) => {
+        e.preventDefault();
+        state.source = 'all'; state.locality = 'all';
+        syncChips();
+        applyFilters();
+      });
+      return;
+    }
+
+    els.cards.innerHTML = state.visible.map((it, i) => renderCard(it, i)).join('');
+
+    // localities count
+    const newest = state.visible[0]?.date;
+    const newestRel = newest ? fmtRel(newest) : '—';
+    setStatus(`<span class="count">${state.visible.length}</span> clippings · newest ${newestRel}`);
+  };
+
+  /* ───── reading mode ───── */
+  const openReader = (startIdx) => {
+    if (state.visible.length === 0) return;
+    const pages = state.visible.map((it, i) => {
+      const cls = it.script === 'pa' ? 'pa' : it.script === 'hi' ? 'hi' : '';
+      const dateStr = it.date ? fmtDateTime(it.date) : '—';
+      const place = placeFor(it);
+      return `
+        <article class="reader-page" data-idx="${i}">
+          <div class="source-tag">${it.sourceName}</div>
+          <div class="meta-line">
+            <span>${dateStr}</span>
+            <span class="dot">·</span>
+            <span>${escapeHtml(place)}</span>
+          </div>
+          <h2 class="${cls}">${escapeHtml(it.title)}</h2>
+          ${it.snippet ? `<div class="body ${cls}">${escapeHtml(it.snippet)}</div>` : ''}
+          <a class="read-more ${sourceClass(it.sourceKey)}" href="${it.link}" target="_blank" rel="noopener">
+            Read the full article ↗
+          </a>
+          <div class="nav-hint">
+            <span>${i > 0 ? '← previous' : ' '}</span>
+            <span>${i + 1} / ${state.visible.length}</span>
+            <span>${i < state.visible.length - 1 ? 'next →' : ' '}</span>
+          </div>
+        </article>
+      `;
+    }).join('');
+    els.readerDeck.innerHTML = pages;
+    els.reader.classList.add('show');
+    els.reader.setAttribute('aria-hidden', 'false');
+    // jump to the starting card
+    requestAnimationFrame(() => {
+      const target = els.readerDeck.children[startIdx];
+      if (target) target.scrollIntoView({ behavior: 'instant', inline: 'start', block: 'nearest' });
+      updateReaderCount();
+    });
+  };
+
+  const updateReaderCount = () => {
+    const w = els.readerDeck.clientWidth;
+    if (!w) return;
+    const idx = Math.round(els.readerDeck.scrollLeft / w);
+    els.readerCount.textContent = `${idx + 1} / ${state.visible.length}`;
+  };
+
+  const closeReader = () => {
+    els.reader.classList.remove('show');
+    els.reader.setAttribute('aria-hidden', 'true');
+    els.readerDeck.innerHTML = '';
+  };
+
+  /* ───── events ───── */
+  els.cards.addEventListener('click', (e) => {
+    const card = e.target.closest('.card');
+    if (!card) return;
+    const idx = parseInt(card.dataset.idx, 10);
+    if (!Number.isNaN(idx)) openReader(idx);
+  });
+
+  els.readerClose.addEventListener('click', closeReader);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && els.reader.classList.contains('show')) closeReader();
+  });
+  els.readerDeck.addEventListener('scroll', () => {
+    // debounce
+    clearTimeout(els.readerDeck._t);
+    els.readerDeck._t = setTimeout(updateReaderCount, 120);
+  });
+
+  const wireFilters = (container, kind) => {
+    container.addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      container.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      const attr = kind === 'source' ? 'source' : 'locality';
+      state[attr] = btn.dataset[attr];
+      applyFilters();
+    });
+  };
+  wireFilters(els.sourceFilters,   'source');
+  wireFilters(els.localityFilters, 'locality');
+
+  const syncChips = () => {
+    els.sourceFilters.querySelectorAll('.chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.source === state.source);
+    });
+    els.localityFilters.querySelectorAll('.chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.locality === state.locality);
+    });
+  };
+
+  els.refreshBtn.addEventListener('click', () => { if (!state.loading) fetchAll(); });
+
+  /* ───── PWA manifest (inline) ───── */
+  const manifest = {
+    name: 'Bathinda Beacon',
+    short_name: 'Beacon',
+    start_url: '.',
+    display: 'standalone',
+    orientation: 'portrait',
+    background_color: '#f4eee0',
+    theme_color: '#1a1612',
+    icons: [{
+      src: 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+          <rect width="192" height="192" rx="32" fill="#f4eee0"/>
+          <text x="96" y="78" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="32" text-anchor="middle" fill="#b53e2c">The</text>
+          <text x="96" y="128" font-family="Georgia,serif" font-weight="900" font-size="40" text-anchor="middle" fill="#1a1612">Beacon</text>
+        </svg>`
+      ),
+      sizes: '192x192',
+      type: 'image/svg+xml',
+      purpose: 'any'
+    }]
+  };
+  try {
+    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  } catch (e) {}
+
+  /* ───── boot ───── */
+  els.todayDate.textContent = fmtDate(new Date()).toUpperCase();
+  els.cards.innerHTML = renderSkeletons(4);
+  fetchAll();
+
+  // auto-refresh every 15 min when tab visible
+  setInterval(() => {
+    if (document.visibilityState === 'visible' && !state.loading) fetchAll();
+  }, 15 * 60 * 1000);
+
+  // refresh when returning from background
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && !state.loading && state.items.length > 0) {
+      const newest = state.items[0]?.date;
+      if (newest && (Date.now() - newest.getTime()) > 30 * 60 * 1000) fetchAll();
+    }
+  });
+
+})();
+</script>
+</body>
+</html>

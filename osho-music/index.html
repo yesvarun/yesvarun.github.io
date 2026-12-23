@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+<title>From the World of Osho</title>
+<meta name="description" content="A meditative random radio drawing from the Music from the World of Osho collection on the Internet Archive." />
+<meta name="theme-color" content="#0a0812" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0812'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23e0b25c' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23e0b25c'/%3E%3C/svg%3E" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Osho Music" />
+
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --bg-0:#0a0812;
+    --bg-1:#1a1020;
+    --bg-glow:#3a1626;
+    --gold:#e0b25c;
+    --gold-soft:#c4964e;
+    --amber:#d47846;
+    --ink:#f3e8d6;
+    --ink-dim:#a59a8c;
+    --ink-faint:#6f6557;
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --sans:"Jost", system-ui, sans-serif;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  html,body{ height:100%; }
+
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:
+      radial-gradient(120% 80% at 50% 118%, var(--bg-glow) 0%, transparent 55%),
+      radial-gradient(100% 100% at 50% 0%, #160e1e 0%, var(--bg-0) 60%),
+      var(--bg-0);
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-between;
+    overflow:hidden;
+    position:relative;
+    padding:
+      calc(env(safe-area-inset-top) + 22px)
+      20px
+      calc(env(safe-area-inset-bottom) + 24px);
+  }
+
+  /* grain */
+  body::after{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:9;
+    opacity:.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ——— header ——— */
+  header{ text-align:center; opacity:0; animation:rise .9s .15s ease forwards; }
+  .kicker{
+    font-family:var(--sans); font-weight:400;
+    font-size:11px; letter-spacing:.46em; text-indent:.46em;
+    color:var(--gold-soft); text-transform:uppercase;
+  }
+  h1{
+    font-family:var(--serif); font-weight:300;
+    font-size:clamp(58px, 19vw, 92px); line-height:.92;
+    letter-spacing:.02em; color:var(--ink);
+    margin:.06em 0 .12em;
+    text-shadow:0 0 40px rgba(224,178,92,.18);
+  }
+  .rule{
+    width:46px; height:1px; margin:0 auto;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .tagline{
+    font-family:var(--serif); font-style:italic; font-weight:400;
+    font-size:16px; color:var(--ink-dim); margin-top:11px; letter-spacing:.02em;
+  }
+
+  /* ——— stage ——— */
+  .stage{
+    position:relative;
+    width:min(82vw, 360px); aspect-ratio:1;
+    display:grid; place-items:center;
+    opacity:0; animation:bloom 1.3s .35s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  canvas{ position:absolute; inset:0; width:100%; height:100%; }
+
+  .core{
+    position:relative; z-index:3;
+    width:31%; aspect-ratio:1; border-radius:50%;
+    display:grid; place-items:center;
+    cursor:pointer; border:none;
+    color:var(--gold);
+    background:
+      radial-gradient(circle at 50% 38%, rgba(224,178,92,.22), rgba(20,12,24,.55) 70%);
+    box-shadow:
+      0 0 0 1px rgba(224,178,92,.32) inset,
+      0 0 34px rgba(224,178,92,.14),
+      0 14px 40px rgba(0,0,0,.5);
+    backdrop-filter:blur(3px);
+    transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease;
+  }
+  .core:hover{ transform:scale(1.05); }
+  .core:active{ transform:scale(.97); }
+  .core svg{ width:42%; height:42%; display:block; filter:drop-shadow(0 0 10px rgba(224,178,92,.5)); }
+  .core.loading{ pointer-events:none; }
+  .core.loading svg{ opacity:.25; }
+  .spinner{
+    position:absolute; width:54%; height:54%; border-radius:50%;
+    border:1.5px solid transparent; border-top-color:var(--gold);
+    opacity:0; transition:opacity .3s ease;
+  }
+  .core.loading .spinner{ opacity:.85; animation:spin 1s linear infinite; }
+
+  /* ——— now playing ——— */
+  .now{
+    text-align:center; min-height:74px;
+    display:flex; flex-direction:column; gap:6px; align-items:center; justify-content:center;
+    opacity:0; animation:rise .9s .5s ease forwards;
+  }
+  .status{
+    font-family:var(--sans); font-weight:400;
+    font-size:10.5px; letter-spacing:.36em; text-indent:.36em;
+    text-transform:uppercase; color:var(--gold-soft);
+  }
+  .track{
+    font-family:var(--serif); font-style:italic; font-weight:400;
+    font-size:clamp(22px,6.6vw,28px); color:var(--ink); line-height:1.15;
+    max-width:24ch; transition:opacity .5s ease, transform .5s ease;
+  }
+  .track.swap{ opacity:0; transform:translateY(7px); }
+  .meta{ font-family:var(--sans); font-weight:300; font-size:12px; letter-spacing:.14em; color:var(--ink-faint); }
+
+  /* ——— controls ——— */
+  .controls{
+    display:flex; align-items:center; gap:30px;
+    opacity:0; animation:rise .9s .62s ease forwards;
+  }
+  .ctl{
+    appearance:none; background:none; border:none; cursor:pointer;
+    width:50px; height:50px; border-radius:50%;
+    display:grid; place-items:center; color:var(--ink-dim);
+    border:1px solid rgba(224,178,92,.22);
+    transition:color .3s ease, border-color .3s ease, transform .3s ease, background .3s ease;
+  }
+  .ctl:hover{ color:var(--gold); border-color:rgba(224,178,92,.55); background:rgba(224,178,92,.06); }
+  .ctl:active{ transform:scale(.92); }
+  .ctl svg{ width:20px; height:20px; }
+  .ctl .lbl{ display:none; }
+
+  footer{
+    text-align:center; opacity:0; animation:rise .9s .8s ease forwards;
+  }
+  .note{ font-family:var(--sans); font-weight:300; font-size:10.5px; letter-spacing:.22em; color:var(--ink-faint); text-transform:uppercase; }
+  .note a{ color:var(--gold-soft); text-decoration:none; border-bottom:1px solid rgba(196,150,78,.3); }
+
+  .breath{
+    font-family:var(--serif); font-style:italic; font-size:13px;
+    color:var(--ink-faint); margin-bottom:9px; letter-spacing:.16em;
+  }
+
+  @keyframes rise{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;} }
+  @keyframes bloom{ from{opacity:0; transform:scale(.86);} to{opacity:1; transform:scale(1);} }
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+
+  @media (max-height:720px){
+    h1{ font-size:clamp(48px,15vw,72px); }
+    .stage{ width:min(70vw,300px); }
+    .tagline{ margin-top:7px; }
+  }
+
+  .fallback{
+    width:min(86vw,380px); display:flex; flex-direction:column; align-items:center; gap:7px;
+    opacity:0; animation:rise .9s .92s ease forwards;
+  }
+  .fallback-label{
+    font-family:var(--sans); font-weight:300; font-size:10px;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint);
+  }
+  .fallback audio{
+    width:100%; height:38px; border-radius:20px;
+    background:rgba(224,178,92,.06);
+    border:1px solid rgba(224,178,92,.18);
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="kicker">From the World of</div>
+    <h1>Osho</h1>
+    <div class="rule"></div>
+    <div class="tagline">a random current of meditation music</div>
+  </header>
+
+  <div class="stage">
+    <canvas id="viz"></canvas>
+    <button class="core" id="core" aria-label="Play">
+      <span class="spinner"></span>
+      <svg id="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.2v13.6c0 .9 1 1.5 1.78 1.04l10.5-6.8a1.2 1.2 0 0 0 0-2.08L9.78 4.16C9 3.7 8 4.3 8 5.2z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="now">
+    <div class="status" id="status">Tap the centre to begin</div>
+    <div class="track" id="track">Silence, before the first note</div>
+    <div class="meta" id="meta"></div>
+  </div>
+
+  <div class="controls">
+    <button class="ctl" id="stopBtn" aria-label="Stop" title="Stop">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+      <span class="lbl">Stop</span>
+    </button>
+    <button class="ctl" id="nextBtn" aria-label="Draw another track" title="Another track">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/>
+      </svg>
+      <span class="lbl">Another</span>
+    </button>
+  </div>
+
+  <footer>
+    <div class="breath">breathe&nbsp;·&nbsp;witness&nbsp;·&nbsp;let&nbsp;go</div>
+    <div class="note">Streaming from the <a href="https://archive.org/details/OshoMusicFromTheWorldOfOshoCD005Song005RhythmOfLife" target="_blank" rel="noopener">Internet Archive</a></div>
+  </footer>
+
+  <div class="fallback" id="fallback">
+    <div class="fallback-label">basic player — use this if the circle stays silent</div>
+    <audio id="audio" preload="none" controls playsinline></audio>
+  </div>
+
+<script>
+(() => {
+  "use strict";
+
+  const ITEM = "OshoMusicFromTheWorldOfOshoCD005Song005RhythmOfLife";
+  const BASE = "https://archive.org/download/" + ITEM + "/";
+  const META = "https://archive.org/metadata/" + ITEM;
+
+  // Curated fallback (verified tracks) used if the live catalogue can't load.
+  // Stored WITHOUT extension — the player picks .ogg / .mp3 per browser.
+  const FALLBACK = [
+    "Osho_Music from the world of Osho_CD001_Song001_Trance Till You Dance",
+    "Osho_Music from the world of Osho_CD001_Song002_Heart Song",
+    "Osho_Music from the world of Osho_CD001_Song003_Black Meets White",
+    "Osho_Music from the world of Osho_CD001_Song004_Meeting Point",
+    "Osho_Music from the world of Osho_CD001_Song005_Percussion Loaded",
+    "Osho_Music from the world of Osho_CD001_Song006_Fullness And Emptiness",
+    "Osho_Music from the world of Osho_CD001_Song007_Wild Waves",
+    "Osho_Music from the world of Osho_CD001_Song008_This Beautiful Evening",
+    "Osho_Music from the world of Osho_CD001_Song009_After The Silence"
+  ];
+
+  // ——— elements ———
+  const audio   = document.getElementById("audio");
+  const core    = document.getElementById("core");
+  const icon    = document.getElementById("icon");
+  const statusEl= document.getElementById("status");
+  const trackEl = document.getElementById("track");
+  const metaEl  = document.getElementById("meta");
+  const stopBtn = document.getElementById("stopBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const canvas  = document.getElementById("viz");
+  const ctx2d   = canvas.getContext("2d");
+
+  const ICON_PLAY  = '<path d="M8 5.2v13.6c0 .9 1 1.5 1.78 1.04l10.5-6.8a1.2 1.2 0 0 0 0-2.08L9.78 4.16C9 3.7 8 4.3 8 5.2z"/>';
+  const ICON_PAUSE = '<rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/>';
+
+  let tracks = FALLBACK.slice();
+  let lastIndex = -1;
+  let isLoading = false;
+  let failCount = 0;
+
+  // ——— catalogue ———
+  // Prefer OGG where the browser supports it (these are the original files and
+  // are guaranteed to exist); otherwise lead with MP3. We keep both as a
+  // per-track fallback chain so a missing derivative just rolls to the next.
+  const CAN_OGG = !!document.createElement("audio").canPlayType('audio/ogg; codecs="vorbis"');
+  const FORMATS = CAN_OGG ? ["ogg", "mp3"] : ["mp3", "ogg"];
+
+  function parseName(base){
+    const m = base.match(/_CD0*(\d+)_Song0*(\d+)_(.+)$/);
+    if (m) return { title: m[3].trim(), meta: "CD " + (+m[1]) + " · track " + (+m[2]) };
+    return { title: base.replace(/^Osho_/, "").replace(/_/g, " "), meta: "" };
+  }
+
+  function stripExt(name){ return name.replace(/\.(ogg|mp3|flac|wav)$/i, ""); }
+
+  async function loadCatalogue(){
+    try{
+      const r = await fetch(META, { cache: "no-store" });
+      if (!r.ok) throw 0;
+      const j = await r.json();
+      const bases = (j.files || [])
+        .filter(f => /ogg|mp3/i.test(f.format || "") || /\.(ogg|mp3)$/i.test(f.name || ""))
+        .map(f => stripExt(f.name));
+      // de-duplicate base names (ogg + mp3 of the same track collapse to one)
+      const seen = {}, uniq = [];
+      for (const b of bases){ if (!seen[b]){ seen[b] = 1; uniq.push(b); } }
+      if (uniq.length > 4){ tracks = uniq; }
+    }catch(e){ /* keep fallback */ }
+  }
+
+  function urlFor(base, fmt){ return BASE + encodeURIComponent(base + "." + fmt); }
+
+  function pickRandom(){
+    if (tracks.length === 1) return 0;
+    let i; do { i = Math.floor(Math.random() * tracks.length); } while (i === lastIndex);
+    lastIndex = i; return i;
+  }
+
+  // ——— transport ———
+  let formatQueue = [];   // remaining formats to try for the current track
+  let currentBase = "";
+
+  function setIcon(playing){ icon.innerHTML = playing ? ICON_PAUSE : ICON_PLAY; core.setAttribute("aria-label", playing ? "Pause" : "Play"); }
+  function swapTrackText(title, meta){
+    trackEl.classList.add("swap");
+    setTimeout(() => { trackEl.textContent = title; metaEl.textContent = meta || ""; trackEl.classList.remove("swap"); }, 260);
+  }
+  function setLoading(on){ isLoading = on; core.classList.toggle("loading", on); if (on) statusEl.textContent = "Drawing a track from the silence…"; }
+
+  function tryNextFormat(){
+    if (!formatQueue.length){            // every format failed for this track
+      setLoading(false);
+      failCount++;
+      const codes = {1:"load aborted", 2:"network blocked", 3:"decode error", 4:"format unsupported / file missing"};
+      const c = (audio.error && audio.error.code) || 0;
+      if (failCount >= 5){
+        setIcon(false);
+        statusEl.textContent = "Audio won't load here (" + (codes[c] || "error " + c) + "). Open this file in Chrome or Safari, or use the basic player below.";
+        return;
+      }
+      statusEl.textContent = "Couldn't play that one (" + (codes[c] || "error " + c) + ") — drawing another…";
+      setTimeout(playRandom, 600);
+      return;
+    }
+    const fmt = formatQueue.shift();
+    audio.src = urlFor(currentBase, fmt);
+    audio.play().catch(() => {});        // failures surface through the 'error' event
+  }
+
+  function loadAndPlay(index){
+    currentBase = tracks[index];
+    const { title, meta } = parseName(currentBase);
+    setLoading(true);
+    swapTrackText(title, meta);
+    formatQueue = FORMATS.slice();
+    tryNextFormat();
+  }
+
+  function playRandom(){ loadAndPlay(pickRandom()); }
+
+  function toggle(){
+    if (isLoading) return;
+    if (!audio.src){ playRandom(); return; }
+    if (audio.paused){ audio.play().catch(()=>{}); }
+    else { audio.pause(); }
+  }
+
+  function stopAll(){
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+    setIcon(false);
+    statusEl.textContent = "Stillness";
+    setLoading(false);
+  }
+
+  // ——— audio element events ———
+  audio.addEventListener("playing", () => { failCount = 0; setLoading(false); setIcon(true); statusEl.textContent = "Now playing"; });
+  audio.addEventListener("pause",   () => { if (!isLoading){ setIcon(false); if (audio.src) statusEl.textContent = "Paused"; } });
+  audio.addEventListener("waiting", () => { if (audio.src) setLoading(true); });
+  audio.addEventListener("ended",   () => { failCount = 0; playRandom(); });
+  audio.addEventListener("error",   () => {
+    if (!audio.src) return;
+    // try the next format for this same track; tryNextFormat skips on exhaustion
+    tryNextFormat();
+  });
+
+  core.addEventListener("click", toggle);
+  stopBtn.addEventListener("click", stopAll);
+  nextBtn.addEventListener("click", () => { if (!isLoading) playRandom(); });
+
+  // ——— visualiser ———
+  let W = 0, H = 0, DPR = 1, cx = 0, cy = 0, R = 0;
+  function resize(){
+    const rect = canvas.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(rect.width * DPR));
+    H = Math.max(1, Math.round(rect.height * DPR));
+    canvas.width = W; canvas.height = H;
+    cx = W / 2; cy = H / 2; R = Math.min(W, H) / 2;
+  }
+  window.addEventListener("resize", resize);
+
+  const PETALS = 56;
+  const eased = new Float32Array(PETALS);
+  let t0 = performance.now();
+
+  function draw(now){
+    requestAnimationFrame(draw);
+    const t = (now - t0) / 1000;
+    ctx2d.clearRect(0, 0, W, H);
+
+    // breath: a calm ~7s sine so the form is alive even in silence
+    const breath = 0.5 + 0.5 * Math.sin(t * (Math.PI * 2 / 7));
+    const playing = !audio.paused && !!audio.src;
+
+    // playback drives a livelier motion; silence settles into a slow breath
+    let energy = 0;
+    if (playing){
+      energy = 0.34
+        + 0.20 * (0.5 + 0.5 * Math.sin(t * 2.3))
+        + 0.12 * (0.5 + 0.5 * Math.sin(t * 3.7 + 1.2));
+    }
+    const pulse = energy * 0.7 + breath * 0.18;
+
+    // central glow
+    const gR = R * (0.30 + pulse * 0.34);
+    const g = ctx2d.createRadialGradient(cx, cy, 0, cx, cy, gR);
+    g.addColorStop(0, "rgba(224,178,92," + (0.34 + pulse * 0.4) + ")");
+    g.addColorStop(0.45, "rgba(212,120,70," + (0.10 + pulse * 0.16) + ")");
+    g.addColorStop(1, "rgba(212,120,70,0)");
+    ctx2d.fillStyle = g;
+    ctx2d.beginPath(); ctx2d.arc(cx, cy, gR, 0, Math.PI * 2); ctx2d.fill();
+
+    // decorative slow mandala rings
+    ctx2d.lineWidth = Math.max(1, R * 0.004);
+    drawRing(R * 0.92, 24, t * 0.06, "rgba(196,150,78,0.16)", 0.10);
+    drawRing(R * 0.74, 16, -t * 0.09, "rgba(224,178,92,0.22)", 0.16);
+
+    // petals: a dancing ring while playing, a gentle wave while idle
+    const baseLen = R * 0.40;
+    const span    = R * 0.42;
+    const ct = audio.currentTime || 0;
+    for (let i = 0; i < PETALS; i++){
+      let target;
+      if (playing){
+        target = 0.26
+          + 0.30 * (0.5 + 0.5 * Math.sin(t * 1.7 + i * 0.40))
+          + 0.18 * (0.5 + 0.5 * Math.sin(t * 2.9 - i * 0.23))
+          + 0.10 * (0.5 + 0.5 * Math.sin(ct * 0.7 + i * 0.95));
+      } else {
+        target = 0.12 + 0.12 * (0.5 + 0.5 * Math.sin(t * 1.1 + i * 0.5)) + breath * 0.08;
+      }
+      if (target > 1) target = 1;
+      eased[i] += (target - eased[i]) * 0.18;
+      const len = baseLen + eased[i] * span;
+      const ang = (i / PETALS) * Math.PI * 2 - Math.PI / 2 + t * 0.04;
+
+      const x0 = cx + Math.cos(ang) * (R * 0.30);
+      const y0 = cy + Math.sin(ang) * (R * 0.30);
+      const x1 = cx + Math.cos(ang) * len;
+      const y1 = cy + Math.sin(ang) * len;
+
+      const grad = ctx2d.createLinearGradient(x0, y0, x1, y1);
+      const a = 0.30 + eased[i] * 0.55;
+      grad.addColorStop(0, "rgba(212,120,70," + (a * 0.5) + ")");
+      grad.addColorStop(1, "rgba(224,178,92," + a + ")");
+      ctx2d.strokeStyle = grad;
+      ctx2d.lineWidth = Math.max(1, R * 0.0075);
+      ctx2d.lineCap = "round";
+      ctx2d.beginPath(); ctx2d.moveTo(x0, y0); ctx2d.lineTo(x1, y1); ctx2d.stroke();
+
+      // petal tip
+      ctx2d.fillStyle = "rgba(224,178,92," + (a) + ")";
+      ctx2d.beginPath(); ctx2d.arc(x1, y1, Math.max(1, R * 0.006), 0, Math.PI * 2); ctx2d.fill();
+    }
+
+    // thin halo around the core
+    ctx2d.strokeStyle = "rgba(224,178,92," + (0.25 + pulse * 0.3) + ")";
+    ctx2d.lineWidth = Math.max(1, R * 0.006);
+    ctx2d.beginPath(); ctx2d.arc(cx, cy, R * (0.285 + pulse * 0.02), 0, Math.PI * 2); ctx2d.stroke();
+  }
+
+  function drawRing(radius, count, rot, color, dotAlpha){
+    ctx2d.strokeStyle = color;
+    ctx2d.beginPath(); ctx2d.arc(cx, cy, radius, 0, Math.PI * 2); ctx2d.stroke();
+    ctx2d.fillStyle = "rgba(224,178,92," + dotAlpha + ")";
+    for (let i = 0; i < count; i++){
+      const a = rot + (i / count) * Math.PI * 2;
+      const x = cx + Math.cos(a) * radius;
+      const y = cy + Math.sin(a) * radius;
+      ctx2d.beginPath(); ctx2d.arc(x, y, Math.max(1, R * 0.007), 0, Math.PI * 2); ctx2d.fill();
+    }
+  }
+
+  // ——— boot ———
+  resize();
+  requestAnimationFrame(draw);
+  loadCatalogue();
+
+  // ——— lock screen / notification controls ———
+  if ("mediaSession" in navigator){
+    const ms = navigator.mediaSession;
+    const on = (a, f) => { try { ms.setActionHandler(a, f); } catch(e){} };
+    on("play",  () => { if (audio.src) audio.play().catch(()=>{}); else playRandom(); });
+    on("pause", () => audio.pause());
+    on("nexttrack", () => { if (!isLoading) playRandom(); });
+    on("stop",  stopAll);
+    audio.addEventListener("playing", () => {
+      const { title, meta } = parseName(currentBase);
+      ms.metadata = new MediaMetadata({
+        title: title, artist: "From the World of Osho", album: meta,
+        artwork: [{ src: "icon-512.png", sizes: "512x512", type: "image/png" }]
+      });
+      ms.playbackState = "playing";
+    });
+    audio.addEventListener("pause", () => { ms.playbackState = audio.src ? "paused" : "none"; });
+  }
+
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#0a0908" />
+<title>Wayfarer · Travel Announcer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --bg: #0a0908;
+    --bg-2: #1a1410;
+    --bg-3: #241a13;
+    --fg: #f5ebd6;
+    --fg-dim: #a89679;
+    --fg-faint: #5c4f3d;
+    --accent: #e8b04b;
+    --accent-2: #d4654a;
+    --line: rgba(245, 235, 214, 0.08);
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+  html, body { height: 100%; width: 100%; overflow: hidden; }
+  body {
+    background: radial-gradient(ellipse 120% 80% at 50% 0%, var(--bg-2) 0%, var(--bg) 70%);
+    color: var(--fg);
+    font-family: var(--serif);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    user-select: none;
+    -webkit-user-select: none;
+    overscroll-behavior: none;
+    position: fixed;
+    inset: 0;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    z-index: 1;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(ellipse 100% 70% at 50% 100%, rgba(232,176,75,0.08), transparent 60%);
+  }
+
+  .app {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: max(env(safe-area-inset-top), 16px) 20px max(env(safe-area-inset-bottom), 14px);
+    gap: 12px;
+  }
+
+  /* ───── header ───── */
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+  }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--fg-faint);
+  }
+  .dot.live { background: var(--accent); animation: pulse 2s ease-in-out infinite; }
+  .dot.err  { background: var(--accent-2); }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(232,176,75,0.6); }
+    50%      { box-shadow: 0 0 0 7px rgba(232,176,75,0); }
+  }
+  .top .clock { font-variant-numeric: tabular-nums; }
+
+  /* ───── hero ───── */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+  .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .label::before {
+    content: ''; width: 22px; height: 1px; background: var(--accent);
+  }
+  .place {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(40px, 11vw, 84px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    font-variation-settings: 'opsz' 144;
+    color: var(--fg);
+    word-break: break-word;
+    transition: opacity 0.5s ease;
+  }
+  .place .arrival {
+    display: block;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.36em;
+    color: var(--fg-dim);
+    margin-bottom: 0.15em;
+    letter-spacing: 0;
+  }
+  .region {
+    margin-top: 10px;
+    font-size: clamp(13px, 3.4vw, 16px);
+    color: var(--fg-dim);
+    font-style: italic;
+    font-weight: 300;
+  }
+  .address {
+    margin-top: 14px;
+    font-size: clamp(11px, 2.9vw, 13px);
+    line-height: 1.5;
+    color: var(--fg-dim);
+    border-left: 2px solid var(--accent);
+    padding-left: 12px;
+    max-width: 580px;
+  }
+  .address .tag {
+    display: block;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-bottom: 5px;
+  }
+
+  /* ───── map ───── */
+  .map-wrap {
+    flex: 1;
+    min-height: 140px;
+    position: relative;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  #map {
+    height: 100%;
+    width: 100%;
+    background: var(--bg-2);
+  }
+  /* hide leaflet attribution prefix flag for cleaner look */
+  .leaflet-control-attribution {
+    background: rgba(10,9,8,0.7) !important;
+    color: var(--fg-faint) !important;
+    font-family: var(--mono) !important;
+    font-size: 9px !important;
+    letter-spacing: 0.05em;
+    padding: 2px 6px !important;
+  }
+  .leaflet-control-attribution a { color: var(--fg-dim) !important; }
+  /* glowing pin marker */
+  .pin {
+    width: 18px !important;
+    height: 18px !important;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(232,176,75,0.6);
+    animation: ping 2s ease-out infinite;
+  }
+  @keyframes ping {
+    0%   { box-shadow: 0 0 0 0 rgba(232,176,75,0.7); }
+    100% { box-shadow: 0 0 0 24px rgba(232,176,75,0); }
+  }
+  .map-badge {
+    position: absolute;
+    bottom: 8px; left: 8px;
+    background: rgba(10,9,8,0.7);
+    border: 1px solid var(--line);
+    padding: 4px 8px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+    z-index: 400;
+    pointer-events: none;
+  }
+
+  /* ───── stats strip ───── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .stat {
+    background: var(--bg);
+    padding: 10px 10px;
+  }
+  .stat .k {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-bottom: 3px;
+  }
+  .stat .v {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ───── controls ───── */
+  .controls {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .btn {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 12px 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.on {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+  .btn .icon { font-size: 12px; }
+
+  /* ───── start gate ───── */
+  .gate {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    text-align: center;
+  }
+  .gate h1 {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-style: italic;
+    font-size: clamp(48px, 16vw, 96px);
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    margin-bottom: 8px;
+  }
+  .gate .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 40px;
+  }
+  .gate p {
+    color: var(--fg-dim);
+    max-width: 380px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    font-size: 15px;
+  }
+  .gate .go {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 18px 36px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+  .gate .go:active { transform: scale(0.97); }
+
+  .flash {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background: radial-gradient(circle at center, rgba(232,176,75,0.25), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .flash.show { opacity: 1; }
+
+  .hidden { display: none !important; }
+
+  @media (max-height: 700px) {
+    .app { padding: 12px 16px; gap: 8px; }
+    .address { margin-top: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="flash" id="flash"></div>
+
+<div class="gate" id="gate">
+  <div class="tag">·  travel companion  ·</div>
+  <h1>Wayfarer</h1>
+  <p>I'll watch your location and announce each village, town, and city you pass through. Address refreshes every 30 seconds.</p>
+  <button class="go" id="startBtn">Begin journey</button>
+</div>
+
+<div class="app">
+  <div class="top">
+    <div class="brand">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Standing by</span>
+    </div>
+    <div class="clock" id="clock">—— : ——</div>
+  </div>
+
+  <div class="hero">
+    <div class="label">Now passing through</div>
+    <div class="place" id="place">
+      <span class="arrival">awaiting signal</span>
+      ———
+    </div>
+    <div class="region" id="region"></div>
+
+    <div class="address" id="addrBox" style="display:none">
+      <span class="tag">Full address</span>
+      <span id="addressText">—</span>
+    </div>
+  </div>
+
+  <div class="map-wrap">
+    <div id="map"></div>
+    <div class="map-badge" id="mapBadge">dark</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Latitude</div><div class="v" id="lat">—</div></div>
+    <div class="stat"><div class="k">Longitude</div><div class="v" id="lon">—</div></div>
+    <div class="stat"><div class="k">Speed</div><div class="v" id="speed">—</div></div>
+  </div>
+
+  <div class="controls">
+    <button class="btn on" id="voiceBtn">
+      <span class="icon">🔊</span><span id="voiceLabel">Voice</span>
+    </button>
+    <button class="btn" id="repeatBtn">
+      <span class="icon">↻</span> Repeat
+    </button>
+    <button class="btn" id="layerBtn">
+      <span class="icon">▦</span> Map
+    </button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(() => {
+  const state = {
+    lastPlaceKey: null,
+    voiceOn: true,
+    voices: [],
+    inFlight: false,
+    timer: null,
+    speakTimer: null,
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    gate:        $('gate'),
+    startBtn:    $('startBtn'),
+    statusDot:   $('statusDot'),
+    statusText:  $('statusText'),
+    clock:       $('clock'),
+    place:       $('place'),
+    region:      $('region'),
+    addrBox:     $('addrBox'),
+    addressText: $('addressText'),
+    lat:         $('lat'),
+    lon:         $('lon'),
+    speed:       $('speed'),
+    voiceBtn:    $('voiceBtn'),
+    voiceLabel:  $('voiceLabel'),
+    repeatBtn:   $('repeatBtn'),
+    layerBtn:    $('layerBtn'),
+    flash:       $('flash'),
+    mapBadge:    $('mapBadge'),
+  };
+
+  // ───── clock ─────
+  const tickClock = () => {
+    const d = new Date();
+    els.clock.textContent =
+      String(d.getHours()).padStart(2, '0') + ':' +
+      String(d.getMinutes()).padStart(2, '0') + ':' +
+      String(d.getSeconds()).padStart(2, '0');
+  };
+  setInterval(tickClock, 1000);
+  tickClock();
+
+  const setStatus = (text, kind = 'live') => {
+    els.statusText.textContent = text;
+    els.statusDot.className = 'dot ' + (kind === 'err' ? 'err' : kind === 'idle' ? '' : 'live');
+  };
+
+  // ───── speech ─────
+  const loadVoices = () => {
+    state.voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  };
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    speechSynthesis.onvoiceschanged = loadVoices;
+  }
+  const pickVoice = () => {
+    if (!state.voices.length) return null;
+    return state.voices.find(v => /en[-_]/i.test(v.lang)) || state.voices[0];
+  };
+
+  // speak the same phrase three times with a ~1-second pause between each
+  const speakThrice = (text) => {
+    if (!state.voiceOn || !('speechSynthesis' in window) || !text) return;
+    try {
+      speechSynthesis.cancel();
+      if (state.speakTimer) { clearTimeout(state.speakTimer); state.speakTimer = null; }
+
+      let count = 0;
+      const speakNext = () => {
+        if (!state.voiceOn || count >= 3) return;
+        count++;
+        const u = new SpeechSynthesisUtterance(text);
+        const v = pickVoice();
+        if (v) u.voice = v;
+        u.rate = 0.92;
+        u.pitch = 1.0;
+        u.volume = 1.0;
+        u.onend = () => {
+          if (count < 3) {
+            state.speakTimer = setTimeout(speakNext, 1000);
+          }
+        };
+        // fallback in case onend never fires (some Android voices)
+        const guess = Math.max(1500, text.length * 90);
+        state.speakTimer = setTimeout(() => {
+          if (!speechSynthesis.speaking && count < 3) speakNext();
+        }, guess + 1000);
+        speechSynthesis.speak(u);
+      };
+      speakNext();
+    } catch (e) { /* silent */ }
+  };
+
+  const flash = () => {
+    els.flash.classList.add('show');
+    setTimeout(() => els.flash.classList.remove('show'), 700);
+  };
+
+  // ───── wake lock ─────
+  let wakeLock = null;
+  const requestWakeLock = async () => {
+    if (!('wakeLock' in navigator)) return;
+    try {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    } catch (e) {}
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') requestWakeLock();
+  });
+
+  // ───── map (multiple OSM-based styles) ─────
+  let map = null, marker = null, tileLayer = null;
+  const tileStyles = [
+    {
+      name: 'dark',
+      url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+      attribution: '© OpenStreetMap · © CARTO',
+      subdomains: 'abcd',
+    },
+    {
+      name: 'voyager',
+      url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+      attribution: '© OpenStreetMap · © CARTO',
+      subdomains: 'abcd',
+    },
+    {
+      name: 'standard',
+      url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      attribution: '© OpenStreetMap contributors',
+      subdomains: 'abc',
+    },
+    {
+      name: 'topo',
+      url: 'https://{a-c}.tile.opentopomap.org/{z}/{x}/{y}.png'.replace('{a-c}', '{s}'),
+      attribution: '© OpenStreetMap · OpenTopoMap (CC-BY-SA)',
+      subdomains: 'abc',
+    },
+  ];
+  let styleIdx = 0;
+
+  const applyStyle = (idx) => {
+    if (!map) return;
+    styleIdx = ((idx % tileStyles.length) + tileStyles.length) % tileStyles.length;
+    const s = tileStyles[styleIdx];
+    if (tileLayer) map.removeLayer(tileLayer);
+    tileLayer = L.tileLayer(s.url, {
+      attribution: s.attribution,
+      subdomains: s.subdomains,
+      maxZoom: 18,
+    }).addTo(map);
+    els.mapBadge.textContent = s.name;
+  };
+
+  const initMap = () => {
+    if (typeof L === 'undefined') return;
+    try {
+      map = L.map('map', {
+        zoomControl: false,
+        attributionControl: true,
+        dragging: true,
+        tap: true,
+      }).setView([20, 0], 2);
+      applyStyle(0);
+      const icon = L.divIcon({ className: 'pin', iconSize: [18, 18], iconAnchor: [9, 9] });
+      marker = L.marker([20, 0], { icon }).addTo(map);
+    } catch (e) {
+      console.warn('Map failed:', e);
+    }
+  };
+
+  const updateMap = (lat, lon) => {
+    if (!map || !marker) return;
+    map.setView([lat, lon], 13, { animate: true, duration: 0.8 });
+    marker.setLatLng([lat, lon]);
+  };
+
+  // ───── geolocation ─────
+  const getPosition = () => new Promise((resolve, reject) => {
+    if (!('geolocation' in navigator)) return reject(new Error('Geolocation not supported'));
+    navigator.geolocation.getCurrentPosition(
+      resolve, reject,
+      { enableHighAccuracy: true, maximumAge: 15000, timeout: 20000 }
+    );
+  });
+
+  const reverseGeocode = async (lat, lon) => {
+    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=14&addressdetails=1&accept-language=en`;
+    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+    if (!res.ok) throw new Error('Geocoder ' + res.status);
+    return res.json();
+  };
+
+  const placeFromAddress = (a = {}) => {
+    const candidates = [
+      ['village',       a.village],
+      ['hamlet',        a.hamlet],
+      ['town',          a.town],
+      ['suburb',        a.suburb],
+      ['neighbourhood', a.neighbourhood],
+      ['city',          a.city],
+      ['municipality',  a.municipality],
+      ['county',        a.county],
+      ['state_district',a.state_district],
+      ['state',         a.state],
+    ];
+    for (const [kind, val] of candidates) {
+      if (val) return { kind, name: val };
+    }
+    return { kind: 'area', name: 'Unknown area' };
+  };
+
+  const regionLine = (a = {}) => {
+    const parts = [];
+    if (a.county || a.state_district) parts.push(a.county || a.state_district);
+    if (a.state) parts.push(a.state);
+    if (a.country) parts.push(a.country);
+    return parts.filter(Boolean).join(' · ');
+  };
+
+  // ───── main refresh ─────
+  const refresh = async (manual = false) => {
+    if (state.inFlight) return;
+    state.inFlight = true;
+    setStatus('Locating…');
+
+    try {
+      const pos = await getPosition();
+      const { latitude, longitude, speed } = pos.coords;
+
+      els.lat.textContent = latitude.toFixed(5) + '°';
+      els.lon.textContent = longitude.toFixed(5) + '°';
+      if (speed != null && !Number.isNaN(speed)) {
+        els.speed.textContent = Math.max(0, speed * 3.6).toFixed(0) + ' km/h';
+      } else {
+        els.speed.textContent = '—';
+      }
+
+      updateMap(latitude, longitude);
+
+      setStatus('Resolving address…');
+      const data = await reverseGeocode(latitude, longitude);
+      const addr = data.address || {};
+      const { name } = placeFromAddress(addr);
+      const region = regionLine(addr);
+      const display = data.display_name || '—';
+
+      const isNewPlace = name && name !== state.lastPlaceKey;
+      els.place.innerHTML = isNewPlace
+        ? `<span class="arrival">now entering</span>${name}`
+        : `<span class="arrival">passing through</span>${name}`;
+      els.region.textContent = region;
+      els.addrBox.style.display = '';
+      els.addressText.textContent = display;
+
+      if (manual) {
+        speakThrice(name);
+        flash();
+      } else if (isNewPlace) {
+        speakThrice(state.lastPlaceKey === null ? name : name);
+        flash();
+      }
+      state.lastPlaceKey = name;
+
+      setStatus('Live · refreshes every 30s');
+    } catch (err) {
+      const msg = (err && err.code === 1) ? 'Location permission denied'
+                : (err && err.code === 2) ? 'Position unavailable'
+                : (err && err.code === 3) ? 'Location timed out'
+                : 'Network or signal issue';
+      setStatus(msg, 'err');
+    } finally {
+      state.inFlight = false;
+    }
+  };
+
+  // ───── controls ─────
+  els.voiceBtn.addEventListener('click', () => {
+    state.voiceOn = !state.voiceOn;
+    els.voiceBtn.classList.toggle('on', state.voiceOn);
+    els.voiceLabel.textContent = state.voiceOn ? 'Voice' : 'Muted';
+    if (!state.voiceOn && 'speechSynthesis' in window) {
+      speechSynthesis.cancel();
+      if (state.speakTimer) { clearTimeout(state.speakTimer); state.speakTimer = null; }
+    }
+  });
+
+  els.repeatBtn.addEventListener('click', () => {
+    if (state.lastPlaceKey) {
+      speakThrice(state.lastPlaceKey);
+      flash();
+    } else {
+      refresh(true);
+    }
+  });
+
+  els.layerBtn.addEventListener('click', () => {
+    applyStyle(styleIdx + 1);
+  });
+
+  // ───── start ─────
+  const start = async () => {
+    els.gate.classList.add('hidden');
+
+    if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      try { speechSynthesis.speak(u); } catch (e) {}
+    }
+
+    initMap();
+    requestWakeLock();
+    try { await document.documentElement.requestFullscreen(); } catch (e) {}
+
+    refresh();
+    if (state.timer) clearInterval(state.timer);
+    state.timer = setInterval(refresh, 30000);
+
+    // ensure map sizes correctly after layout settles
+    setTimeout(() => { if (map) map.invalidateSize(); }, 300);
+  };
+
+  els.startBtn.addEventListener('click', start);
+})();
+</script>
+</body>
+</html>

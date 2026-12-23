@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#0c0c10" />
+<title>PUL · Rampura Phul Trains</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --bg: #0c0c10;
+    --bg-2: #15151c;
+    --bg-3: #1d1d25;
+    --fg: #e8e6df;
+    --fg-dim: #8a8a85;
+    --fg-faint: #45454a;
+    --line: rgba(232, 230, 223, 0.08);
+    --bathinda: #f5c842;          /* yellow */
+    --barnala:  #e07043;          /* orange-red */
+    --good:     #6ba368;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --mono:  'JetBrains Mono', ui-monospace, monospace;
+  }
+  html, body { height: 100%; width: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--mono);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    user-select: none;
+    -webkit-user-select: none;
+    overscroll-behavior-y: contain;
+    min-height: 100vh;
+  }
+
+  /* subtle grain */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    z-index: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    padding: max(env(safe-area-inset-top), 14px) 16px max(env(safe-area-inset-bottom), 20px);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* ───── header ───── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .h-left .station-code {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    color: var(--fg-faint);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .h-left .station-name {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+  .h-right {
+    text-align: right;
+  }
+  .h-right .clock {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+  .h-right .refresh-line {
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+  .pulse {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--good);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  /* ───── filter chips ───── */
+  .filters {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip {
+    flex-shrink: 0;
+    background: transparent;
+    color: var(--fg-dim);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .chip:active { transform: scale(0.96); }
+  .chip.active { color: var(--fg); border-color: var(--fg-dim); }
+  .chip.bathinda.active { color: var(--bathinda); border-color: var(--bathinda); }
+  .chip.barnala.active  { color: var(--barnala);  border-color: var(--barnala);  }
+  .chip .arr { font-size: 12px; }
+
+  /* ───── next-up hero ───── */
+  .hero {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--bathinda);
+  }
+  .hero.barnala::before { background: var(--barnala); }
+  .hero .h-tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-bottom: 8px;
+  }
+  .hero .h-eta {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 42px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    color: var(--fg);
+  }
+  .hero .h-eta .unit {
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 14px;
+    color: var(--fg-dim);
+    margin-left: 4px;
+  }
+  .hero .h-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .hero .h-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+    margin-bottom: 14px;
+  }
+  .hero .h-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .hero .h-foot .sched {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--fg-dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .live-btn {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--fg-dim);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .live-btn:active { transform: scale(0.97); }
+
+  /* ───── list ───── */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin: 18px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .train {
+    display: grid;
+    grid-template-columns: 78px 1fr auto;
+    gap: 14px;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+  }
+  .train.bathinda { border-left: 2px solid var(--bathinda); }
+  .train.barnala  { border-left: 2px solid var(--barnala);  }
+
+  .train .eta-col { text-align: left; }
+  .train .eta {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--fg);
+  }
+  .train .eta .unit {
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 10px;
+    color: var(--fg-dim);
+    margin-left: 2px;
+  }
+  .train .sched-time {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--fg-dim);
+    font-variant-numeric: tabular-nums;
+    margin-top: 4px;
+  }
+  .train .info .name {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  .train .info .meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+  }
+  .train .info .meta .dir {
+    font-weight: 700;
+  }
+  .train.bathinda .info .meta .dir { color: var(--bathinda); }
+  .train.barnala  .info .meta .dir { color: var(--barnala);  }
+
+  .train .right {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+  }
+
+  /* arrival indicator states */
+  .train.imminent .eta { color: var(--bathinda); }
+  .train.barnala.imminent .eta { color: var(--barnala); }
+  .train.departed { opacity: 0.45; }
+  .train.departed .eta { color: var(--fg-faint); }
+
+  /* empty state */
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--fg-dim);
+  }
+  .empty .big {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 28px;
+    color: var(--fg);
+    margin-bottom: 8px;
+  }
+  .empty .small {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  /* footer */
+  .foot-note {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--fg-faint);
+    line-height: 1.6;
+    text-align: center;
+  }
+  .foot-note a { color: var(--fg-dim); }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div class="h-left">
+      <div class="station-code">PUL · platform 1</div>
+      <div class="station-name">Rampura Phul</div>
+    </div>
+    <div class="h-right">
+      <div class="clock" id="clock">—— : ——</div>
+      <div class="refresh-line">
+        <span class="pulse"></span>
+        <span id="refreshLabel">live · 60s</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="filters" id="filters">
+    <button class="chip active" data-filter="all">All trains</button>
+    <button class="chip bathinda" data-filter="bathinda">
+      <span class="arr">←</span> Towards Bathinda
+    </button>
+    <button class="chip barnala" data-filter="barnala">
+      <span class="arr">→</span> Towards Barnala
+    </button>
+  </div>
+
+  <div id="hero"></div>
+  <div id="list"></div>
+
+  <div class="foot-note">
+    Scheduled times from public timetable · refreshes every minute<br>
+    Tap “check live” on any train to see real delays
+  </div>
+</div>
+
+<script>
+(() => {
+  // ───── timetable (26 trains through PUL) ─────
+  // days string is Su Mo Tu We Th Fr Sa, 'Y' = runs, 'X' = does not
+  const TRAINS = [
+    { num:'14888', name:'Barmer · Rishikesh Express',          from:'BME',  to:'RKSH', arrival:'00:12', days:'YYYYYYY', dir:'barnala'  },
+    { num:'14626', name:'Firozpur · Haridwar Express',          from:'FZR',  to:'HW',   arrival:'01:02', days:'XXXXYXX', dir:'barnala'  },
+    { num:'12456', name:'Bikaner · Delhi SF Express',           from:'BKN',  to:'DEE',  arrival:'01:22', days:'YYYYYYY', dir:'barnala'  },
+    { num:'14887', name:'Rishikesh · Barmer Express',           from:'RKSH', to:'BME',  arrival:'03:26', days:'YYYYYYY', dir:'bathinda' },
+    { num:'12455', name:'Delhi · Bikaner SF Express',           from:'DEE',  to:'BKN',  arrival:'03:52', days:'YYYYYYY', dir:'bathinda' },
+    { num:'54765', name:'Dhuri · Bathinda Passenger',           from:'DUI',  to:'BTI',  arrival:'05:22', days:'YYYYYYY', dir:'bathinda' },
+    { num:'14508', name:'Fazilka · Delhi Express',              from:'FKA',  to:'DLI',  arrival:'05:28', days:'YYYYYYY', dir:'barnala'  },
+    { num:'14815', name:'Sri Ganganagar · Rishikesh Express',   from:'SGNR', to:'RKSH', arrival:'07:08', days:'YYYYYYY', dir:'barnala'  },
+    { num:'14509', name:'Dhuri · Bathinda Express',             from:'DUI',  to:'BTI',  arrival:'07:22', days:'YYYYYYY', dir:'bathinda' },
+    { num:'14525', name:'Ambala · Sri Ganganagar Intercity',    from:'UMB',  to:'SGNR', arrival:'07:58', days:'YYYYYYY', dir:'bathinda' },
+    { num:'54552', name:'Bathinda · Ambala Passenger',          from:'BTI',  to:'UMB',  arrival:'08:06', days:'YYYYYYY', dir:'barnala'  },
+    { num:'14736', name:'Ambala · Sri Ganganagar Express',      from:'UMB',  to:'SGNR', arrival:'10:05', days:'YYYYYYY', dir:'bathinda' },
+    { num:'14735', name:'Sri Ganganagar · Ambala Express',      from:'SGNR', to:'UMB',  arrival:'15:17', days:'YYYYYYY', dir:'barnala'  },
+    { num:'12485', name:'Nanded · Sri Ganganagar SF Express',   from:'NED',  to:'SGNR', arrival:'15:39', days:'XXYXXYX', dir:'bathinda' },
+    { num:'12439', name:'Nanded · Sri Ganganagar Express',      from:'NED',  to:'SGNR', arrival:'15:39', days:'XYXXXXX', dir:'bathinda' },
+    { num:'54551', name:'Ambala · Bathinda Passenger',          from:'UMB',  to:'BTI',  arrival:'15:59', days:'YYYYYYY', dir:'bathinda' },
+    { num:'04519', name:'Varanasi · Bathinda Special',          from:'BSB',  to:'BTI',  arrival:'16:18', days:'XYXXXYX', dir:'bathinda' },
+    { num:'12440', name:'Sri Ganganagar · Nanded SF Express',   from:'SGNR', to:'NED',  arrival:'17:18', days:'XXXXXYX', dir:'barnala'  },
+    { num:'12486', name:'Sri Ganganagar · Nanded Express',      from:'SGNR', to:'NED',  arrival:'17:18', days:'XXYXXXY', dir:'barnala'  },
+    { num:'14526', name:'Sri Ganganagar · Ambala Intercity',    from:'SGNR', to:'UMB',  arrival:'17:32', days:'YYYYYYY', dir:'barnala'  },
+    { num:'14510', name:'Bathinda · Ambala Express',            from:'BTI',  to:'UMB',  arrival:'18:34', days:'YYYYYYY', dir:'barnala'  },
+    { num:'14507', name:'Delhi · Fazilka Express',              from:'DLI',  to:'FKA',  arrival:'19:52', days:'YYYYYYY', dir:'bathinda' },
+    { num:'14816', name:'Rishikesh · Sri Ganganagar Express',   from:'RKSH', to:'SGNR', arrival:'21:09', days:'YYYYYYY', dir:'bathinda' },
+    { num:'04520', name:'Bathinda · Varanasi Special',          from:'BTI',  to:'BSB',  arrival:'21:22', days:'XXXYXXY', dir:'barnala'  },
+    { num:'54766', name:'Bathinda · Dhuri Passenger',           from:'BTI',  to:'DUI',  arrival:'21:25', days:'YYYYYYY', dir:'barnala'  },
+    { num:'14625', name:'Haridwar · Firozpur Express',          from:'HW',   to:'FZR',  arrival:'21:32', days:'XXXXYXX', dir:'bathinda' },
+  ];
+
+  let currentFilter = 'all';
+  const els = {
+    clock:       document.getElementById('clock'),
+    hero:        document.getElementById('hero'),
+    list:        document.getElementById('list'),
+    filters:     document.getElementById('filters'),
+    refreshLabel:document.getElementById('refreshLabel'),
+  };
+
+  // ───── helpers ─────
+  const pad = (n) => String(n).padStart(2, '0');
+
+  const parseHM = (hm) => {
+    const [h, m] = hm.split(':').map(Number);
+    return { h, m };
+  };
+
+  // build a Date for today+offset at given HH:MM
+  const dateFor = (now, hm, dayOffset = 0) => {
+    const { h, m } = parseHM(hm);
+    const d = new Date(now);
+    d.setDate(d.getDate() + dayOffset);
+    d.setHours(h, m, 0, 0);
+    return d;
+  };
+
+  // returns the next arrival Date for a train (today or tomorrow), respecting running days
+  const nextArrivalFor = (t, now) => {
+    for (let off = 0; off < 8; off++) {
+      const d = dateFor(now, t.arrival, off);
+      if (off === 0 && d.getTime() <= now.getTime()) continue; // already passed today
+      const day = d.getDay(); // 0=Sun
+      if (t.days[day] === 'Y') return d;
+    }
+    return null;
+  };
+
+  const formatEta = (ms) => {
+    if (ms == null) return { text: '—', unit: '' };
+    const totalMin = Math.round(ms / 60000);
+    if (totalMin < 0) return { text: 'gone', unit: '' };
+    if (totalMin < 1) return { text: 'now', unit: '' };
+    if (totalMin < 60) return { text: String(totalMin), unit: 'min' };
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
+    return { text: h + 'h ' + pad(m), unit: '' };
+  };
+
+  const liveStatusUrl = (num) => `https://www.railyatri.in/live-train-status/${num}`;
+
+  // ───── render ─────
+  const renderEmpty = (msg) => `
+    <div class="empty">
+      <div class="big">no trains</div>
+      <div class="small">${msg}</div>
+    </div>
+  `;
+
+  const renderHero = (t, now) => {
+    if (!t || !t._next) return '';
+    const ms = t._next - now;
+    const eta = formatEta(ms);
+    const arrText = pad(t._next.getHours()) + ':' + pad(t._next.getMinutes());
+    const todayLabel = (t._next.getDate() === now.getDate()) ? 'today' : 'tomorrow';
+    return `
+      <div class="hero ${t.dir}">
+        <div class="h-tag">Next arrival · ${todayLabel}</div>
+        <div class="h-eta">${eta.text}<span class="unit">${eta.unit}</span></div>
+        <div class="h-name">${t.name}</div>
+        <div class="h-meta">${t.num} · ${t.from} → ${t.to} · ${t.dir === 'bathinda' ? '← Bathinda' : '→ Barnala'}</div>
+        <div class="h-foot">
+          <div class="sched">Scheduled · ${arrText}</div>
+          <a class="live-btn" href="${liveStatusUrl(t.num)}" target="_blank" rel="noopener">
+            Check live ↗
+          </a>
+        </div>
+      </div>
+    `;
+  };
+
+  const renderTrain = (t, now) => {
+    if (!t._next) return '';
+    const ms = t._next - now;
+    const eta = formatEta(ms);
+    const arrText = pad(t._next.getHours()) + ':' + pad(t._next.getMinutes());
+    const imminent = ms <= 10 * 60000 && ms > 0;
+    const dayLabel = t._next.getDate() === now.getDate() ? '' : '· tomorrow';
+    return `
+      <div class="train ${t.dir} ${imminent ? 'imminent' : ''}">
+        <div class="eta-col">
+          <div class="eta">${eta.text}<span class="unit">${eta.unit}</span></div>
+          <div class="sched-time">${arrText} ${dayLabel}</div>
+        </div>
+        <div class="info">
+          <div class="name">${t.name}</div>
+          <div class="meta">
+            ${t.num} · ${t.from} → ${t.to} ·
+            <span class="dir">${t.dir === 'bathinda' ? '← Bathinda' : '→ Barnala'}</span>
+          </div>
+        </div>
+        <div class="right">
+          <a class="live-btn" href="${liveStatusUrl(t.num)}" target="_blank" rel="noopener">
+            live ↗
+          </a>
+        </div>
+      </div>
+    `;
+  };
+
+  // ───── tick ─────
+  const tick = () => {
+    const now = new Date();
+    els.clock.textContent = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+
+    // compute next arrival for each train
+    const decorated = TRAINS.map(t => ({ ...t, _next: nextArrivalFor(t, now) }))
+      .filter(t => t._next != null);
+
+    // filter
+    const filtered = currentFilter === 'all'
+      ? decorated
+      : decorated.filter(t => t.dir === currentFilter);
+
+    // sort by arrival time ascending
+    filtered.sort((a, b) => a._next - b._next);
+
+    // hero = first; list = rest (cap to 25)
+    if (filtered.length === 0) {
+      els.hero.innerHTML = '';
+      els.list.innerHTML = renderEmpty('nothing scheduled · adjust filter');
+    } else {
+      els.hero.innerHTML = renderHero(filtered[0], now);
+      const rest = filtered.slice(1, 25);
+      const heading = `<div class="section-label">Then · ${rest.length} more</div>`;
+      els.list.innerHTML = heading + rest.map(t => renderTrain(t, now)).join('');
+    }
+  };
+
+  // ───── filters ─────
+  els.filters.addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    tick();
+  });
+
+  // ───── wake lock to keep screen on while open ─────
+  let wakeLock = null;
+  const requestWakeLock = async () => {
+    if (!('wakeLock' in navigator)) return;
+    try {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    } catch (e) {}
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      requestWakeLock();
+      tick();
+    }
+  });
+
+  // ───── PWA manifest (inline) so this file is installable to home screen ─────
+  const manifest = {
+    name: 'Rampura Phul Trains',
+    short_name: 'PUL Trains',
+    start_url: '.',
+    display: 'standalone',
+    orientation: 'portrait',
+    background_color: '#0c0c10',
+    theme_color: '#0c0c10',
+    icons: [{
+      src: 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+          <rect width="192" height="192" rx="32" fill="#0c0c10"/>
+          <text x="96" y="118" font-family="Georgia,serif" font-style="italic" font-size="78" font-weight="500" text-anchor="middle" fill="#f5c842">PUL</text>
+        </svg>`
+      ),
+      sizes: '192x192',
+      type: 'image/svg+xml',
+      purpose: 'any'
+    }]
+  };
+  try {
+    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  } catch (e) {}
+
+  // ───── boot ─────
+  requestWakeLock();
+  tick();
+  setInterval(() => {
+    // every second: update clock + ETAs (cheap re-render)
+    tick();
+  }, 1000);
+  // and a label refresh every 60s
+  setInterval(() => {
+    els.refreshLabel.textContent = 'live · ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  }, 60000);
+})();
+</script>
+</body>
+</html>

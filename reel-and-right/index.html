@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#14101d" />
+<link rel="manifest" href="manifest.json" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Reel & Right" />
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAExklEQVR42u3dTU4bQRRF4e4SW8goKwijSGwiC8ictTHPArIJJI/ICjzyIpJJggiyjcHd1e+9+o6EhBVBiqrj61ut/pmnAHz+9PX3hPTsD7t56zHMBEYlwWcSo5LcM4lRSe6ZyKgkdiMzKh0MmImMSmndyIxKaT0TGZXSupEZldK6kRmVpG5kRiWpG5lRSepGZlSSupEZlaRuZEYlqZtpQiWadEallG5kRiWpVQ7UrxzSGVlTupEZlaRWOVC3ckhnZE9pCY1S3JiC9Xl8uH3+/u7+yYT0qBzqxvoyH3uNZWuHytFRZlJ33hQCJYRWN1CldtgUTtP06+f35++/fPux2O+9u386Wi+W3BiuNXaVo4DMx14vIXUPmdcYe0bmkSvHOQGip13msa/F/rCbm/6MSj3aUQ7o0FU49dGc4SM789gJ3VGMTEJkHvtqm0IdGhIaIDRAaIDQIDRQgpQnJ7kCxNyWSWhXgJjbMkK7AsTc6tCwKQQI3YFTmxQbQ3ObNqHXvAKE1Pnn1slJUDkAQgOEroNj5YQGCB05naU0oQFC686EBsEJDRBaGktpQgOE1pUHZPNrCke9Yffjw22ZMwUjrWGLMhHHXkvnXDJHWMMWZSKqST2izBHWUIeW5DaFICmhX+GG3fnfABHXsEWakOwyj5jO0dbwJuq7HPmTWofWu0FoUoLQIDTWTGcJT2iA0JG7s5QmNPAfZe9tJ+3OU/Uml82CkVlCS2siS2gLaQ4IbUH97SqHCjLum3jIw3YjLPSon0jDHoeuvOAj1yvPWClUQWx+Owsd+TnS2aWOPJ89x9a2EiaaQJnTLXo49FzrtsUfSOpxZO691jcTjgoSvYLoyxtXDslH5jJCZ32OdMTxZZ2zXuN2lOPKbkjkWGvtOHQCqVUMHRqERtTK4XxuQoPQAKEBQuvPejShAUKD0Aj7Ua92EBqEBvLifOgOvDwXQ22Q0Kk76+sTi6490cgbQkJvnsqn/o2cEjq9zEumNQIm9MsHnWd/ZuFHBK2Q1pHWsEWZiGOvM/Xna9P2PT8fSf5oa9iiTEREqS8VcanqsOTvGnUNdeiA8unWhO5aN3oI99YbxhGSYEKf2jxE3hhuUQkip3XENWyRJiS6zCO9kbKuodsYvPFx7q6euSB0UmH+jZPUNoWpP+Kls4SGhAYIDRAaIDRAaBAaIDRAaIDQwGtSXvXtBB1zWyahoz9iuYrMWee2ZZ5wUptbHRo2hQChVyDrI5bNLaEvnngym9uXOMEfKgdAaIDQAKFBaKAGHkkx5b7peqUbxkvohYU49trYCZ1WiExiVLlhPKGBc0LvD7vZNKAC+8NuHjqhe92w+/Hh9vkr29hVjuRSryHzudeRx56ReZqmyQlK63BOXmcJrlg59GhUkFnlgA6Ny3GFzYZCqx19pCbzenVjmpzLsWlSQ+UALhda7UDmuiGhUb9ySGlkTeeTCU1qZJRZ5UD9yiGlkTWd30xoUiOTzCoHxqkcUhrZ0vnihCY1Msj8rspBakSX+d0dmtSILPOHNoWkRlSZPyQ0qRFV5g8LTWpElHma/l71fS2uGsfWIl+d0NIa0WReLKGlNaKEYYs+QJB504SW1tgy9LqlKblJ3OP/2aQekJvEpYQmOIHX4g/CEW8UQhQRxgAAAABJRU5ErkJggg==" />
+<title>Reel & Right — what to watch, tuned to you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14101d; --bg2:#1b1530; --panel:#211a38; --panel2:#291f47;
+    --ink:#f1ebdd; --muted:#a89cbd; --faint:#6f6589;
+    --gold:#e8b65a; --gold-2:#f2cd84; --rose:#e07a93; --teal:#6fc6b3;
+    --line:rgba(232,182,90,.16); --line2:rgba(255,255,255,.06);
+    --shadow:0 18px 50px -20px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 80% at 50% -10%, #2a1f47 0%, rgba(42,31,71,0) 55%),
+      radial-gradient(90% 60% at 100% 100%, #1f1736 0%, rgba(31,23,54,0) 60%),
+      var(--bg);
+    color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh;
+    -webkit-font-smoothing:antialiased;padding-bottom:86px;
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 18px}
+
+  header{padding:26px 0 10px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .brand{font-family:Fraunces,serif;font-weight:600;font-size:26px;letter-spacing:.2px;line-height:1}
+  .brand small{display:block;font-family:Inter;font-weight:500;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .gear{background:var(--panel);border:1px solid var(--line);color:var(--muted);
+    width:40px;height:40px;border-radius:50%;font-size:17px;cursor:pointer;flex:0 0 auto}
+  .gear:active{transform:scale(.94)}
+
+  .bulbs{display:flex;gap:9px;justify-content:center;margin:4px 0 16px}
+  .bulbs i{width:6px;height:6px;border-radius:50%;background:var(--gold);
+    box-shadow:0 0 8px 1px rgba(232,182,90,.6);animation:flick 2.6s infinite}
+  .bulbs i:nth-child(2n){animation-delay:.4s;background:var(--gold-2)}
+  .bulbs i:nth-child(3n){animation-delay:.9s}.bulbs i:nth-child(4n){animation-delay:1.3s}
+  @keyframes flick{0%,100%{opacity:1}45%{opacity:.25}}
+
+  .tonight{position:relative;margin:2px 0 26px;border-radius:20px;overflow:hidden;
+    background:linear-gradient(155deg,#2b2046,#1d1633);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .tonight .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;padding:18px 20px 0}
+  .tonight .ttl{font-family:Fraunces,serif;font-weight:600;font-size:30px;line-height:1.05;padding:6px 20px 0;letter-spacing:.2px}
+  .tonight .meta{padding:10px 20px 0;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .tonight .why{padding:12px 20px 0;color:var(--ink);opacity:.92;font-size:14.5px;line-height:1.5}
+  .tonight .row{padding:16px 20px 20px;display:flex;gap:10px;flex-wrap:wrap}
+  .stub{position:absolute;top:16px;right:16px;text-align:center;font-family:'JetBrains Mono',monospace;
+    background:rgba(232,182,90,.12);border:1px dashed rgba(232,182,90,.5);border-radius:12px;padding:8px 12px;color:var(--gold-2)}
+  .stub b{display:block;font-size:22px;line-height:1}.stub span{font-size:9px;letter-spacing:.15em;color:var(--gold);opacity:.85}
+  .perf{position:absolute;left:-9px;top:50%;width:18px;height:18px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}
+  .perf.r{left:auto;right:-9px}
+
+  .btn{border:none;border-radius:12px;padding:12px 16px;font-weight:600;font-size:14px;cursor:pointer;
+    font-family:Inter;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+  .btn:active{transform:scale(.96)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#27200d}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .btn-soft{background:var(--panel2);color:var(--ink)}
+
+  .sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:6px 0 14px}
+  .sec-h h2{font-family:Fraunces,serif;font-weight:600;font-size:21px;margin:0}
+  .sec-h .hint{color:var(--faint);font-size:12px}
+
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;background:var(--panel);border:1px solid var(--line2);color:var(--muted);
+    border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+  .chip.on{background:rgba(232,182,90,.16);border-color:var(--line);color:var(--gold-2)}
+  .chip:active{transform:scale(.95)}
+
+  .grid{display:grid;gap:12px}
+  .card{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line2);
+    border-radius:16px;padding:15px;display:flex;gap:13px;position:relative}
+  .poster{width:74px;height:111px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:var(--panel2)}
+  .cbody{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .card h3{font-family:Fraunces,serif;font-weight:600;font-size:18px;margin:0;line-height:1.15;flex:1}
+  .match{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--gold-2);
+    background:rgba(232,182,90,.1);border:1px solid var(--line);border-radius:8px;padding:3px 7px;flex:0 0 auto}
+  .card .m2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:12px}
+  .dot{width:3px;height:3px;border-radius:50%;background:var(--faint)}
+  .pill{font-size:10.5px;font-weight:600;letter-spacing:.03em;border-radius:6px;padding:2px 7px;background:var(--panel2);color:var(--muted);text-transform:uppercase}
+  .pill.lang{color:var(--teal)}
+  .pill.fresh{color:#7bd88f;background:rgba(123,216,143,.12)}
+  .pill.cert{color:var(--gold-2);background:rgba(232,182,90,.12)}
+  .pill.src{color:var(--gold-2);background:rgba(232,182,90,.1)}
+  .note{font-size:13.5px;line-height:1.5;color:var(--ink);opacity:.9}
+  .acts{display:flex;gap:8px;margin-top:4px}
+  .ic{flex:1;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:9px 0;font-size:13px;color:var(--muted);cursor:pointer;text-align:center;font-weight:600}
+  .ic:active{transform:scale(.95)}
+  .ic.love.on{background:rgba(224,122,147,.18);color:var(--rose);border-color:rgba(224,122,147,.4)}
+  .ic.save.on{background:rgba(232,182,90,.18);color:var(--gold-2);border-color:var(--line)}
+  .ic.seen.on{background:rgba(111,198,179,.16);color:var(--teal);border-color:rgba(111,198,179,.35)}
+  .ic.pass.on{background:rgba(255,255,255,.06);color:var(--faint)}
+  .watch{font-size:12.5px;color:var(--gold);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+
+  .deck{display:flex;flex-direction:column;gap:14px}
+  .tcard{background:linear-gradient(160deg,var(--panel2),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+  .tcard h3{font-family:Fraunces,serif;font-size:24px;margin:0 0 8px}
+  .tdeck-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+  .tdeck-acts button{padding:12px 0;border-radius:12px;border:1px solid var(--line2);font-weight:600;font-size:13px;cursor:pointer;background:var(--panel)}
+  .tlove{color:var(--rose)}.tlike{color:var(--gold-2)}.tseen{color:var(--teal)}.tpass{color:var(--faint)}
+  .progress{height:5px;background:var(--panel);border-radius:99px;overflow:hidden;margin:0 0 16px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+
+  .bars{display:flex;flex-direction:column;gap:11px}
+  .bar{display:grid;grid-template-columns:120px 1fr 38px;align-items:center;gap:10px;font-size:13px}
+  .bar .lab{color:var(--ink);font-weight:500;text-transform:capitalize}
+  .bar .track{height:8px;background:var(--panel);border-radius:99px;overflow:hidden}
+  .bar .track i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+  .bar .track i.neg{background:linear-gradient(90deg,#5a4a6e,#7a6a8e)}
+  .bar .val{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);text-align:right}
+
+  .latest-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 6px}
+  .latest-head h2{font-family:Fraunces,serif;font-weight:600;font-size:21px;margin:0}
+  .refresh{background:var(--panel);border:1px solid var(--line);color:var(--gold-2);width:40px;height:40px;border-radius:50%;font-size:17px;cursor:pointer;flex:0 0 auto}
+  .refresh:active{transform:rotate(180deg)}
+  .status{color:var(--faint);font-size:12px;margin:0 0 14px}
+  .skel{height:141px;border-radius:16px;background:linear-gradient(90deg,var(--panel),var(--panel2),var(--panel));background-size:200% 100%;animation:sh 1.3s infinite;margin-bottom:12px}
+  @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+  .empty{text-align:center;color:var(--muted);padding:46px 20px;font-size:14px;line-height:1.6}
+  .empty b{color:var(--ink);font-family:Fraunces,serif;font-weight:600;display:block;font-size:18px;margin-bottom:6px}
+  .empty .btn{margin-top:16px}
+
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:linear-gradient(180deg,rgba(20,16,29,.6),rgba(20,16,29,.96));
+    backdrop-filter:blur(14px);border-top:1px solid var(--line2);padding:9px 0 calc(9px + env(safe-area-inset-bottom))}
+  .nav-in{max-width:760px;margin:0 auto;display:flex;justify-content:space-around}
+  .nav-in button{background:none;border:none;color:var(--faint);font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 6px}
+  .nav-in button .gi{font-size:19px;line-height:1}
+  .nav-in button.on{color:var(--gold-2)}
+
+  .sheet-bg{position:fixed;inset:0;background:rgba(8,6,14,.6);z-index:40;display:none}
+  .sheet-bg.on{display:block}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--bg2);border-top:1px solid var(--line);
+    border-radius:22px 22px 0 0;padding:22px 20px calc(28px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;
+    transform:translateY(100%);transition:transform .28s ease}
+  .sheet.on{transform:translateY(0)}
+  .sheet h3{font-family:Fraunces,serif;font-size:20px;margin:0 0 4px}
+  .sheet p{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 14px}
+  .sheet label{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .sheet input{width:100%;background:var(--panel);border:1px solid var(--line2);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14px;margin:8px 0 14px;font-family:Inter}
+  .sheet a{color:var(--gold-2)}
+  .danger{color:var(--rose);background:transparent;border:1px solid rgba(224,122,147,.3)}
+
+  .page{display:none;animation:fade .35s ease}
+  .page.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><small id="brand-sub">Tuned to your taste</small>Reel &amp; Right</div>
+    <button class="gear" id="gear" aria-label="Settings">⚙</button>
+  </header>
+  <div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <section class="page on" id="p-discover">
+    <div class="tonight" id="tonight"></div>
+    <div class="sec-h"><h2 id="h-foryou">For you, today</h2><span class="hint" id="foryou-count"></span></div>
+    <div class="chips" id="lang-chips"></div>
+    <div class="chips" id="mood-chips"></div>
+    <div class="grid" id="foryou"></div>
+  </section>
+
+  <section class="page" id="p-latest">
+    <div class="latest-head"><h2 id="h-latest">Latest releases</h2><button class="refresh" id="latest-refresh" aria-label="Refresh">⟳</button></div>
+    <p class="status" id="latest-status"></p>
+    <div class="chips" id="latest-chips"></div>
+    <div class="grid" id="latest-list"></div>
+  </section>
+
+  <section class="page" id="p-tune">
+    <div class="sec-h"><h2 id="h-tune">Tune your taste</h2><span class="hint" id="tune-count"></span></div>
+    <div class="progress"><i id="tune-bar" style="width:0%"></i></div>
+    <div class="deck" id="tune-deck"></div>
+  </section>
+
+  <section class="page" id="p-list">
+    <div class="sec-h"><h2 id="h-list">Your watchlist</h2><span class="hint" id="list-count"></span></div>
+    <div class="grid" id="list-grid"></div>
+  </section>
+
+  <section class="page" id="p-taste">
+    <div class="sec-h"><h2 id="h-taste">Your taste profile</h2><span class="hint" id="taste-sub"></span></div>
+    <div class="bars" id="taste-bars"></div>
+  </section>
+</div>
+
+<nav><div class="nav-in" id="nav">
+  <button data-tab="discover" class="on"><span class="gi">✦</span><span class="lbl">Discover</span></button>
+  <button data-tab="latest"><span class="gi">☄</span><span class="lbl">Latest</span></button>
+  <button data-tab="tune"><span class="gi">◈</span><span class="lbl">Tune</span></button>
+  <button data-tab="list"><span class="gi">❤</span><span class="lbl">List</span></button>
+  <button data-tab="taste"><span class="gi">▤</span><span class="lbl">Taste</span></button>
+</div></nav>
+
+<div class="sheet-bg" id="sheet-bg"></div>
+<div class="sheet" id="sheet">
+  <h3 id="set-title">Settings</h3>
+  <p>Everything is stored privately on this device. Nothing leaves your phone except the live-release lookups you turn on below.</p>
+  <label id="set-uilang">Interface language</label>
+  <div class="chips" id="uilang-row" style="padding-top:8px;padding-bottom:16px"></div>
+  <label>Live latest releases</label>
+  <p style="margin-top:6px">Paste a free <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">TMDB API key</a> to fill the Latest tab with the newest India, Hindi &amp; Punjabi releases — ranked by your taste. Whatever you ♥ or save there joins your permanent library.</p>
+  <input id="tmdb-key" placeholder="TMDB API key (v3)" autocomplete="off" />
+  <button class="btn btn-gold" id="save-key" style="width:100%;margin-bottom:18px">Save key</button>
+  <button class="btn danger" id="reset" style="width:100%">Reset my taste &amp; lists</button>
+</div>
+
+<script>
+/* ============================ CURATED LIBRARY ============================ */
+var CURATED = [
+ {id:1,t:"12th Fail",y:2023,l:"hi",g:"film",s:9.2,c:"cert",p:"JioHotstar",tags:["true","inspire","amb","journey","warm"],note:"An IPS aspirant who refuses to quit. The purest start-from-zero, earn-it story you'll find — made for your kind of hero."},
+ {id:2,t:"M.S. Dhoni: The Untold Story",y:2016,l:"hi",g:"film",s:8.0,c:null,p:"JioHotstar",tags:["true","biopic","sport","amb","inspire"],note:"Ticket-collector to World Cup captain. Earned, never inherited."},
+ {id:3,t:"Bhaag Milkha Bhaag",y:2013,l:"hi",g:"film",s:8.2,c:"fresh",p:"Prime Video",tags:["true","biopic","sport","inspire","journey"],note:"Pain turned into pace — a runner outrunning his own past."},
+ {id:4,t:"Dangal",y:2016,l:"hi",g:"film",s:8.8,c:"cert",p:"Netflix",tags:["true","biopic","sport","amb","inspire","warm"],note:"Daughters, mats, and a father's obsession with something meaningful."},
+ {id:5,t:"Shershaah",y:2021,l:"hi",g:"film",s:8.0,c:null,p:"Prime Video",tags:["true","biopic","inspire"],note:"Captain Vikram Batra, Kargil. Duty as character."},
+ {id:6,t:"Sardar Udham",y:2021,l:"hi",g:"film",s:8.4,c:"fresh",p:"Prime Video",tags:["biopic","true","sikh","inspire","journey"],note:"Sober, beautiful, and close to your Punjab history — a long-burning conviction."},
+ {id:7,t:"Sam Bahadur",y:2023,l:"hi",g:"film",s:7.6,c:null,p:"ZEE5",tags:["biopic","true","inspire"],note:"India's first Field Marshal, told with swagger and spine."},
+ {id:8,t:"Rocketry: The Nambi Effect",y:2022,l:"hi",g:"film",s:8.6,c:"fresh",p:"Prime Video",tags:["true","biopic","sci","space","inspire"],note:"An ISRO scientist's brilliance and betrayal. Knowledge + injustice + redemption."},
+ {id:9,t:"Mission Mangal",y:2019,l:"hi",g:"film",s:6.6,c:null,p:"JioHotstar",tags:["true","sci","space","amb","inspire","warm"],note:"India reaches Mars on a budget — jugaad as triumph."},
+ {id:10,t:"Padman",y:2018,l:"hi",g:"film",s:7.3,c:"fresh",p:"Netflix",tags:["true","social","amb","inspire"],note:"A man builds a low-cost revolution from nothing. Social entrepreneurship at its warmest."},
+ {id:11,t:"Chak De! India",y:2007,l:"hi",g:"film",s:8.2,c:"cert",p:"Prime Video",tags:["sport","inspire","friend","amb"],note:"Eleven strangers, one team, one comeback. Pure goosebumps."},
+ {id:12,t:"Neerja",y:2016,l:"hi",g:"film",s:7.7,c:"fresh",p:"Netflix",tags:["true","biopic","inspire"],note:"Ordinary courage under unthinkable pressure."},
+ {id:13,t:"Soorma",y:2018,l:"hi",g:"film",s:6.8,c:null,p:"Prime Video",tags:["sport","biopic","true","inspire"],note:"Sandeep Singh — a Punjab hockey star's rise, fall and rise again."},
+ {id:14,t:"Maidaan",y:2024,l:"hi",g:"film",s:7.5,c:"fresh",p:"Prime Video",tags:["sport","biopic","true","inspire"],note:"The coach who built Indian football's golden age. Long-haul belief."},
+ {id:15,t:"Chandu Champion",y:2024,l:"hi",g:"film",s:7.8,c:"fresh",p:"Netflix",tags:["sport","biopic","true","inspire","survival"],note:"India's first Paralympic gold. He gets knocked all the way down and keeps choosing to rise."},
+ {id:16,t:"Srikanth",y:2024,l:"hi",g:"film",s:7.6,c:"fresh",p:"Netflix",tags:["true","biopic","amb","corp","inspire"],note:"A blind entrepreneur builds a real company against everyone's doubt. Exactly your hero."},
+ {id:17,t:"Gunjan Saxena",y:2020,l:"hi",g:"film",s:7.0,c:null,p:"Netflix",tags:["biopic","true","inspire"],note:"A combat-zone pilot, and the dad who backed her dream."},
+ {id:18,t:"Sachin: A Billion Dreams",y:2017,l:"hi",g:"doc",s:7.5,c:null,p:"Netflix",tags:["doc","sport","biopic","true","inspire"],note:"A nation's hopes on one bat, in his own words."},
+ {id:19,t:"Amar Singh Chamkila",y:2024,l:"hi",g:"film",s:8.1,c:"fresh",p:"Netflix",tags:["biopic","true","music","punjab","inspire"],note:"Diljit + Imtiaz Ali. A Punjabi legend's blazing, doomed rise from nothing. Sings straight to you."},
+ {id:20,t:"Guru",y:2007,l:"hi",g:"film",s:7.8,c:"fresh",p:"Prime Video",tags:["corp","amb","biopic","inspire","journey"],note:"Village boy to empire-builder — ambition as an unstoppable force."},
+ {id:21,t:"Rocket Singh: Salesman of the Year",y:2009,l:"hi",g:"film",s:8.0,c:"fresh",p:"Prime Video",tags:["corp","amb","warm","inspire"],note:"Honesty as a business plan. Your kind of quiet, righteous hustle."},
+ {id:22,t:"Scam 1992: The Harshad Mehta Story",y:2020,l:"hi",g:"series",s:9.3,c:"cert",p:"SonyLIV",tags:["corp","biopic","true","amb"],note:"The gold standard of Indian rise-and-fall drama. 'Risk hai toh ishq hai.'"},
+ {id:23,t:"Scam 2003: The Telgi Story",y:2023,l:"hi",g:"series",s:8.1,c:"fresh",p:"SonyLIV",tags:["corp","true","biopic","amb"],note:"A stamp-paper empire built from a railway platform. Hustle gone rogue."},
+ {id:24,t:"Rocket Boys",y:2022,l:"hi",g:"series",s:9.0,c:"cert",p:"SonyLIV",tags:["true","sci","biopic","amb","inspire"],note:"Bhabha and Sarabhai building India's atomic and space dreams. Beautiful, brainy, stirring."},
+ {id:25,t:"TVF Pitchers",y:2015,l:"hi",g:"series",s:8.5,c:"fresh",p:"ZEE5",tags:["corp","amb","startup","friend"],note:"Four friends quit their jobs to build a startup. 'Tu beer hai.'"},
+ {id:26,t:"Jubilee",y:2023,l:"hi",g:"series",s:8.0,c:"fresh",p:"Prime Video",tags:["amb","corp","journey","biopic"],note:"The making of a film empire — ambition, reinvention, old-Bombay glamour."},
+ {id:27,t:"The Social Network",y:2010,l:"en",g:"film",s:9.0,c:"cert",p:"Netflix",tags:["corp","amb","biopic","tech"],note:"How Facebook was built — and what it cost. Sharp, electric, modern."},
+ {id:28,t:"The Founder",y:2016,l:"en",g:"film",s:8.0,c:"fresh",p:"Prime Video",tags:["corp","amb","biopic"],note:"The McDonald's story — persistence as a superpower, with a moral price tag."},
+ {id:29,t:"Steve Jobs",y:2015,l:"en",g:"film",s:7.8,c:"fresh",p:"Prime Video",tags:["corp","biopic","tech"],note:"Three launches, one impossible genius. All dialogue, all voltage."},
+ {id:30,t:"Moneyball",y:2011,l:"en",g:"film",s:8.4,c:"cert",p:"JioHotstar",tags:["sport","corp","amb","true"],note:"Beating a rigged game with data and nerve. Underdog brilliance."},
+ {id:31,t:"The Big Short",y:2015,l:"en",g:"film",s:8.3,c:"cert",p:"Netflix",tags:["corp","knowledge","true"],note:"The 2008 crash, explained with rage and wit. You'll come out smarter."},
+ {id:32,t:"Ford v Ferrari",y:2019,l:"en",g:"film",s:8.5,c:"cert",p:"JioHotstar",tags:["sport","corp","true","mastery"],note:"Engineers, ego, and a perfect lap. Craft as obsession."},
+ {id:33,t:"The Pursuit of Happyness",y:2006,l:"en",g:"film",s:8.4,c:"fresh",p:"Netflix",tags:["true","amb","warm","inspire"],note:"Rock bottom to broker, a father carrying everything. Quietly devastating, finally soaring."},
+ {id:34,t:"Hidden Figures",y:2016,l:"en",g:"film",s:8.2,c:"cert",p:"JioHotstar",tags:["true","sci","social","inspire","biopic"],note:"The women who did the math that put NASA in orbit. Brains as heroism."},
+ {id:35,t:"The Imitation Game",y:2014,l:"en",g:"film",s:8.2,c:"fresh",p:"Netflix",tags:["biopic","true","sci","tech"],note:"Turing cracks the war and builds the first computer. Genius and tragedy."},
+ {id:36,t:"A Beautiful Mind",y:2001,l:"en",g:"film",s:8.4,c:"cert",p:"Netflix",tags:["biopic","true","sci","inspire"],note:"A mathematician's mind against itself. Achievement wrung from struggle."},
+ {id:37,t:"The Theory of Everything",y:2014,l:"en",g:"film",s:7.9,c:"fresh",p:"Prime Video",tags:["biopic","true","sci"],note:"Hawking's universe and his very human love story."},
+ {id:38,t:"Spotlight",y:2015,l:"en",g:"film",s:8.9,c:"cert",p:"Prime Video",tags:["true","social","knowledge"],note:"Journalists pulling one thread until the truth unravels. Patient, righteous, gripping."},
+ {id:39,t:"Catch Me If You Can",y:2002,l:"en",g:"film",s:8.3,c:"cert",p:"Prime Video",tags:["true","amb","journey"],note:"A teenage con artist outrunning the FBI. Charm, nerve, and a strange kind of genius."},
+ {id:40,t:"Oppenheimer",y:2023,l:"en",g:"film",s:8.8,c:"cert",p:"JioHotstar",tags:["biopic","true","sci","knowledge"],note:"Cinema at its grandest — science, ambition, and the weight of what we build."},
+ {id:41,t:"The Secret Life of Walter Mitty",y:2013,l:"en",g:"film",s:7.8,c:null,p:"JioHotstar",tags:["journey","self","inspire"],note:"A daydreamer finally steps into his own life. This one's basically a letter to you."},
+ {id:42,t:"Into the Wild",y:2007,l:"en",g:"film",s:8.1,c:"fresh",p:"Prime Video",tags:["journey","self","survival"],note:"A young man walks away from everything to find what's real. Beautiful and aching."},
+ {id:43,t:"The Bucket List",y:2007,l:"en",g:"film",s:7.4,c:null,p:"JioHotstar",tags:["journey","warm","friend"],note:"Two men, one list, the time they have left. Live before you go."},
+ {id:44,t:"Karwaan",y:2018,l:"hi",g:"film",s:7.0,c:null,p:"Prime Video",tags:["journey","warm","comedy"],note:"A road trip that quietly rearranges three lives."},
+ {id:45,t:"Zindagi Na Milegi Dobara",y:2011,l:"hi",g:"film",s:8.2,c:"cert",p:"Netflix",tags:["journey","friend","self"],note:"Three friends, one trip, and the fears they finally face. Pure exhale."},
+ {id:46,t:"Dil Chahta Hai",y:2001,l:"hi",g:"film",s:8.1,c:"cert",p:"JioHotstar",tags:["friend","journey","warm"],note:"The friendship film that defined a generation."},
+ {id:47,t:"Queen",y:2014,l:"hi",g:"film",s:8.2,c:"cert",p:"Prime Video",tags:["self","journey","warm","inspire"],note:"A jilted bride finds herself across Europe. Warm, funny, quietly triumphant."},
+ {id:48,t:"English Vinglish",y:2012,l:"hi",g:"film",s:7.8,c:"fresh",p:"JioHotstar",tags:["warm","self","inspire"],note:"A woman reclaims her own worth, one word at a time. Gentle and proud."},
+ {id:49,t:"Hindi Medium",y:2017,l:"hi",g:"film",s:7.6,c:"fresh",p:"Netflix",tags:["warm","social","comedy"],note:"A parent's hustle through India's school mania. Funny and sharp-edged."},
+ {id:50,t:"Taare Zameen Par",y:2007,l:"hi",g:"film",s:8.3,c:"cert",p:"Netflix",tags:["warm","inspire","family"],note:"Every child counts. The one that makes everyone cry, for the right reasons."},
+ {id:51,t:"The Lunchbox",y:2013,l:"hi",g:"film",s:8.0,c:"cert",p:"Netflix",tags:["warm","romance"],note:"Two lonely strangers, one wrong-delivery dabba. Tender and unforgettable."},
+ {id:52,t:"Piku",y:2015,l:"hi",g:"film",s:7.6,c:"fresh",p:"Prime Video",tags:["warm","family","comedy"],note:"A daughter, a difficult dad, and a road trip full of love."},
+ {id:53,t:"Panchayat",y:2020,l:"hi",g:"series",s:8.9,c:"cert",p:"Prime Video",tags:["warm","comedy","journey"],note:"A reluctant city boy in a tiny village office. Gentle, funny, soul-soothing — your comfort-watch."},
+ {id:54,t:"Gullak",y:2019,l:"hi",g:"series",s:8.7,c:"cert",p:"SonyLIV",tags:["warm","family","comedy"],note:"A middle-class family's little drawer of stories. Aches with affection."},
+ {id:55,t:"Laapataa Ladies",y:2024,l:"hi",g:"film",s:8.3,c:"fresh",p:"Netflix",tags:["warm","social","comedy","inspire"],note:"Two brides swapped on a train, and a sly, big-hearted comedy of finding yourself."},
+ {id:56,t:"102 Not Out",y:2018,l:"hi",g:"film",s:7.2,c:null,p:"JioHotstar",tags:["warm","family","comedy"],note:"A 102-year-old who refuses to let his son grow old and bitter. Joyful."},
+ {id:57,t:"Wonder",y:2017,l:"en",g:"film",s:8.0,c:"fresh",p:"Netflix",tags:["warm","family","inspire"],note:"Choose kind. A boy, his face, and the people learning to see him."},
+ {id:58,t:"Wild Wild Country",y:2018,l:"en",g:"doc",s:8.6,c:"cert",p:"Netflix",tags:["doc","knowledge","journey"],note:"Osho's Oregon saga, told in full. Given everything you care about — required viewing."},
+ {id:59,t:"The Social Dilemma",y:2020,l:"en",g:"doc",s:7.8,c:"fresh",p:"Netflix",tags:["doc","tech","knowledge","future"],note:"How the apps in your pocket quietly reshape you. The programs that affect your life — literally about that."},
+ {id:60,t:"The Last Dance",y:2020,l:"en",g:"doc",s:9.1,c:"cert",p:"Netflix",tags:["doc","sport","biopic","mastery"],note:"Michael Jordan, unfiltered. Greatness as a daily, ruthless choice."},
+ {id:61,t:"Free Solo",y:2018,l:"en",g:"doc",s:8.7,c:"cert",p:"JioHotstar",tags:["doc","mastery","survival","inspire"],note:"A man climbs 3,000 feet with no rope. Mastery so total it stops your breath."},
+ {id:62,t:"14 Peaks: Nothing Is Impossible",y:2021,l:"en",g:"doc",s:7.8,c:"fresh",p:"Netflix",tags:["doc","inspire","amb","survival"],note:"All 14 highest peaks in seven months. Audacious, unstoppable belief."},
+ {id:63,t:"Jiro Dreams of Sushi",y:2011,l:"en",g:"doc",s:8.4,c:"cert",p:"YouTube",tags:["doc","mastery","inspire"],note:"One man, one craft, a lifetime of getting better. The purest mastery film made."},
+ {id:64,t:"AlphaGo",y:2017,l:"en",g:"doc",s:8.2,c:"fresh",p:"YouTube",tags:["doc","tech","future","knowledge"],note:"When AI beat the world's best Go player. Awe and unease, beautifully balanced."},
+ {id:65,t:"Inside Bill's Brain",y:2019,l:"en",g:"doc",s:7.4,c:null,p:"Netflix",tags:["doc","tech","biopic","knowledge"],note:"How Bill Gates thinks, and what he's trying to fix. A mind on display."},
+ {id:66,t:"Chernobyl",y:2019,l:"en",g:"series",s:9.4,c:"cert",p:"JioHotstar",tags:["true","knowledge","survival"],note:"The cost of lies, dramatised to perfection. One of the finest things ever made for TV."},
+ {id:67,t:"The Romantics",y:2023,l:"hi",g:"doc",s:7.5,c:null,p:"Netflix",tags:["doc","knowledge","music"],note:"How one studio shaped Bollywood's romance. Nostalgic, insightful."},
+ {id:68,t:"Bad Boy Billionaires: India",y:2020,l:"hi",g:"doc",s:7.0,c:null,p:"Netflix",tags:["doc","corp","knowledge"],note:"How India's biggest tycoons rose and crashed. Cautionary corporate sagas."},
+ {id:69,t:"Interstellar",y:2014,l:"en",g:"film",s:8.7,c:"cert",p:"JioHotstar",tags:["future","sci","space","knowledge"],note:"Big ideas, bigger heart, a father crossing galaxies for his kid. Your futuristic gold standard."},
+ {id:70,t:"The Martian",y:2015,l:"en",g:"film",s:8.5,c:"cert",p:"JioHotstar",tags:["future","sci","space","survival","inspire"],note:"Stranded on Mars, he 'sciences the hell out of it.' Problem-solving optimism — pure uplift."},
+ {id:71,t:"Arrival",y:2016,l:"en",g:"film",s:8.4,c:"cert",p:"Netflix",tags:["future","sci","knowledge"],note:"First contact as a meditation on time and grief. Quiet, cerebral, profound."},
+ {id:72,t:"Her",y:2013,l:"en",g:"film",s:8.3,c:"cert",p:"JioHotstar",tags:["future","tech","romance"],note:"A man falls for his AI. Tender, near-future, and more relevant every year."},
+ {id:73,t:"Ex Machina",y:2014,l:"en",g:"film",s:8.2,c:"cert",p:"JioHotstar",tags:["future","tech","sci"],note:"Can a machine outsmart its maker? Sleek, tense, ideas-first sci-fi."},
+ {id:74,t:"Black Mirror",y:2011,l:"en",g:"series",s:8.7,c:"cert",p:"Netflix",tags:["future","tech","knowledge"],note:"Technology's effect on our lives, one chilling episode at a time. Exactly your lane."},
+ {id:75,t:"Contact",y:1997,l:"en",g:"film",s:7.6,c:"fresh",p:"Prime Video",tags:["future","sci","space","knowledge"],note:"Science vs faith, reaching for the stars. Thoughtful and grand."},
+ {id:76,t:"Carry On Jatta 3",y:2023,l:"pa",g:"film",s:7.0,c:null,p:"Chaupal",tags:["pa-comedy","comedy"],note:"Full-throttle Punjabi confusion comedy. Switch off and just laugh."},
+ {id:77,t:"Jatt & Juliet 2",y:2013,l:"pa",g:"film",s:7.2,c:null,p:"Chaupal",tags:["pa-comedy","romance","comedy"],note:"Diljit at his most charming. The Punjabi rom-com that everyone quotes."},
+ {id:78,t:"Ardaas Karaan",y:2019,l:"pa",g:"film",s:7.6,c:"fresh",p:"Chaupal",tags:["pa-comedy","warm","social","sikh"],note:"Gippy Grewal's warm, meaningful village portrait — laughs that turn into something deeper."},
+ {id:79,t:"Chal Mera Putt",y:2019,l:"pa",g:"film",s:8.0,c:"fresh",p:"Chaupal",tags:["pa-comedy","friend","warm"],note:"Punjabi immigrants abroad becoming each other's family. Hilarious and heart-full."},
+ {id:80,t:"Sufna",y:2020,l:"pa",g:"film",s:7.8,c:"fresh",p:"Chaupal",tags:["romance","warm"],note:"A tender, gorgeously shot Punjabi love story. Soft and sincere."},
+ {id:81,t:"Qismat",y:2018,l:"pa",g:"film",s:7.4,c:null,p:"Chaupal",tags:["romance","warm"],note:"Love, fate and heartbreak, Punjabi style. A modern favourite."},
+ {id:82,t:"Shadaa",y:2019,l:"pa",g:"film",s:7.2,c:null,p:"Chaupal",tags:["pa-comedy","comedy","romance"],note:"A man-child who won't marry, until he does. Easy, breezy laughs."},
+ {id:83,t:"Angrej",y:2015,l:"pa",g:"film",s:7.7,c:"fresh",p:"Chaupal",tags:["romance","warm","comedy"],note:"Pre-Partition village romance, sweet and beautifully made. A Punjabi gem."},
+ {id:84,t:"Punjab 1984",y:2014,l:"pa",g:"film",s:8.0,c:"fresh",p:"Chaupal",tags:["true","sikh","inspire","warm"],note:"A mother searching for her son in dark days. Heavy, humane, important — close to your heritage."},
+ {id:85,t:"Chaar Sahibzaade",y:2014,l:"pa",g:"film",s:7.9,c:null,p:"Netflix",tags:["sikh","inspire","true"],note:"The Sahibzaades' sacrifice, in animation. Stirring Sikh history for any age."},
+ {id:86,t:"Manje Bistre",y:2017,l:"pa",g:"film",s:6.8,c:null,p:"Chaupal",tags:["pa-comedy","warm","family"],note:"A big Punjabi wedding and all its chaos. Nostalgic village comedy."},
+ {id:87,t:"Honsla Rakh",y:2021,l:"pa",g:"film",s:6.9,c:null,p:"Chaupal",tags:["pa-comedy","warm","family"],note:"A single dad comedy with real heart. Diljit + Shehnaaz, easy charm."},
+ {id:88,t:"Guddiyan Patole",y:2019,l:"pa",g:"film",s:7.3,c:null,p:"Chaupal",tags:["warm","family","comedy"],note:"Returning home, finding roots. Warm Punjabi family feels."},
+ {id:89,t:"Mastaney",y:2023,l:"pa",g:"film",s:7.5,c:"fresh",p:"Chaupal",tags:["sikh","comedy","true"],note:"A clever, funny dive into Sikh history with a band of misfits. Heritage with a grin."},
+ {id:90,t:"Soorarai Pottru",y:2020,l:"hi",g:"film",s:8.7,c:"cert",p:"Prime Video",dub:true,tags:["true","corp","amb","biopic","inspire"],note:"A man builds a budget airline so common people can fly. Founder's-dream fire — watch the Hindi dub."},
+ {id:91,t:"Jai Bhim",y:2021,l:"hi",g:"film",s:8.8,c:"cert",p:"Prime Video",dub:true,tags:["true","social","inspire"],note:"A lawyer fights for the powerless against the system. Furious, principled, unforgettable (Hindi dub available)."},
+ {id:92,t:"Manjummel Boys",y:2024,l:"hi",g:"film",s:8.4,c:"fresh",p:"JioHotstar",dub:true,tags:["survival","friend","true","inspire"],note:"Friends on a trip, one falls into a deadly cave. A true rescue thriller about loyalty (Hindi dub)."},
+ {id:93,t:"2018: Everyone Is a Hero",y:2023,l:"hi",g:"film",s:8.0,c:"fresh",p:"SonyLIV",dub:true,tags:["survival","true","social","inspire"],note:"Ordinary Keralites saving each other in the great flood. Quietly heroic (Hindi dub)."},
+ {id:94,t:"Parasite",y:2019,l:"en",g:"film",s:9.2,c:"cert",p:"Prime Video",dub:true,tags:["social","knowledge","journey"],note:"A poor family schemes into a rich one's world. The modern masterpiece — class, ambition, and a twist you won't see (subs/dub)."},
+ {id:95,t:"Swades",y:2004,l:"hi",g:"film",s:8.2,c:"cert",p:"Netflix",tags:["warm","social","journey","inspire","sci"],note:"A NASA scientist comes home and gets pulled into fixing one village. Quiet, patriotic, deeply moving — pure you."},
+ {id:96,t:"Lagaan",y:2001,l:"hi",g:"film",s:8.1,c:"cert",p:"Netflix",tags:["sport","inspire","journey","true"],note:"Villagers stake everything on a cricket match against the British. Underdog spirit at its grandest."},
+ {id:97,t:"Manjhi: The Mountain Man",y:2015,l:"hi",g:"film",s:8.0,c:"fresh",p:"Netflix",tags:["true","inspire","mastery","journey"],note:"A man carves a road through a mountain by hand, for 22 years. Obsessive, impossible, true."},
+ {id:98,t:"Airlift",y:2016,l:"hi",g:"film",s:7.9,c:"fresh",p:"JioHotstar",tags:["true","inspire","corp","amb"],note:"A businessman pulls off the largest evacuation in history. Leadership under fire, based on real events."},
+ {id:99,t:"Uri: The Surgical Strike",y:2019,l:"hi",g:"film",s:7.6,c:null,p:"ZEE5",tags:["true","inspire"],note:"Precision, planning and resolve. 'How's the josh?'"},
+ {id:100,t:"Mary Kom",y:2014,l:"hi",g:"film",s:7.0,c:null,p:"JioHotstar",tags:["biopic","true","sport","inspire"],note:"A boxer from Manipur punches through every wall in her way."},
+ {id:101,t:"Special 26",y:2013,l:"hi",g:"film",s:8.0,c:"fresh",p:"JioHotstar",tags:["true","amb","journey"],note:"A gang of con men pull off the heist of the decade. Smart, stylish, based on a real caper."},
+ {id:102,t:"Raazi",y:2018,l:"hi",g:"film",s:7.8,c:"fresh",p:"Prime Video",tags:["true","inspire","journey"],note:"A young woman becomes a spy across the border. Tense, principled, true."},
+ {id:103,t:"Iqbal",y:2005,l:"hi",g:"film",s:8.0,c:"fresh",p:"YouTube",tags:["sport","inspire","warm"],note:"A deaf-mute farm boy dreams of bowling for India. Small film, huge heart."},
+ {id:104,t:"Newton",y:2017,l:"hi",g:"film",s:7.9,c:"fresh",p:"Netflix",tags:["social","warm","comedy","inspire"],note:"One stubborn clerk insists on a fair election in a forest. Dry, funny, quietly heroic."},
+ {id:105,t:"Parmanu",y:2018,l:"hi",g:"film",s:7.4,c:null,p:"ZEE5",tags:["true","sci","inspire","amb"],note:"The secret mission behind India's nuclear tests. Brains, nerve and nation-building."},
+ {id:106,t:"Mission Raniganj",y:2023,l:"hi",g:"film",s:7.0,c:null,p:"Netflix",tags:["true","survival","inspire","mastery"],note:"An engineer races to rescue 65 trapped miners. Real-life ingenuity against the clock."},
+ {id:107,t:"The Family Man",y:2019,l:"hi",g:"series",s:8.7,c:"cert",p:"Prime Video",tags:["inspire","amb","journey"],note:"A middle-class man is secretly an elite spy. Smart, funny, edge-of-seat — and weirdly relatable."},
+ {id:108,t:"Farzi",y:2023,l:"hi",g:"series",s:7.9,c:"fresh",p:"Prime Video",tags:["corp","amb","journey"],note:"A struggling artist builds a counterfeit empire. The hustle-gone-too-far energy of Scam, with style."},
+ {id:109,t:"Bandish Bandits",y:2020,l:"hi",g:"series",s:8.3,c:"fresh",p:"Prime Video",tags:["music","journey","warm","mastery"],note:"Classical tradition meets pop ambition. Gorgeous music and a real coming-into-your-craft story."},
+ {id:110,t:"The Railway Men",y:2023,l:"hi",g:"series",s:8.4,c:"fresh",p:"Netflix",tags:["true","inspire","survival"],note:"Ordinary railway workers become heroes on the night of the Bhopal disaster. Devastating and brave."},
+ {id:111,t:"Yeh Meri Family",y:2018,l:"hi",g:"series",s:9.0,c:"cert",p:"Prime Video",tags:["warm","family","comedy","journey"],note:"One summer in a '90s middle-class home. Tender nostalgia that feels like your own childhood."},
+ {id:112,t:"TripLing",y:2016,l:"hi",g:"series",s:8.0,c:"fresh",p:"ZEE5",tags:["journey","friend","comedy","warm"],note:"Three squabbling siblings hit the road. Warm, funny, and quietly about family."},
+ {id:113,t:"Mumbai Diaries",y:2021,l:"hi",g:"series",s:8.2,c:"fresh",p:"Prime Video",tags:["survival","inspire","social"],note:"One trauma ward on the night of the 26/11 attacks. Doctors as frontline heroes."},
+ {id:114,t:"Sajjan Singh Rangroot",y:2018,l:"pa",g:"film",s:7.5,c:null,p:"Chaupal",tags:["true","sikh","inspire","journey"],note:"Diljit leads Sikh soldiers into World War I. Heritage, sacrifice and brotherhood."},
+ {id:115,t:"Subedar Joginder Singh",y:2018,l:"pa",g:"film",s:7.6,c:"fresh",p:"Chaupal",tags:["true","sikh","biopic","inspire"],note:"The Param Vir Chakra hero who fought to the last. Stirring Punjab-rooted courage."},
+ {id:116,t:"Rabb Da Radio",y:2017,l:"pa",g:"film",s:7.8,c:"fresh",p:"Chaupal",tags:["warm","family","sikh"],note:"A warm, values-driven joint-family drama. Old-Punjab heart, beautifully done."},
+ {id:117,t:"Jodi",y:2023,l:"pa",g:"film",s:7.2,c:null,p:"Chaupal",tags:["music","journey","warm","punjab"],note:"The rise of a legendary singing duo. Diljit, melody and the climb to the top."},
+ {id:118,t:"Maurh",y:2023,l:"pa",g:"film",s:7.7,c:"fresh",p:"Chaupal",tags:["true","inspire","journey","punjab"],note:"A folk-hero rebel story from old Punjab. Gritty, rooted and stirring."},
+ {id:119,t:"Nikka Zaildar",y:2016,l:"pa",g:"film",s:7.0,c:null,p:"Chaupal",tags:["pa-comedy","romance","warm","comedy"],note:"Ammy Virk's easy charm in a village rom-com. Light, sweet, very Punjabi."},
+ {id:120,t:"Saunkan Saunkne",y:2022,l:"pa",g:"film",s:6.9,c:null,p:"Chaupal",tags:["pa-comedy","comedy","family"],note:"Two wives, one household, endless chaos. Big-laugh Punjabi entertainer."},
+ {id:121,t:"Godday Godday Chaa",y:2023,l:"pa",g:"film",s:7.3,c:"fresh",p:"Chaupal",tags:["pa-comedy","warm","social","comedy"],note:"Village women fight for a little joy of their own. Funny with a quietly progressive heart."},
+ {id:122,t:"Good Will Hunting",y:1997,l:"en",g:"film",s:8.7,c:"cert",p:"Prime Video",tags:["journey","self","inspire","warm"],note:"A janitor with a once-in-a-generation mind, and the mentor who reaches him. Wisdom you'll carry."},
+ {id:123,t:"Whiplash",y:2014,l:"en",g:"film",s:8.8,c:"cert",p:"Prime Video",tags:["music","mastery","amb"],note:"How far would you go to be great? Drumming as warfare. Relentless and electric."},
+ {id:124,t:"Gattaca",y:1997,l:"en",g:"film",s:8.0,c:"fresh",p:"Prime Video",tags:["sci","future","amb","inspire"],note:"In a gene-sorted world, one man cheats destiny through sheer will. Quiet, smart, deeply motivating."},
+ {id:125,t:"October Sky",y:1999,l:"en",g:"film",s:7.9,c:"fresh",p:"Prime Video",tags:["true","sci","inspire","journey"],note:"A coal miner's son builds rockets against his father's wishes. Gentle and uplifting."},
+ {id:126,t:"The King's Speech",y:2010,l:"en",g:"film",s:8.4,c:"cert",p:"Netflix",tags:["true","biopic","inspire","journey"],note:"A king conquers his stammer with an unlikely coach. Triumph in small, human steps."},
+ {id:127,t:"Green Book",y:2018,l:"en",g:"film",s:8.6,c:"cert",p:"JioHotstar",tags:["true","journey","warm","friend","music"],note:"A road trip across the segregated South turns two strangers into friends. Warm and Oscar-winning."},
+ {id:128,t:"Slumdog Millionaire",y:2008,l:"en",g:"film",s:8.2,c:"cert",p:"Netflix",tags:["journey","inspire","warm"],note:"A slum kid's whole life answers a quiz show. Rags-to-everything, told with breathless energy."},
+ {id:129,t:"Forrest Gump",y:1994,l:"en",g:"film",s:8.8,c:"cert",p:"JioHotstar",tags:["journey","warm","inspire"],note:"An ordinary man stumbles through extraordinary history with a pure heart. A life-affirming classic."},
+ {id:130,t:"Soul",y:2020,l:"en",g:"film",s:8.1,c:"fresh",p:"JioHotstar",tags:["journey","self","music","warm"],note:"A jazz musician asks what a life is actually for. Beautiful, gentle, and quietly profound."},
+ {id:131,t:"Chef",y:2014,l:"en",g:"film",s:7.8,c:"fresh",p:"Prime Video",tags:["journey","warm","mastery","amb"],note:"A burnt-out chef rebuilds joy from a food truck. A feel-good ode to doing your own thing."},
+ {id:132,t:"The Intern",y:2015,l:"en",g:"film",s:7.7,c:null,p:"Netflix",tags:["corp","warm","friend"],note:"A 70-year-old intern steadies a young founder's startup. Wise, warm, and full of heart."},
+ {id:133,t:"Joy",y:2015,l:"en",g:"film",s:7.0,c:null,p:"JioHotstar",tags:["corp","amb","biopic","true","inspire"],note:"A single mother invents her way to an empire. Grit and entrepreneurship, based on a true story."},
+ {id:134,t:"Invictus",y:2009,l:"en",g:"film",s:7.6,c:"fresh",p:"JioHotstar",tags:["true","sport","inspire","journey"],note:"Mandela uses a rugby cup to unite a nation. Leadership and grace, beautifully told."},
+ {id:135,t:"Rush",y:2013,l:"en",g:"film",s:8.1,c:"cert",p:"Prime Video",tags:["true","sport","mastery","journey"],note:"Two F1 rivals push each other to the edge. Speed, ego and respect, based on real legends."},
+ {id:136,t:"Coach Carter",y:2005,l:"en",g:"film",s:7.4,c:null,p:"Prime Video",tags:["true","sport","inspire"],note:"A coach benches a winning team to save their futures. Discipline as love."},
+ {id:137,t:"Bohemian Rhapsody",y:2018,l:"en",g:"film",s:8.0,c:"fresh",p:"JioHotstar",tags:["biopic","true","music","journey"],note:"Queen, Freddie Mercury and the road to Live Aid. A crowd-pleasing musical rise."},
+ {id:138,t:"CODA",y:2021,l:"en",g:"film",s:8.0,c:"cert",p:"Apple TV+",tags:["warm","music","family","inspire"],note:"The only hearing child in a deaf family chases a singing dream. Tender and joyful — an Oscar winner."},
+ {id:139,t:"A Man Called Otto",y:2022,l:"en",g:"film",s:7.5,c:null,p:"Netflix",tags:["warm","journey","self"],note:"A grumpy widower is slowly pulled back into life by his neighbours. Sweet and a little bittersweet."},
+ {id:140,t:"The Terminal",y:2004,l:"en",g:"film",s:7.5,c:"fresh",p:"Netflix",tags:["warm","journey"],note:"A man stranded in an airport builds a whole little life there. Gentle Spielberg charm."},
+ {id:141,t:"My Octopus Teacher",y:2020,l:"en",g:"doc",s:8.1,c:"cert",p:"Netflix",tags:["doc","knowledge","journey","warm"],note:"A diver's year-long friendship with an octopus. Strange, beautiful and quietly life-changing."},
+ {id:142,t:"Won't You Be My Neighbor?",y:2018,l:"en",g:"doc",s:8.4,c:"fresh",p:"YouTube",tags:["doc","warm","inspire"],note:"The radical kindness of Mister Rogers. A balm of a documentary."},
+ {id:143,t:"Senna",y:2010,l:"en",g:"doc",s:8.5,c:"cert",p:"YouTube",tags:["doc","sport","biopic","mastery"],note:"The genius and faith of Ayrton Senna. Thrilling even if you've never watched a race."},
+ {id:144,t:"Coded Bias",y:2020,l:"en",g:"doc",s:7.3,c:null,p:"Netflix",tags:["doc","tech","future","knowledge"],note:"How AI inherits our blind spots. Eye-opening and very of-the-moment."},
+ {id:145,t:"Abstract: The Art of Design",y:2017,l:"en",g:"doc",s:8.2,c:"fresh",p:"Netflix",tags:["doc","mastery","tech","knowledge"],note:"Inside the minds of world-class designers. Made for a builder like you."},
+ {id:146,t:"Chef's Table",y:2015,l:"en",g:"doc",s:8.4,c:"cert",p:"Netflix",tags:["doc","mastery","journey","inspire"],note:"Gorgeous portraits of obsessive, world-class chefs. Pure passion, beautifully shot."},
+ {id:147,t:"The Dawn Wall",y:2017,l:"en",g:"doc",s:8.1,c:"fresh",p:"Netflix",tags:["doc","mastery","survival","inspire"],note:"Two climbers and an 'impossible' wall, attempt after attempt. Persistence as art."},
+ {id:148,t:"Inception",y:2010,l:"en",g:"film",s:8.4,c:"cert",p:"JioHotstar",tags:["sci","future","journey","knowledge"],note:"A heist inside dreams, nested layers deep. Big, brainy, endlessly rewatchable."},
+ {id:149,t:"Gravity",y:2013,l:"en",g:"film",s:7.7,c:"fresh",p:"JioHotstar",tags:["sci","space","survival","journey"],note:"Stranded in orbit with the air running out. Breathtaking, tense, and strangely meditative."},
+ {id:150,t:"Blade Runner 2049",y:2017,l:"en",g:"film",s:8.0,c:"cert",p:"Netflix",tags:["sci","future","knowledge","journey"],note:"What makes us real? Hypnotic, gorgeous, idea-rich science fiction."}
+];
+
+var TAG_LABELS={amb:"Ambition",corp:"Corporate",biopic:"Biopic",true:"True story",inspire:"Inspiring",journey:"Life journey",self:"Self-discovery",warm:"Warm & human",social:"Social impact",doc:"Documentary",knowledge:"Knowledge",future:"Futuristic",sci:"Science",space:"Space",tech:"Tech & AI",sport:"Sport",mastery:"Mastery",survival:"Survival",friend:"Friendship",romance:"Romance",music:"Music","pa-comedy":"Punjabi comedy",comedy:"Comedy",sikh:"Sikh history",punjab:"Punjab",family:"Family",startup:"Startup"};
+var MOODS=["true","biopic","amb","corp","inspire","doc","future","sci","tech","warm","journey","pa-comedy","comedy","sikh","sport","knowledge","mastery"];
+var SEED={true:4.5,biopic:4,amb:4,corp:4,inspire:4,"pa-comedy":4,journey:3.5,warm:3.5,doc:3,knowledge:3,future:3,sci:3,tech:3,sikh:3,sport:3,comedy:2.5,self:2.5,mastery:2.5,space:2.5,family:2,social:2,friend:2,startup:2,punjab:3,music:1.5,romance:1,survival:1.5,horror:-5,superhero:-5,fantasy:-5,gore:-5,coaching:-3,darkcrime:-2};
+var GENRE_TAGS={28:[],12:["journey"],16:[],35:["comedy"],80:["darkcrime"],99:["doc","knowledge"],18:["warm"],10751:["family","warm"],14:["fantasy"],36:["biopic","true","knowledge"],27:["horror"],10402:["music"],9648:["darkcrime"],10749:["romance"],878:["future","sci"],10770:[],53:[],10752:["true"],37:[],10759:["journey"],10765:["future","sci"],10768:["true"],10766:[],10767:[],10764:[],10762:["family"],10763:["knowledge"]};
+
+/* ============================ I18N ============================ */
+var I18N={
+ en:{brandSub:"Tuned to your taste",discover:"Discover",latest:"Latest",tune:"Tune",list:"List",taste:"Taste",
+   forYou:"For you, today",tonight:"Tonight's pick",match:"MATCH",where:"Where to watch",whereArrow:"Where to watch ▸",
+   loveIt:"♥ Love it",alreadySeen:"Already seen",bLove:"♥ Love",bList:"＋ List",bSeen:"✓ Seen",bSkip:"✕ Skip",
+   tFilm:"Film",tSeries:"Series",tDoc:"Documentary",mustWatch:"Must-watch",acclaimed:"Acclaimed",
+   latestTitle:"Latest releases",tuneTitle:"Tune your taste",listTitle:"Your watchlist",tasteTitle:"Your taste profile",
+   tasteSub:"learned from your taps",fAll:"All",fFilms:"Films",fSeries:"Series",
+   lAll:"All",lHi:"Hindi",lEn:"English",lPa:"Punjabi",lDub:"Dubbed",allMoods:"All moods",
+   picks:"# picks",saved:"# saved",sorted:"# of @ sorted",
+   fetching:"Fetching the newest releases…",updNow:"Updated just now · tap ⟳ to refresh",updAgo:"Updated # · tap ⟳ to refresh",
+   settings:"Settings",uiLangLabel:"Interface language",
+   noKeyTitle:"Turn on live releases",noKeyBody:"Add a free TMDB key and this tab fills with the newest films and series — ranked by your taste. Whatever you love here joins your library.",addKey:"Add a key",
+   saveKey:"Save key",resetBtn:"Reset my taste & lists",notStreaming:"Not on streaming yet"},
+ hi:{brandSub:"आपकी पसंद के मुताबिक",discover:"खोज",latest:"नया",tune:"रुचि",list:"सूची",taste:"पसंद",
+   forYou:"आज, आपके लिए",tonight:"आज रात के लिए",match:"मेल",where:"कहाँ देखें",whereArrow:"कहाँ देखें ▸",
+   loveIt:"♥ पसंद आया",alreadySeen:"देख चुका",bLove:"♥ पसंद",bList:"＋ सूची",bSeen:"✓ देखा",bSkip:"✕ छोड़ें",
+   tFilm:"फ़िल्म",tSeries:"सीरीज़",tDoc:"डॉक्यूमेंट्री",mustWatch:"ज़रूर देखें",acclaimed:"सराहा गया",
+   latestTitle:"नई रिलीज़",tuneTitle:"अपनी पसंद तय करें",listTitle:"आपकी सूची",tasteTitle:"आपकी पसंद का खाका",
+   tasteSub:"आपकी पसंद से सीखा",fAll:"सभी",fFilms:"फ़िल्में",fSeries:"सीरीज़",
+   lAll:"सभी",lHi:"हिंदी",lEn:"अंग्रेज़ी",lPa:"पंजाबी",lDub:"डब",allMoods:"सभी मूड",
+   picks:"# सुझाव",saved:"# सहेजे",sorted:"@ में से # छाँटे",
+   fetching:"नई रिलीज़ लाई जा रही हैं…",updNow:"अभी अपडेट · ⟳ दबाएँ",updAgo:"# अपडेट · ⟳ दबाएँ",
+   settings:"सेटिंग्स",uiLangLabel:"इंटरफ़ेस भाषा",
+   noKeyTitle:"लाइव रिलीज़ चालू करें",noKeyBody:"एक मुफ़्त TMDB key जोड़ें और यह टैब नई फ़िल्मों व सीरीज़ से भर जाएगा — आपकी पसंद के अनुसार। जिसे यहाँ पसंद करेंगे वह आपकी लाइब्रेरी में जुड़ जाएगा।",addKey:"key जोड़ें",
+   saveKey:"key सहेजें",resetBtn:"मेरी पसंद व सूचियाँ रीसेट करें",notStreaming:"अभी स्ट्रीमिंग पर नहीं"},
+ pa:{brandSub:"ਤੁਹਾਡੀ ਪਸੰਦ ਮੁਤਾਬਕ",discover:"ਖੋਜ",latest:"ਨਵਾਂ",tune:"ਰੁਚੀ",list:"ਸੂਚੀ",taste:"ਪਸੰਦ",
+   forYou:"ਅੱਜ, ਤੁਹਾਡੇ ਲਈ",tonight:"ਅੱਜ ਰਾਤ ਲਈ",match:"ਮੇਲ",where:"ਕਿੱਥੇ ਵੇਖੋ",whereArrow:"ਕਿੱਥੇ ਵੇਖੋ ▸",
+   loveIt:"♥ ਪਸੰਦ ਆਇਆ",alreadySeen:"ਵੇਖ ਚੁੱਕਾ",bLove:"♥ ਪਸੰਦ",bList:"＋ ਸੂਚੀ",bSeen:"✓ ਵੇਖਿਆ",bSkip:"✕ ਛੱਡੋ",
+   tFilm:"ਫ਼ਿਲਮ",tSeries:"ਸੀਰੀਜ਼",tDoc:"ਡਾਕੂਮੈਂਟਰੀ",mustWatch:"ਜ਼ਰੂਰ ਵੇਖੋ",acclaimed:"ਸਲਾਹਿਆ",
+   latestTitle:"ਨਵੀਆਂ ਰਿਲੀਜ਼ਾਂ",tuneTitle:"ਆਪਣੀ ਪਸੰਦ ਤੈਅ ਕਰੋ",listTitle:"ਤੁਹਾਡੀ ਸੂਚੀ",tasteTitle:"ਤੁਹਾਡੀ ਪਸੰਦ ਦਾ ਖਾਕਾ",
+   tasteSub:"ਤੁਹਾਡੀ ਪਸੰਦ ਤੋਂ ਸਿੱਖਿਆ",fAll:"ਸਾਰੇ",fFilms:"ਫ਼ਿਲਮਾਂ",fSeries:"ਸੀਰੀਜ਼",
+   lAll:"ਸਾਰੇ",lHi:"ਹਿੰਦੀ",lEn:"ਅੰਗਰੇਜ਼ੀ",lPa:"ਪੰਜਾਬੀ",lDub:"ਡੱਬ",allMoods:"ਸਾਰੇ ਮੂਡ",
+   picks:"# ਸੁਝਾਅ",saved:"# ਸੰਭਾਲੇ",sorted:"@ ਵਿੱਚੋਂ # ਛਾਂਟੇ",
+   fetching:"ਨਵੀਆਂ ਰਿਲੀਜ਼ਾਂ ਲਿਆਈਆਂ ਜਾ ਰਹੀਆਂ…",updNow:"ਹੁਣੇ ਅੱਪਡੇਟ · ⟳ ਦਬਾਓ",updAgo:"# ਅੱਪਡੇਟ · ⟳ ਦਬਾਓ",
+   settings:"ਸੈਟਿੰਗਜ਼",uiLangLabel:"ਇੰਟਰਫ਼ੇਸ ਭਾਸ਼ਾ",
+   noKeyTitle:"ਲਾਈਵ ਰਿਲੀਜ਼ਾਂ ਚਾਲੂ ਕਰੋ",noKeyBody:"ਇੱਕ ਮੁਫ਼ਤ TMDB key ਪਾਓ ਤੇ ਇਹ ਟੈਬ ਨਵੀਆਂ ਫ਼ਿਲਮਾਂ ਤੇ ਸੀਰੀਜ਼ ਨਾਲ ਭਰ ਜਾਵੇਗਾ — ਤੁਹਾਡੀ ਪਸੰਦ ਮੁਤਾਬਕ। ਜੋ ਇੱਥੇ ਪਸੰਦ ਕਰੋਗੇ ਉਹ ਤੁਹਾਡੀ ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਜੁੜ ਜਾਵੇਗਾ।",addKey:"key ਪਾਓ",
+   saveKey:"key ਸੰਭਾਲੋ",resetBtn:"ਮੇਰੀ ਪਸੰਦ ਤੇ ਸੂਚੀਆਂ ਰੀਸੈੱਟ ਕਰੋ",notStreaming:"ਅਜੇ ਸਟ੍ਰੀਮਿੰਗ ਉੱਤੇ ਨਹੀਂ"}
+};
+var uiLang="en";
+function t(k){var d=I18N[uiLang]||I18N.en;return d[k]!=null?d[k]:I18N.en[k]}
+function tn(k,n,n2){return t(k).replace("#",n).replace("@",n2)}
+function setText(id,v){var e=document.getElementById(id);if(e)e.textContent=v}
+function provLabel(it){
+ if(it.prov&&it.prov.length)return it.prov.join(" · ");
+ if(it.provDone)return it.src||t("notStreaming");
+ return it.p;
+}
+
+/* ============================ STORAGE ============================ */
+var Store=(function(){var mem={},ok=false;try{localStorage.setItem("__t","1");localStorage.removeItem("__t");ok=true}catch(e){ok=false}
+ return{get:function(k){try{return ok?localStorage.getItem(k):(k in mem?mem[k]:null)}catch(e){return k in mem?mem[k]:null}},
+        set:function(k,v){try{ok?localStorage.setItem(k,v):mem[k]=v}catch(e){mem[k]=v}}};})();
+function load(k,f){var v=Store.get(k);if(v==null)return f;try{return JSON.parse(v)}catch(e){return f}}
+function save(k,v){Store.set(k,JSON.stringify(v))}
+
+/* ============================ STATE ============================ */
+var actions=load("rr_actions",{});
+var weights=load("rr_weights",null); if(!weights){weights=Object.assign({},SEED)}
+var savedLive=load("rr_saved_live",{});
+var settings=load("rr_settings",{tmdb:""});
+uiLang=settings.uiLang||"en";
+var filterLang="all",filterMood="all",latestType="all",activeTab="discover",latestItems=[];
+
+var REG={};
+function register(item){REG[item.id]=item}
+CURATED.forEach(register);
+Object.keys(savedLive).forEach(function(k){register(savedLive[k])});
+function byId(id){return REG[id]||null}
+
+function libraryPool(){
+ var seen={},out=[],all=CURATED.concat(Object.keys(savedLive).map(function(k){return savedLive[k]}));
+ all.forEach(function(it){var key=(it.t+"|"+it.y).toLowerCase();if(!seen[key]){seen[key]=1;out.push(it)}});
+ return out;
+}
+
+/* ============================ TASTE LOGIC ============================ */
+function w(tag){return weights[tag]||0}
+function applyAction(id,kind){
+ var item=byId(id);if(!item)return;
+ var prev=actions[id],W={love:3,like:1.5,seen:0.4,pass:-2.5};
+ if(prev&&W[prev]!=null){item.tags.forEach(function(t){weights[t]=w(t)-W[prev]})}
+ if(prev===kind){delete actions[id]}
+ else{actions[id]=kind;if(W[kind]!=null){item.tags.forEach(function(t){weights[t]=w(t)+W[kind]})}}
+ if(item.live){savedLive[id]=item;register(item);save("rr_saved_live",savedLive)}
+ save("rr_actions",actions);save("rr_weights",weights);
+}
+function personalScore(item){
+ var s=0;item.tags.forEach(function(t){s+=w(t)});
+ s=s/Math.max(item.tags.length,1);
+ s+=(item.s||0)*0.35;
+ if(item.c==="cert")s+=0.6;else if(item.c==="fresh")s+=0.25;
+ return s;
+}
+function matchPct(item){
+ var raw=0;item.tags.forEach(function(t){raw+=w(t)});
+ raw=raw/Math.max(item.tags.length,1);
+ return Math.max(8,Math.min(99,Math.round(52+raw*5.2)));
+}
+function passesFilter(item){
+ if(filterLang!=="all"){
+   if(filterLang==="dub"){if(!(item.dub|| /dub/i.test(item.note||"")))return false}
+   else if(item.l!==filterLang)return false;
+ }
+ if(filterMood!=="all"&&item.tags.indexOf(filterMood)<0)return false;
+ return true;
+}
+function recommend(){
+ return libraryPool().filter(function(d){return actions[d.id]!=="pass"&&actions[d.id]!=="seen"&&passesFilter(d)})
+   .sort(function(a,b){return personalScore(b)-personalScore(a)});
+}
+function dayOfYear(){var n=new Date(),s=new Date(n.getFullYear(),0,0);return Math.floor((n-s)/864e5)}
+function tonightPick(){
+ var pool=libraryPool().filter(function(d){return actions[d.id]!=="pass"&&actions[d.id]!=="seen"})
+   .sort(function(a,b){return personalScore(b)-personalScore(a)}).slice(0,14);
+ return pool.length?pool[dayOfYear()%pool.length]:null;
+}
+
+/* ============================ RENDER HELPERS ============================ */
+function langName(c){return {hi:"Hindi",en:"English",pa:"Punjabi",ta:"Tamil",te:"Telugu",ml:"Malayalam",kn:"Kannada",ko:"Korean",ja:"Japanese",es:"Spanish",fr:"French",de:"German"}[c]||(c||"").toUpperCase()}
+function langPill(item){if(item.langName)return item.langName;return langName(item.l)}
+function typeLabel(g){return g==="film"?t("tFilm"):g==="series"?t("tSeries"):t("tDoc")}
+function jw(t){return "https://www.justwatch.com/in/search?q="+encodeURIComponent(t)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function cardHTML(item){
+ var a=actions[item.id]||"";
+ var crit=item.c==="cert"?'<span class="pill cert">'+t("mustWatch")+'</span>':item.c==="fresh"?'<span class="pill fresh">'+t("acclaimed")+'</span>':"";
+ var srcp=item.src?'<span class="pill src">'+esc(item.src)+'</span>':"";
+ var poster=item.poster?'<img class="poster" src="'+esc(item.poster)+'" alt="" loading="lazy">':"";
+ return '<article class="card">'+poster+'<div class="cbody">'+
+   '<div class="top"><h3>'+esc(item.t)+'</h3><span class="match">'+matchPct(item)+'%</span></div>'+
+   '<div class="m2"><span class="pill lang">'+esc(langPill(item))+'</span><span class="pill">'+typeLabel(item.g)+'</span>'+crit+srcp+
+     '<span class="dot"></span>'+esc(item.y)+'<span class="dot"></span>★ '+(item.s?item.s.toFixed(1):"—")+'<span class="dot"></span><span class="prov" id="prov-'+item.id+'">'+esc(provLabel(item))+'</span></div>'+
+   '<p class="note">'+esc(item.note)+'</p>'+
+   '<a class="watch" href="'+jw(item.t)+'" target="_blank" rel="noopener">'+t("whereArrow")+'</a>'+
+   '<div class="acts" data-id="'+item.id+'">'+
+     '<button class="ic love'+(a==="love"?" on":"")+'" data-act="love">'+t("bLove")+'</button>'+
+     '<button class="ic save'+(a==="like"?" on":"")+'" data-act="like">'+t("bList")+'</button>'+
+     '<button class="ic seen'+(a==="seen"?" on":"")+'" data-act="seen">'+t("bSeen")+'</button>'+
+     '<button class="ic pass'+(a==="pass"?" on":"")+'" data-act="pass">'+t("bSkip")+'</button>'+
+   '</div></div></article>';
+}
+
+/* ============================ DISCOVER ============================ */
+function renderTonight(){
+ var el=document.getElementById("tonight"),item=tonightPick();
+ if(!item){el.innerHTML='<div class="empty"><b>All caught up</b>You\'ve sorted everything. Add a TMDB key in settings for fresh releases, or reset to start over.</div>';return}
+ el.innerHTML='<div class="perf"></div><div class="perf r"></div>'+
+   '<div class="stub"><b>'+matchPct(item)+'%</b><span>'+t("match")+'</span></div>'+
+   '<div class="eyebrow">'+t("tonight")+'</div><div class="ttl">'+esc(item.t)+'</div>'+
+   '<div class="meta"><span class="pill lang">'+esc(langPill(item))+'</span><span class="pill">'+typeLabel(item.g)+'</span>'+
+     '<span class="dot"></span>'+esc(item.y)+'<span class="dot"></span>★ '+(item.s?item.s.toFixed(1):"—")+'<span class="dot"></span>'+esc(item.p)+'</div>'+
+   '<div class="why">'+esc(item.note)+'</div>'+
+   '<div class="row"><a class="btn btn-gold" href="'+jw(item.t)+'" target="_blank" rel="noopener">'+t("where")+'</a>'+
+     '<button class="btn btn-ghost" data-id="'+item.id+'" data-act="love">'+t("loveIt")+'</button>'+
+     '<button class="btn btn-soft" data-id="'+item.id+'" data-act="seen">'+t("alreadySeen")+'</button></div>';
+}
+function renderChips(){
+ var langs=[["all",t("lAll")],["hi",t("lHi")],["en",t("lEn")],["pa",t("lPa")],["dub",t("lDub")]];
+ document.getElementById("lang-chips").innerHTML=langs.map(function(x){return '<button class="chip'+(filterLang===x[0]?" on":"")+'" data-lang="'+x[0]+'">'+x[1]+'</button>'}).join("");
+ var moods=[["all",t("allMoods")]].concat(MOODS.map(function(m){return [m,TAG_LABELS[m]||m]}));
+ document.getElementById("mood-chips").innerHTML=moods.map(function(x){return '<button class="chip'+(filterMood===x[0]?" on":"")+'" data-mood="'+x[0]+'">'+x[1]+'</button>'}).join("");
+}
+function renderForYou(){
+ var list=recommend();
+ document.getElementById("foryou-count").textContent=tn("picks",list.length);
+ var box=document.getElementById("foryou");
+ box.innerHTML=list.length?list.map(cardHTML).join(""):'<div class="empty"><b>No matches here</b>Try another language or mood above.</div>';
+}
+function renderDiscover(){renderTonight();renderChips();renderForYou()}
+
+/* ============================ LATEST (LIVE / TMDB) ============================ */
+var TMDB="https://api.themoviedb.org/3",IMG="https://image.tmdb.org/t/p/w185";
+function tmdbGet(path,extra){
+ var url=TMDB+path+(path.indexOf("?")<0?"?":"&")+"api_key="+encodeURIComponent(settings.tmdb)+"&language=en-US"+(extra||"");
+ return fetch(url).then(function(r){if(!r.ok)throw new Error("TMDB "+r.status);return r.json()});
+}
+function kwTags(text){
+ text=(text||"").toLowerCase();var t=[];
+ if(/true story|based on (a |true|real)|biopic|real-life|real life/.test(text))t.push("true","biopic");
+ if(/founder|entrepreneur|startup|business|company|empire|tycoon/.test(text))t.push("amb","corp");
+ if(/scientist|physic|space|nasa|isro|rocket|astronaut|\bai\b|artificial intelligence/.test(text))t.push("sci","knowledge");
+ if(/champion|olympic|world record|athlete|cricket|football|boxer|runner|wrestl/.test(text))t.push("sport","inspire");
+ if(/inspir|against all odds|overcome|underdog|dream/.test(text))t.push("inspire");
+ if(/documentary/.test(text))t.push("doc");
+ return t;
+}
+function normLive(m,src){
+ if(!m||!m.title)return null;
+ var lc=m.original_language||"en",tags=[];
+ (m.genre_ids||[]).forEach(function(g){(GENRE_TAGS[g]||[]).forEach(function(t){tags.push(t)})});
+ kwTags((m.title||"")+" "+(m.overview||"")).forEach(function(t){tags.push(t)});
+ if(lc==="pa"&&tags.indexOf("comedy")>=0)tags.push("pa-comedy");
+ if(!tags.length)tags.push("warm");
+ tags=tags.filter(function(v,i,a){return a.indexOf(v)===i});
+ var lShort=(lc==="hi"||lc==="en"||lc==="pa")?lc:"en";
+ return {id:"t"+m.id,t:m.title,y:(m.release_date||"").slice(0,4)||"—",l:lShort,langName:langName(lc),
+   dub:!(lc==="hi"||lc==="en"||lc==="pa"),g:"film",s:Math.round((m.vote_average||0)*10)/10,c:null,
+   p:src,src:src,tags:tags,live:true,poster:m.poster_path?IMG+m.poster_path:null,
+   note:(m.overview||"A new release worth a look.").slice(0,170)+((m.overview||"").length>170?"…":"")};
+}
+function normLiveTV(m,src){
+ if(!m||!m.name)return null;
+ var lc=m.original_language||"en",tags=[];
+ (m.genre_ids||[]).forEach(function(g){(GENRE_TAGS[g]||[]).forEach(function(t){tags.push(t)})});
+ kwTags((m.name||"")+" "+(m.overview||"")).forEach(function(t){tags.push(t)});
+ if(lc==="pa"&&tags.indexOf("comedy")>=0)tags.push("pa-comedy");
+ if(!tags.length)tags.push("warm");
+ tags=tags.filter(function(v,i,a){return a.indexOf(v)===i});
+ var lShort=(lc==="hi"||lc==="en"||lc==="pa")?lc:"en";
+ return {id:"v"+m.id,t:m.name,y:(m.first_air_date||"").slice(0,4)||"—",l:lShort,langName:langName(lc),
+   dub:!(lc==="hi"||lc==="en"||lc==="pa"),g:"series",s:Math.round((m.vote_average||0)*10)/10,c:null,
+   p:src,src:src,tags:tags,live:true,poster:m.poster_path?IMG+m.poster_path:null,
+   note:(m.overview||"A new series worth a look.").slice(0,170)+((m.overview||"").length>170?"…":"")};
+}
+function tagResults(d,src,kind){return ((d&&d.results)||[]).map(function(m){return {m:m,src:src,kind:kind||"movie"}})}
+function updateProv(it){var el=document.getElementById("prov-"+it.id);if(el)el.textContent=provLabel(it)}
+function enrichProviders(items){
+ if(!settings.tmdb)return;
+ var cache=load("rr_prov_cache",{}),now=Date.now(),TTL=7*864e5,CAP=15,changed=false,fetched=0;
+ items.forEach(function(it){
+   if(!it.live||it.provDone)return;
+   var c=cache[it.id];
+   if(c&&(now-c.ts<TTL)){it.prov=c.p;it.provDone=true;updateProv(it)}
+ });
+ var jobs=[];
+ items.forEach(function(it){
+   if(!it.live||it.provDone||fetched>=CAP)return;
+   fetched++;
+   var kind=it.g==="series"?"tv":"movie",tid=String(it.id).slice(1);
+   jobs.push(tmdbGet("/"+kind+"/"+tid+"/watch/providers","").then(function(d){
+     var inn=d&&d.results&&d.results.IN,names=[];
+     if(inn)(inn.flatrate||[]).forEach(function(p){names.push(p.provider_name)});
+     it.prov=names.slice(0,3);it.provDone=true;cache[it.id]={p:it.prov,ts:now};changed=true;updateProv(it);
+   }).catch(function(){it.provDone=true}));
+ });
+ if(jobs.length)Promise.all(jobs).then(function(){if(changed)save("rr_prov_cache",cache);var lc=load("rr_live_cache",null);if(lc&&lc.ts)save("rr_live_cache",{ts:lc.ts,items:latestItems})});
+}
+function timeAgo(ts){var s=Math.floor((Date.now()-ts)/1000);if(s<60)return "just now";var m=Math.floor(s/60);if(m<60)return m+" min ago";var h=Math.floor(m/60);return h+" hr ago"}
+function skeletons(){return '<div class="skel"></div><div class="skel"></div><div class="skel"></div>'}
+
+function renderLatestNoKey(){
+ document.getElementById("latest-status").textContent="";
+ var ch=document.getElementById("latest-chips");if(ch)ch.innerHTML="";
+ document.getElementById("latest-list").innerHTML=
+   '<div class="empty"><b>'+t("noKeyTitle")+'</b>'+t("noKeyBody")+'<button class="btn btn-gold" id="add-key-cta">'+t("addKey")+'</button></div>';
+}
+function renderLatest(items){
+ latestItems=items;
+ items.forEach(register);
+ renderLatestChips();
+ var box=document.getElementById("latest-list");
+ var list=items.filter(function(it){return actions[it.id]!=="pass"&&(latestType==="all"||(latestType==="film"&&it.g==="film")||(latestType==="series"&&it.g==="series"))});
+ box.innerHTML=list.length?list.map(cardHTML).join(""):'<div class="empty"><b>Nothing here yet</b>Try another filter, or tap ⟳ to refresh.</div>';
+ enrichProviders(list);
+}
+function renderLatestChips(){
+ var el=document.getElementById("latest-chips");if(!el)return;
+ if(!latestItems.length){el.innerHTML="";return}
+ var opts=[["all",t("fAll")],["film",t("fFilms")],["series",t("fSeries")]];
+ el.innerHTML=opts.map(function(x){return '<button class="chip'+(latestType===x[0]?" on":"")+'" data-ltype="'+x[0]+'">'+x[1]+'</button>'}).join("");
+}
+function loadLatest(force){
+ var status=document.getElementById("latest-status"),box=document.getElementById("latest-list");
+ if(!settings.tmdb){renderLatestNoKey();return}
+ var cache=load("rr_live_cache",null);
+ if(!force&&cache&&cache.items&&cache.items.length&&(Date.now()-cache.ts<24*3600*1000)){
+   renderLatest(cache.items);status.textContent=t("updAgo").replace("#",timeAgo(cache.ts));return;
+ }
+ status.textContent=t("fetching");box.innerHTML=skeletons();
+ var today=new Date(),from=new Date(today.getFullYear()-1,today.getMonth(),today.getDate()).toISOString().slice(0,10);
+ var calls=[
+   tmdbGet("/movie/now_playing","&region=IN&page=1").then(function(d){return tagResults(d,"In cinemas","movie")}),
+   tmdbGet("/trending/movie/week","").then(function(d){return tagResults(d,"Trending","movie")}),
+   tmdbGet("/discover/movie","&region=IN&with_original_language=hi&sort_by=primary_release_date.desc&vote_count.gte=12&primary_release_date.gte="+from+"&page=1").then(function(d){return tagResults(d,"New release","movie")}),
+   tmdbGet("/discover/movie","&region=IN&with_original_language=pa&sort_by=primary_release_date.desc&vote_count.gte=4&primary_release_date.gte="+from+"&page=1").then(function(d){return tagResults(d,"New release","movie")}),
+   tmdbGet("/trending/tv/week","").then(function(d){return tagResults(d,"Trending","tv")}),
+   tmdbGet("/discover/tv","&with_original_language=hi&sort_by=first_air_date.desc&vote_count.gte=6&first_air_date.gte="+from+"&page=1").then(function(d){return tagResults(d,"New series","tv")})
+ ];
+ Promise.all(calls.map(function(p){return p.then(function(v){return v}).catch(function(){return []})})).then(function(res){
+   var raw=[];res.forEach(function(arr){raw=raw.concat(arr)});
+   if(!raw.length)throw new Error("empty");
+   var libKeys={};libraryPool().forEach(function(it){libKeys[(it.t+"").toLowerCase()]=1});
+   var seen={},items=[];
+   raw.forEach(function(x){
+     var n=x.kind==="tv"?normLiveTV(x.m,x.src):normLive(x.m,x.src);if(!n)return;
+     if(seen[n.id])return;seen[n.id]=1;
+     if(libKeys[(n.t+"").toLowerCase()])return;
+     if(actions[n.id]==="seen")return;
+     items.push(n);
+   });
+   items.sort(function(a,b){return personalScore(b)-personalScore(a)});
+   items=items.slice(0,40);
+   save("rr_live_cache",{ts:Date.now(),items:items});
+   renderLatest(items);
+   status.textContent=t("updNow");
+ }).catch(function(){
+   if(cache&&cache.items&&cache.items.length){renderLatest(cache.items);status.innerHTML="Showing saved results — refresh failed. Check your key &amp; connection.";}
+   else{box.innerHTML='<div class="empty"><b>Couldn\'t load</b>Check your TMDB key in settings and your connection, then tap ⟳.</div>';status.textContent="";}
+ });
+}
+
+/* ============================ TUNE / LIST / TASTE ============================ */
+function renderTune(){
+ var pool=libraryPool(),pending=pool.filter(function(d){return !actions[d.id]});
+ var done=pool.length-pending.length;
+ document.getElementById("tune-count").textContent=tn("sorted",done,pool.length);
+ document.getElementById("tune-bar").style.width=Math.round(done/Math.max(pool.length,1)*100)+"%";
+ var deck=document.getElementById("tune-deck");
+ if(!pending.length){deck.innerHTML='<div class="empty"><b>You\'ve tuned everything</b>Your Discover tab is fully personalised. The Latest tab keeps adding new titles to sort.</div>';return}
+ pending.sort(function(a,b){return personalScore(b)-personalScore(a)});
+ deck.innerHTML=pending.slice(0,8).map(function(item){
+   return '<div class="tcard"><h3>'+esc(item.t)+'</h3>'+
+     '<div class="m2"><span class="pill lang">'+esc(langPill(item))+'</span><span class="pill">'+typeLabel(item.g)+'</span><span class="dot"></span>'+esc(item.y)+'<span class="dot"></span>★ '+(item.s?item.s.toFixed(1):"—")+'</div>'+
+     '<p class="note" style="margin-top:8px">'+esc(item.note)+'</p>'+
+     '<div class="tdeck-acts" data-id="'+item.id+'">'+
+       '<button class="tlove" data-act="love">'+t("bLove")+'</button><button class="tlike" data-act="like">'+t("bList")+'</button>'+
+       '<button class="tseen" data-act="seen">'+t("bSeen")+'</button><button class="tpass" data-act="pass">'+t("bSkip")+'</button></div></div>';
+ }).join("");
+}
+function renderList(){
+ var list=libraryPool().filter(function(d){return actions[d.id]==="like"||actions[d.id]==="love"})
+   .sort(function(a,b){return (actions[b.id]==="love")-(actions[a.id]==="love")});
+ document.getElementById("list-count").textContent=tn("saved",list.length);
+ var box=document.getElementById("list-grid");
+ box.innerHTML=list.length?list.map(cardHTML).join(""):'<div class="empty"><b>Your list is empty</b>Tap ＋ List or ♥ Love on anything to keep it here.</div>';
+}
+function renderTaste(){
+ var hide=["horror","superhero","fantasy","gore","coaching","darkcrime"];
+ var entries=Object.keys(weights).map(function(k){return [k,weights[k]]})
+   .filter(function(e){return hide.indexOf(e[0])<0})
+   .filter(function(e){return SEED[e[0]]!==undefined||e[1]!==0})
+   .sort(function(a,b){return b[1]-a[1]}).slice(0,12);
+ var max=Math.max.apply(null,entries.map(function(e){return Math.abs(e[1])}).concat([1]));
+ document.getElementById("taste-sub").textContent=t("tasteSub");
+ document.getElementById("taste-bars").innerHTML=entries.map(function(e){
+   var pct=Math.round(Math.abs(e[1])/max*100),neg=e[1]<0;
+   return '<div class="bar"><div class="lab">'+(TAG_LABELS[e[0]]||e[0])+'</div><div class="track"><i class="'+(neg?"neg":"")+'" style="width:'+pct+'%"></i></div><div class="val">'+(e[1]>0?"+":"")+e[1].toFixed(1)+'</div></div>';
+ }).join("");
+}
+
+function renderActive(){
+ if(activeTab==="discover")renderDiscover();
+ else if(activeTab==="latest"){if(latestItems.length)renderLatest(latestItems);else loadLatest(false)}
+ else if(activeTab==="tune")renderTune();
+ else if(activeTab==="list")renderList();
+ else if(activeTab==="taste")renderTaste();
+}
+
+/* ============================ EVENTS ============================ */
+function renderUiLangButtons(){
+ var el=document.getElementById("uilang-row");if(!el)return;
+ var opts=[["en","English"],["hi","हिंदी"],["pa","ਪੰਜਾਬੀ"]];
+ el.innerHTML=opts.map(function(x){return '<button class="chip'+(uiLang===x[0]?" on":"")+'" data-uilang="'+x[0]+'">'+x[1]+'</button>'}).join("");
+}
+function applyChrome(){
+ var nb={discover:t("discover"),latest:t("latest"),tune:t("tune"),list:t("list"),taste:t("taste")};
+ [].forEach.call(document.querySelectorAll("#nav button"),function(b){var l=b.querySelector(".lbl");if(l)l.textContent=nb[b.dataset.tab]});
+ setText("brand-sub",t("brandSub"));
+ setText("h-foryou",t("forYou"));setText("h-latest",t("latestTitle"));setText("h-tune",t("tuneTitle"));setText("h-list",t("listTitle"));setText("h-taste",t("tasteTitle"));
+ setText("set-title",t("settings"));setText("set-uilang",t("uiLangLabel"));
+ var sk=document.getElementById("save-key");if(sk)sk.textContent=t("saveKey");
+ var rs=document.getElementById("reset");if(rs)rs.textContent=t("resetBtn");
+ renderUiLangButtons();
+}
+function switchTab(tab){
+ activeTab=tab;
+ var pages={discover:"p-discover",latest:"p-latest",tune:"p-tune",list:"p-list",taste:"p-taste"};
+ Object.keys(pages).forEach(function(k){document.getElementById(pages[k]).classList.toggle("on",k===tab)});
+ [].forEach.call(document.querySelectorAll("#nav button"),function(b){b.classList.toggle("on",b.dataset.tab===tab)});
+ window.scrollTo({top:0,behavior:"smooth"});
+ renderActive();
+}
+document.getElementById("nav").addEventListener("click",function(e){var b=e.target.closest("button[data-tab]");if(b)switchTab(b.dataset.tab)});
+document.getElementById("latest-refresh").addEventListener("click",function(){loadLatest(true)});
+
+document.addEventListener("click",function(e){
+ if(e.target.id==="add-key-cta"){openSheet(true);return}
+ var btn=e.target.closest("[data-act]");
+ if(btn){var box=btn.closest("[data-id]");var id=box?box.dataset.id:btn.dataset.id;if(id){applyAction(isNaN(+id)?id:+id,btn.dataset.act);renderActive();return}}
+ var ulc=e.target.closest("[data-uilang]");if(ulc){uiLang=ulc.dataset.uilang;settings.uiLang=uiLang;save("rr_settings",settings);applyChrome();renderActive();return}
+ var ltc=e.target.closest("[data-ltype]");if(ltc){latestType=ltc.dataset.ltype;renderLatest(latestItems);return}
+ var lc=e.target.closest("[data-lang]");if(lc){filterLang=lc.dataset.lang;renderChips();renderForYou();return}
+ var mc=e.target.closest("[data-mood]");if(mc){filterMood=mc.dataset.mood;renderChips();renderForYou();return}
+});
+
+function openSheet(o){document.getElementById("sheet-bg").classList.toggle("on",o);document.getElementById("sheet").classList.toggle("on",o)}
+document.getElementById("gear").addEventListener("click",function(){document.getElementById("tmdb-key").value=settings.tmdb||"";openSheet(true)});
+document.getElementById("sheet-bg").addEventListener("click",function(){openSheet(false)});
+document.getElementById("save-key").addEventListener("click",function(){
+ settings.tmdb=document.getElementById("tmdb-key").value.trim();save("rr_settings",settings);
+ save("rr_live_cache",{ts:0,items:[]});latestItems=[];openSheet(false);
+ if(activeTab==="latest")loadLatest(true);
+});
+document.getElementById("reset").addEventListener("click",function(){
+ if(!confirm("Reset taste, watchlist and all your taps? This can't be undone."))return;
+ actions={};weights=Object.assign({},SEED);savedLive={};latestItems=[];
+ save("rr_actions",actions);save("rr_weights",weights);save("rr_saved_live",savedLive);save("rr_live_cache",{ts:0,items:[]});save("rr_prov_cache",{});
+ openSheet(false);switchTab("discover");
+});
+
+/* ============================ INIT ============================ */
+applyChrome();
+renderDiscover();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});}</script>
+</body>
+</html>

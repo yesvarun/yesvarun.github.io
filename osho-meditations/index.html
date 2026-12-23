@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0814">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Osho">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Osho Meditations</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    :root { --bg: #0a0814; --fg: #f5e6c8; --muted: #8a7ca8; --faint: #4a3f6b; --saffron: #f59e0b; --gold: #fbbf24; --copper: #b45309; }
+    html, body { background: var(--bg); color: var(--fg); font-family: 'Spectral', Georgia, serif; -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; min-height: 100vh; min-height: 100dvh; }
+    body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(245,158,11,.08), transparent 70%), radial-gradient(ellipse 80% 50% at 50% 100%, rgba(168,85,247,.06), transparent 70%), var(--bg); }
+    .display { font-family: 'Cinzel', Georgia, serif; letter-spacing: .04em; }
+    .container { max-width: 480px; margin: 0 auto; }
+    @keyframes spin-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spin-ccw { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes breathe { 0%,100% { opacity: .85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.03); } }
+    @keyframes pulse { 0%,100% { filter: drop-shadow(0 0 30px rgba(245,158,11,.35)); } 50% { filter: drop-shadow(0 0 55px rgba(245,158,11,.7)); } }
+    @keyframes splash-out { 0%,55% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+    @keyframes slide-down { from { transform: translateY(0); } to { transform: translateY(100%); } }
+    @keyframes spin360 { to { transform: rotate(360deg); } }
+    .anim-cw { animation: spin-cw 80s linear infinite; transform-origin: center; }
+    .anim-cw-fast { animation: spin-cw 40s linear infinite; transform-origin: center; }
+    .anim-ccw { animation: spin-ccw 60s linear infinite; transform-origin: center; }
+    .anim-pulse { animation: pulse 5s ease-in-out infinite; }
+    .anim-breathe { animation: breathe 6s ease-in-out infinite; }
+    .paused .anim-cw, .paused .anim-cw-fast, .paused .anim-ccw, .paused .anim-pulse { animation-play-state: paused; }
+    #splash { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: var(--bg); animation: splash-out 1.6s ease-out forwards; pointer-events: none; }
+    .meditation-item { display: flex; align-items: center; gap: 16px; padding: 18px 4px; border-bottom: 1px solid rgba(245,230,200,.06); cursor: pointer; transition: opacity .2s ease; }
+    .meditation-item:active { opacity: .55; }
+    .meditation-item:last-child { border-bottom: none; }
+    .meditation-num { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; color: var(--muted); width: 22px; flex-shrink: 0; }
+    .meditation-name { flex: 1; font-family: 'Cinzel', serif; font-size: 16px; font-weight: 500; color: var(--fg); letter-spacing: .03em; line-height: 1.3; }
+    .meditation-meta { font-size: 11px; color: var(--muted); font-family: monospace; letter-spacing: 1px; }
+    /* Detail (info) modal */
+    #info { position: fixed; inset: 0; z-index: 40; background: var(--bg); transform: translateY(100%); overflow-y: auto; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+    #info.open { transform: translateY(0); transition: transform 350ms cubic-bezier(.32,.72,0,1); }
+    #info.closing { animation: slide-down 280ms cubic-bezier(.32,.72,0,1) forwards; }
+    .stage-row { padding: 14px 16px; border: 1px solid rgba(245,230,200,.08); border-radius: 14px; background: rgba(255,255,255,.02); margin-bottom: 8px; }
+    .stage-num { display: inline-block; font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; color: var(--gold); margin-bottom: 4px; }
+    .stage-name { font-family: 'Cinzel', serif; font-size: 14px; color: var(--fg); margin-bottom: 4px; font-weight: 500; }
+    .stage-desc { font-size: 12px; color: var(--muted); line-height: 1.55; font-style: italic; }
+    .play-cta { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 16px; background: linear-gradient(135deg, #fbbf24, #f59e0b 50%, #b45309); color: var(--bg); border: none; border-radius: 16px; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 3px; cursor: pointer; box-shadow: 0 16px 40px -10px rgba(245,158,11,.5); }
+    .play-cta:active { transform: scale(.97); }
+    /* Player modal */
+    #player { position: fixed; inset: 0; z-index: 50; background: var(--bg); transform: translateY(100%); overflow: hidden; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+    #player.open { transform: translateY(0); transition: transform 350ms cubic-bezier(.32,.72,0,1); }
+    #player.closing { animation: slide-down 280ms cubic-bezier(.32,.72,0,1) forwards; }
+    .player-glow { position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; border-radius: 50%; filter: blur(80px); background: radial-gradient(circle, rgba(245,158,11,.18) 0%, transparent 70%); pointer-events: none; }
+    .mandala-wrap { position: relative; width: min(72vw, 300px); aspect-ratio: 1; margin: 0 auto; }
+    .mandala-wrap svg { width: 100%; height: 100%; }
+    .countdown { font-family: 'Cinzel', Georgia, serif; font-size: clamp(48px, 13vw, 64px); font-weight: 600; color: var(--gold); letter-spacing: .05em; text-align: center; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 0 30px rgba(245,158,11,.3); }
+    .countdown-label { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 5px; color: var(--muted); text-transform: uppercase; text-align: center; margin-top: 4px; }
+    .icon-btn { width: 44px; height: 44px; border-radius: 50%; background: transparent; border: 1px solid rgba(245,230,200,.1); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--fg); transition: opacity .2s ease; }
+    .icon-btn:active { opacity: .5; }
+    .play-btn { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #fbbf24, #f59e0b 50%, #b45309); border: 2px solid rgba(251,191,36,.2); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 12px 40px -8px rgba(245,158,11,.5); transition: transform .2s ease; color: var(--bg); }
+    .play-btn:active { transform: scale(.94); }
+    .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: rgba(20,16,42,.95); color: var(--fg); padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(245,158,11,.3); font-size: 13px; z-index: 200; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,.5); opacity: 0; transition: opacity .3s ease; pointer-events: none; max-width: 88%; text-align: center; }
+    .toast.show { opacity: 1; }
+    .spinner { width: 22px; height: 22px; border: 2px solid rgba(245,158,11,.2); border-top-color: var(--gold); border-radius: 50%; animation: spin360 .8s linear infinite; display: inline-block; vertical-align: middle; }
+    ::-webkit-scrollbar { width: 0; background: transparent; }
+  </style>
+</head>
+<body>
+
+  <div id="splash">
+    <div style="text-align: center;">
+      <div class="display anim-breathe" style="font-size: 80px; color: var(--saffron); filter: drop-shadow(0 0 40px rgba(245,158,11,.6));">ॐ</div>
+      <div class="display" style="font-size: 11px; letter-spacing: 8px; color: rgba(251,191,36,.5); margin-top: 8px;">OSHO</div>
+    </div>
+  </div>
+
+  <div id="library" class="container" style="padding: 36px 24px 60px;">
+    <header style="text-align: center; margin-bottom: 36px;">
+      <div class="display" style="font-size: 44px; color: var(--saffron); margin-bottom: 4px; filter: drop-shadow(0 0 20px rgba(245,158,11,.3));">ॐ</div>
+      <h1 class="display" style="font-size: 13px; letter-spacing: 8px; color: var(--fg);">OSHO</h1>
+      <div class="display" style="font-size: 9px; letter-spacing: 5px; color: var(--muted); margin-top: 4px;">MEDITATIONS</div>
+    </header>
+    <div id="meditation-list"></div>
+    <div style="margin-top: 32px; text-align: center;">
+      <div class="display" style="color: var(--faint); font-size: 16px; margin-bottom: 10px;">⸻</div>
+      <p style="font-size: 11px; color: var(--muted); font-style: italic; line-height: 1.6;">
+        Listen with headphones in a quiet space.<br>
+        Be — don't try to become.
+      </p>
+    </div>
+  </div>
+
+  <!-- Info / Stages modal -->
+  <div id="info">
+    <div class="container" style="padding: 16px 24px 40px;">
+      <div style="display: flex; align-items: center; padding: 4px 0 16px;">
+        <button class="icon-btn" onclick="closeInfo()" aria-label="Back">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+      </div>
+      <div id="info-content"></div>
+      <div style="height: 24px;"></div>
+      <button id="info-play-btn" class="play-cta" onclick="startMeditation()">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        BEGIN
+      </button>
+    </div>
+  </div>
+
+  <!-- Player modal -->
+  <div id="player">
+    <div class="player-glow"></div>
+    <div class="container" style="display: flex; flex-direction: column; height: 100vh; height: 100dvh; position: relative; padding: 16px 24px 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <button class="icon-btn" onclick="closePlayer()" aria-label="Back">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="player-title" class="display" style="font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; text-align: center; flex: 1; padding: 0 8px;">—</div>
+        <div style="width: 44px;"></div>
+      </div>
+      <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px 0; min-height: 0;">
+        <div id="mandala" class="mandala-wrap paused">
+          <svg viewBox="0 0 320 320" class="anim-pulse">
+            <defs>
+              <radialGradient id="coreG" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity=".95"/>
+                <stop offset="55%" stop-color="#a855f7" stop-opacity=".4"/>
+                <stop offset="100%" stop-color="#0a0814" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="petalG" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#fbbf24"/>
+                <stop offset="50%" stop-color="#c026d3"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+              <filter id="glowF"><feGaussianBlur stdDeviation="6"/></filter>
+            </defs>
+            <g class="anim-cw" style="transform-origin: 160px 160px;">
+              <circle cx="160" cy="160" r="148" fill="none" stroke="#7c3aed" stroke-width="1" stroke-opacity=".25"/>
+              <circle cx="160" cy="160" r="135" fill="none" stroke="#f59e0b" stroke-width=".8" stroke-dasharray="3 12" stroke-opacity=".4"/>
+            </g>
+            <g class="anim-ccw" style="transform-origin: 160px 160px;">
+              <g id="petals"></g>
+              <circle cx="160" cy="160" r="52" fill="none" stroke="#f59e0b" stroke-width=".6" stroke-opacity=".4"/>
+            </g>
+            <g class="anim-cw-fast" style="transform-origin: 160px 160px;">
+              <polygon points="160,75 174,100 200,100 184,123 200,146 174,146 160,170 146,146 120,146 136,123 120,100 146,100" fill="none" stroke="#f59e0b" stroke-width=".8" stroke-opacity=".5"/>
+            </g>
+            <g style="transform-origin: 160px 160px;">
+              <circle cx="160" cy="160" r="38" fill="url(#coreG)"/>
+              <circle cx="160" cy="160" r="30" fill="#0a0814"/>
+              <text x="160" y="175" font-family="Cinzel, Georgia, serif" font-size="38" fill="#f59e0b" text-anchor="middle" font-weight="700" filter="url(#glowF)">ॐ</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div style="margin: 8px 0 8px;">
+        <div id="countdown" class="countdown">--:--</div>
+        <div class="countdown-label">Time Remaining</div>
+      </div>
+      <div style="margin-top: 22px; display: flex; justify-content: center; align-items: center;">
+        <button class="play-btn" onclick="togglePlay()" aria-label="Play/Pause">
+          <span id="play-icon"><svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24" style="margin-left: 3px;"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <audio id="audio" preload="metadata" playsinline></audio>
+
+  <script>
+    // ============================================================
+    //  MEDITATIONS — your archive.org uploads
+    //  Each item: { id (archive identifier), name, duration (min), stages }
+    //  Audio URL is auto-resolved from archive.org metadata API.
+    // ============================================================
+    const meditations = [
+      {
+        id: 'dynamic_202605',
+        name: 'Dynamic Meditation',
+        duration: 60,
+        stages: [
+          { name: 'Chaotic Breathing', mins: 10, desc: 'Breathe chaotically through the nose. Intense, deep, fast — without rhythm. Concentrate on the exhalation. Become the breathing.' },
+          { name: 'Catharsis', mins: 10, desc: 'Explode! Let everything out. Scream, shout, cry, jump, dance. Hold nothing back. Be total.' },
+          { name: 'Hoo! Hoo! Hoo!', mins: 10, desc: 'With raised arms, jump up and down shouting "Hoo! Hoo! Hoo!" as deep as possible. Let the sound hammer into the sex centre.' },
+          { name: 'Stop!', mins: 15, desc: 'Freeze wherever you are. Don\'t move. Just witness everything happening to you.' },
+          { name: 'Celebration', mins: 15, desc: 'Celebrate! Dance, express your gratitude, your joy. Carry this aliveness into the day.' }
+        ]
+      },
+      {
+        id: 'osho-voice-dynamic',
+        name: "Osho's Voice — Dynamic",
+        duration: 60,
+        stages: [
+          { name: 'Chaotic Breathing', mins: 10, desc: 'Guided by Osho. Breathe chaotically — let go of all rhythm.' },
+          { name: 'Catharsis', mins: 10, desc: 'Explode totally. Let everything out.' },
+          { name: 'Hoo!', mins: 10, desc: 'Jump shouting "Hoo!" — let it hammer the centre.' },
+          { name: 'Stop!', mins: 15, desc: 'Freeze. Witness.' },
+          { name: 'Celebration', mins: 15, desc: 'Dance in celebration.' }
+        ]
+      },
+      {
+        id: 'Oshokundalinimeditation',
+        name: 'Kundalini Meditation',
+        duration: 60,
+        stages: [
+          { name: 'Shaking', mins: 15, desc: 'Be loose. Let the whole body shake. Feel the energies moving up from your feet. Allow it; don\'t do it.' },
+          { name: 'Dancing', mins: 15, desc: 'Dance — any way you feel. Eyes open or closed. Let the body move.' },
+          { name: 'Witnessing', mins: 15, desc: 'Sit or stand still. Witness whatever is happening, inside and outside.' },
+          { name: 'Silence', mins: 15, desc: 'Lie down. Let go totally. Be still.' }
+        ]
+      },
+      {
+        id: 'osho-natraj_202605',
+        name: 'Nataraj Meditation',
+        duration: 65,
+        stages: [
+          { name: 'Dancing', mins: 40, desc: 'Eyes closed. Dance as if possessed. Let the unconscious take over. Forget the dancer; become the dance.' },
+          { name: 'Lying Silent', mins: 20, desc: 'When the music stops, lie down immediately. Be silent and still.' },
+          { name: 'Celebration', mins: 5, desc: 'Dance in celebration. Enjoy.' }
+        ]
+      },
+      {
+        id: 'osho-nadbrahma',
+        name: 'Nadabrahma Meditation',
+        duration: 60,
+        stages: [
+          { name: 'Humming', mins: 30, desc: 'Sit relaxed, eyes closed, lips closed. Hum loudly enough to be heard. Let the sound fill your whole body.' },
+          { name: 'Hands Outward', mins: 7.5, desc: 'Move both hands, palms up, in an outward circling motion. Slowly — giving energy to the universe.' },
+          { name: 'Hands Inward', mins: 7.5, desc: 'Turn the hands palms down. Move in opposite directions — receiving energy back into yourself.' },
+          { name: 'Stillness', mins: 15, desc: 'Be absolutely still and silent. Sitting or lying down.' }
+        ]
+      },
+      {
+        id: 'no-dimension',
+        name: 'No-Dimensions Meditation',
+        duration: 60,
+        stages: [
+          { name: 'Movements & Breath', mins: 30, desc: 'Stand with feet shoulder-width apart. Perform the prescribed sequence of body movements coordinated with the breath.' },
+          { name: 'Whirling', mins: 15, desc: 'Whirl freely — the body becomes a single spinning point, the centre stays still.' },
+          { name: 'Silence', mins: 15, desc: 'Sit or lie down. Be still.' }
+        ]
+      },
+      {
+        id: 'Oshochakrabreathing',
+        name: 'Fast Chakra Breathing',
+        duration: 45,
+        stages: [
+          { name: 'Breathing through Chakras', mins: 30, desc: 'Stand with feet shoulder-width apart, knees soft. Breathe deeply and fast at each chakra in turn — first to seventh, ~3-4 minutes per chakra. Let the body move with the breath.' },
+          { name: 'Silence', mins: 15, desc: 'Sit or stand silently. Eyes closed. Witness whatever is happening within.' }
+        ]
+      },
+      {
+        id: 'oshokirtan-dhyan',
+        name: 'Kirtan Dhyan',
+        duration: 60,
+        stages: [
+          { name: 'Singing & Dancing', mins: 30, desc: 'Sing and dance to the kirtan. Let the body and voice merge into one celebration. The ego dissolves in song.' },
+          { name: 'Silence', mins: 15, desc: 'Sit silently after the singing. Let the silence resonate where the song was.' },
+          { name: 'Celebration', mins: 15, desc: 'Return to soft singing or movement. Carry the gratitude with you.' }
+        ]
+      },
+      {
+        id: '7-mp-3-160-k',
+        name: 'Chakra Sounds (Slow)',
+        duration: 45,
+        stages: [
+          { name: 'Sounds Rising', mins: 15, desc: 'Eyes closed. Begin a low sound at the base chakra. Slowly let the sound rise in pitch as attention moves up through each chakra.' },
+          { name: 'Sounds Descending', mins: 15, desc: 'Allow the sounds to descend back through the chakras to the base.' },
+          { name: 'Silence', mins: 15, desc: 'Sit or lie down silently.' }
+        ]
+      },
+      {
+        id: 'osho-no-mind',
+        name: 'No-Mind Meditation',
+        duration: 60,
+        stages: [
+          { name: 'Gibberish', mins: 30, desc: 'Speak nonsense — any unknown language. Throw out everything in the mind. Don\'t hold back. Let the body move with the gibberish.' },
+          { name: 'Silent Witnessing', mins: 30, desc: 'Sit in silence with eyes closed. Watch. Don\'t identify with anything that arises. Pure witnessing.' }
+        ]
+      },
+      {
+        id: 'ananpansati-yog',
+        name: 'Anapanasati Yoga',
+        duration: 60,
+        stages: [
+          { name: 'Watching the Breath', mins: 45, desc: 'Sit comfortably. Watch the breath as it enters and leaves the nostrils — only at the tip of the nose. Don\'t change it. Just witness.' },
+          { name: 'Walking Awareness', mins: 15, desc: 'Walk slowly with awareness of each step — lifting, moving, placing.' }
+        ]
+      },
+      {
+        id: 'night-meditation',
+        name: 'Night Meditation',
+        duration: 45,
+        stages: [
+          { name: 'Letting Go of the Day', mins: 20, desc: 'Lie down. Bring awareness to wherever the body is tense. Soften, release. Let the day dissolve.' },
+          { name: 'Falling Inward', mins: 15, desc: 'Allow consciousness to sink. Watch the gap between waking and sleeping.' },
+          { name: 'Silence', mins: 10, desc: 'Rest in pure being. Allow sleep to come naturally if it does.' }
+        ]
+      },
+      {
+        id: 'akriya-dhyan-meditation',
+        name: 'Akriya Dhyan',
+        duration: 60,
+        stages: [
+          { name: 'Non-Doing', mins: 60, desc: 'Sit. Don\'t do anything. Don\'t try to meditate. Don\'t try to relax. Don\'t even try not to try. Just be — utterly without effort. This is the meditation of the meditation-less.' }
+        ]
+      },
+      {
+        id: 'heart-chakra-meditation',
+        name: 'Heart Chakra Meditation',
+        duration: 60,
+        stages: [
+          { name: 'Heart Breathing', mins: 15, desc: 'Place both hands on the heart. Breathe deeply into the heart centre. With each in-breath, feel love expanding. With each out-breath, release any heaviness.' },
+          { name: 'Soft Sounds', mins: 15, desc: 'Allow soft humming or singing to emerge from the heart. No words — just sound. Let it flow.' },
+          { name: 'Letting Go', mins: 15, desc: 'Become silent. Stay with the heart space. Feel its warmth.' },
+          { name: 'Silence', mins: 15, desc: 'Lie down. Hands on heart. Rest in pure receptivity.' }
+        ]
+      },
+      {
+        id: 'osho-gourishankar-meditation-tm-mp-3-160-k',
+        name: 'Gourishankar Meditation',
+        duration: 60,
+        stages: [
+          { name: 'Deep Breathing', mins: 15, desc: 'Sit with eyes closed. Inhale deeply through the nose, fill the lungs. Hold the breath as long as comfortable. Exhale gently through the mouth, lungs empty. Hold out as long as possible. Continue.' },
+          { name: 'Soft Gazing', mins: 15, desc: 'Return to normal breathing. Gaze softly at a candle flame or a pulsing blue light. Keep the body still.' },
+          { name: 'Latihan', mins: 15, desc: 'Stand. Let the body be soft. Allow an energy from outside to move you. Don\'t resist.' },
+          { name: 'Lying Silent', mins: 15, desc: 'Lie down. Be still. Eyes closed.' }
+        ]
+      },
+      {
+        id: 'osho-devavani-meditation-tm-mp-3-160-k',
+        name: 'Devavani Meditation',
+        duration: 60,
+        stages: [
+          { name: 'Listening', mins: 15, desc: 'Sit silently. Listen to the music.' },
+          { name: 'Latihan of the Tongue', mins: 15, desc: 'Make nonsense sounds — like la-la-la. Don\'t use a known language. Let the unknown tongue speak through you.' },
+          { name: 'Movement', mins: 15, desc: 'Stand and continue speaking the unknown tongue, allowing the body to move softly.' },
+          { name: 'Silence', mins: 15, desc: 'Lie down quietly and still.' }
+        ]
+      },
+      {
+        id: 'osho-mandala-meditation-tm-mp-3-160-k',
+        name: 'Mandala Meditation',
+        duration: 60,
+        stages: [
+          { name: 'Running on the Spot', mins: 15, desc: 'Eyes open. Run on the spot, knees high. Start slowly, get faster. Breathe deep and even.' },
+          { name: 'Sitting & Swaying', mins: 15, desc: 'Sit, eyes closed, mouth open and loose. Let the body sway from the waist — like a reed in the wind.' },
+          { name: 'Lying & Eye Rotation', mins: 15, desc: 'Lie on your back, head still, eyes open. Rotate the eyes clockwise — sweep them around fully in their sockets.' },
+          { name: 'Silence', mins: 15, desc: 'Close your eyes. Be still.' }
+        ]
+      },
+      {
+        id: 'satsang-01',
+        name: 'White Robe Brotherhood',
+        duration: 90,
+        stages: [
+          { name: 'Celebration & Singing', mins: 30, desc: 'Wear white. Sing, dance, celebrate together. The mind is gathered in joy.' },
+          { name: 'Discourse / Silence', mins: 45, desc: 'Listen to Osho speak — or sit in silence with thousands of others. The collective field deepens.' },
+          { name: 'Closing Celebration', mins: 15, desc: 'Dance in gratitude. The Buddhafield disperses, but the silence remains.' }
+        ]
+      },
+      {
+        id: 'osho-the-love-meditation',
+        name: 'Love Meditation',
+        duration: 60,
+        stages: [
+          { name: 'Loving Breath', mins: 15, desc: 'Sit. With each in-breath, breathe love into the heart. With each out-breath, send love outward — to yourself, to all beings.' },
+          { name: 'Radiating Outward', mins: 15, desc: 'Expand the love in widening circles — to those near you, to those who challenge you, to all of existence.' },
+          { name: 'Becoming Love', mins: 15, desc: 'Drop the technique. Don\'t send love. Don\'t receive love. Just be love.' },
+          { name: 'Silence', mins: 15, desc: 'Rest in the open heart. Lie down if you wish.' }
+        ]
+      }
+    ];
+
+    // ============================================================
+    //  STATE
+    // ============================================================
+    const audio = document.getElementById('audio');
+    const $ = (s) => document.querySelector(s);
+    let current = null;        // currently selected meditation
+    let currentUrl = null;     // resolved MP3 url
+    let endsAt = null;         // ms timestamp when meditation should end
+    let pausedRemaining = null;
+    let tickInterval = null;
+    let wakeLock = null;
+    const urlCache = {};       // identifier -> resolved url
+
+    // ============================================================
+    //  HELPERS
+    // ============================================================
+    function fmt(s) {
+      if (s == null || isNaN(s) || s < 0) return '00:00';
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return `${m.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+    }
+    function showToast(msg, ms = 2800) {
+      const t = $('#toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove('show'), ms);
+    }
+
+    // Resolve the MP3 URL by querying archive.org metadata API.
+    // Caches per identifier so we only fetch once.
+    async function resolveAudioUrl(identifier) {
+      if (urlCache[identifier]) return urlCache[identifier];
+      const meta = await fetch(`https://archive.org/metadata/${identifier}`).then(r => r.json());
+      if (!meta || !meta.files) throw new Error('No metadata');
+      // Prefer VBR MP3 (original upload), then any MP3
+      const files = meta.files;
+      let chosen = files.find(f => f.format === 'VBR MP3');
+      if (!chosen) chosen = files.find(f => f.name && f.name.toLowerCase().endsWith('.mp3'));
+      if (!chosen) throw new Error('No MP3 file');
+      const url = `https://archive.org/download/${identifier}/${encodeURIComponent(chosen.name)}`;
+      urlCache[identifier] = url;
+      return url;
+    }
+
+    // ============================================================
+    //  RENDER LIBRARY
+    // ============================================================
+    function renderList() {
+      $('#meditation-list').innerHTML = meditations.map((m, i) => `
+        <div class="meditation-item" onclick="openInfo(${i})">
+          <div class="meditation-num">${(i + 1).toString().padStart(2, '0')}</div>
+          <div class="meditation-name">${m.name}</div>
+          <div class="meditation-meta">${m.duration}m</div>
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--muted); flex-shrink: 0; margin-left: 4px;"><path d="M9 18l6-6-6-6"/></svg>
+        </div>`).join('');
+    }
+    function buildPetals() {
+      let html = '';
+      for (let i = 0; i < 12; i++) {
+        html += `<path d="M160 30 Q188 70 160 110 Q132 70 160 30" fill="url(#petalG)" stroke="#f59e0b" stroke-width=".6" opacity=".75" transform="rotate(${i * 30} 160 160)"/>`;
+      }
+      $('#petals').innerHTML = html;
+    }
+
+    // ============================================================
+    //  INFO (stage summary) MODAL
+    // ============================================================
+    function openInfo(idx) {
+      current = meditations[idx];
+      const totalStageMins = current.stages.reduce((s, x) => s + x.mins, 0);
+      const html = `
+        <div style="text-align: center; margin-bottom: 8px;">
+          <div class="display anim-breathe" style="font-size: 44px; color: var(--saffron); margin-bottom: 8px;">ॐ</div>
+          <h1 class="display" style="font-size: 24px; color: var(--fg); margin-bottom: 6px; line-height: 1.2;">${current.name}</h1>
+          <div style="font-size: 11px; color: var(--muted); font-family: monospace; letter-spacing: 1px;">
+            ${current.duration} min · ${current.stages.length} stage${current.stages.length === 1 ? '' : 's'}
+          </div>
+        </div>
+        <div style="margin: 28px 0 14px;">
+          <div class="display" style="font-size: 9px; letter-spacing: 4px; color: var(--gold); text-align: center;">— STAGES —</div>
+        </div>
+        ${current.stages.map((s, i) => `
+          <div class="stage-row">
+            <div class="stage-num">STAGE ${i + 1} · ${s.mins} MIN</div>
+            <div class="stage-name">${s.name}</div>
+            <div class="stage-desc">${s.desc}</div>
+          </div>
+        `).join('')}
+      `;
+      $('#info-content').innerHTML = html;
+      $('#info').classList.remove('closing');
+      $('#info').classList.add('open');
+    }
+    function closeInfo() {
+      const m = $('#info');
+      m.classList.add('closing');
+      setTimeout(() => m.classList.remove('open', 'closing'), 280);
+    }
+
+    // ============================================================
+    //  PLAYER
+    // ============================================================
+    async function startMeditation() {
+      if (!current) return;
+      // Show loading state on button
+      const btn = $('#info-play-btn');
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<span class="spinner"></span> LOADING';
+      btn.disabled = true;
+
+      try {
+        currentUrl = await resolveAudioUrl(current.id);
+      } catch (e) {
+        console.error(e);
+        btn.innerHTML = originalHTML; btn.disabled = false;
+        showToast('Could not load audio. Check connection.', 4000);
+        return;
+      }
+
+      btn.innerHTML = originalHTML; btn.disabled = false;
+      closeInfo();
+
+      // Setup
+      $('#player-title').textContent = current.name;
+      audio.src = currentUrl;
+      audio.loop = false;
+      audio.load();
+      pausedRemaining = current.duration * 60000;
+      endsAt = null;
+      updateCountdown();
+
+      // Open player after slight delay so info modal animates out cleanly
+      setTimeout(() => {
+        $('#player').classList.remove('closing');
+        $('#player').classList.add('open');
+        audio.play().then(startTimer).catch(err => {
+          console.error('Play failed:', err);
+          showToast('Tap ▶ to begin');
+        });
+      }, 300);
+    }
+
+    function togglePlay() {
+      if (!audio.src) return;
+      if (audio.paused) {
+        audio.play().then(startTimer).catch(() => showToast('Could not play. Check connection.'));
+      } else {
+        audio.pause();
+        pauseTimer();
+      }
+    }
+    function startTimer() {
+      if (pausedRemaining != null) { endsAt = Date.now() + pausedRemaining; pausedRemaining = null; }
+      else if (!endsAt) endsAt = Date.now() + current.duration * 60000;
+      acquireWakeLock();
+      if (tickInterval) clearInterval(tickInterval);
+      tickInterval = setInterval(tick, 250);
+      tick();
+    }
+    function pauseTimer() {
+      if (endsAt) { pausedRemaining = Math.max(0, endsAt - Date.now()); endsAt = null; }
+      if (tickInterval) { clearInterval(tickInterval); tickInterval = null; }
+      releaseWakeLock();
+    }
+    function tick() {
+      if (endsAt && Date.now() >= endsAt) { finish(); return; }
+      updateCountdown();
+    }
+    function updateCountdown() {
+      let ms;
+      if (endsAt) ms = Math.max(0, endsAt - Date.now());
+      else if (pausedRemaining != null) ms = pausedRemaining;
+      else ms = (current?.duration || 0) * 60000;
+      $('#countdown').textContent = fmt(Math.ceil(ms / 1000));
+    }
+    function finish() {
+      // Fade out audio
+      const start = audio.volume, t0 = Date.now();
+      const fade = setInterval(() => {
+        const r = Math.max(0, 1 - (Date.now() - t0) / 4000);
+        audio.volume = start * r;
+        if (r <= 0) { clearInterval(fade); audio.pause(); audio.volume = start; }
+      }, 50);
+      if (tickInterval) { clearInterval(tickInterval); tickInterval = null; }
+      endsAt = null; pausedRemaining = 0;
+      $('#countdown').textContent = '00:00';
+      $('#mandala').classList.add('paused');
+      releaseWakeLock();
+      showToast('Meditation complete 🙏', 5000);
+    }
+    function closePlayer() {
+      audio.pause(); pauseTimer(); releaseWakeLock();
+      const p = $('#player');
+      p.classList.add('closing');
+      setTimeout(() => p.classList.remove('open', 'closing'), 280);
+    }
+
+    async function acquireWakeLock() {
+      if (!('wakeLock' in navigator)) return;
+      try { wakeLock = await navigator.wakeLock.request('screen'); } catch(e) {}
+    }
+    function releaseWakeLock() {
+      if (wakeLock) { try { wakeLock.release(); } catch(e){} wakeLock = null; }
+    }
+
+    audio.addEventListener('play', () => {
+      $('#mandala').classList.remove('paused');
+      $('#play-icon').innerHTML = '<svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/></svg>';
+    });
+    audio.addEventListener('pause', () => {
+      $('#mandala').classList.add('paused');
+      $('#play-icon').innerHTML = '<svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24" style="margin-left: 3px;"><path d="M8 5v14l11-7z"/></svg>';
+    });
+    audio.addEventListener('ended', () => {
+      // If meditation timer hasn't completed yet, restart audio so silence doesn't break the session
+      if (endsAt && Date.now() < endsAt) { audio.currentTime = 0; audio.play().catch(()=>{}); }
+    });
+    audio.addEventListener('error', () => {
+      const codes = { 1: 'Loading aborted', 2: 'Network error', 3: 'Audio decode error', 4: 'Source unreachable' };
+      showToast(codes[audio.error?.code] || 'Audio failed', 4000);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && audio && !audio.paused) acquireWakeLock();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && $('#player').classList.contains('open')) { e.preventDefault(); togglePlay(); }
+      if (e.key === 'Escape') {
+        if ($('#player').classList.contains('open')) closePlayer();
+        else if ($('#info').classList.contains('open')) closeInfo();
+      }
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
+    }
+
+    renderList();
+    buildPetals();
+  </script>
+</body>
+</html>
