@@ -287,6 +287,9 @@
   .flash.show { opacity: 1; }
 
   .hidden { display: none !important; }
+
+/* night look for plain OpenStreetMap tiles */
+.dark-tiles{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}
 </style>
 </head>
 <body>
@@ -483,10 +486,8 @@
   let map = null, marker = null, tileLayer = null;
   let nextMarker = null, routeLine = null;
   const tileStyles = [
-    { name: 'dark',     url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-      attribution: '© OpenStreetMap · © CARTO', subdomains: 'abcd' },
-    { name: 'voyager',  url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-      attribution: '© OpenStreetMap · © CARTO', subdomains: 'abcd' },
+    { name: 'dark', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      attribution: '© OpenStreetMap contributors', subdomains: 'abc', className: 'dark-tiles' },
     { name: 'standard', url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
       attribution: '© OpenStreetMap contributors', subdomains: 'abc' },
     { name: 'topo',     url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
@@ -500,7 +501,7 @@
     const s = tileStyles[styleIdx];
     if (tileLayer) map.removeLayer(tileLayer);
     tileLayer = L.tileLayer(s.url, {
-      attribution: s.attribution, subdomains: s.subdomains, maxZoom: 18,
+      attribution: s.attribution, subdomains: s.subdomains, className: s.className || '', maxZoom: 18,
     }).addTo(map);
     els.mapBadge.textContent = s.name;
   };

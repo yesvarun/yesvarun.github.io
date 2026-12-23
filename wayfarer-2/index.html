@@ -342,6 +342,9 @@
     .app { padding: 12px 16px; gap: 8px; }
     .address { margin-top: 10px; }
   }
+
+/* night look for plain OpenStreetMap tiles */
+.dark-tiles{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}
 </style>
 </head>
 <body>
@@ -520,18 +523,8 @@
   // ───── map (multiple OSM-based styles) ─────
   let map = null, marker = null, tileLayer = null;
   const tileStyles = [
-    {
-      name: 'dark',
-      url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-      attribution: '© OpenStreetMap · © CARTO',
-      subdomains: 'abcd',
-    },
-    {
-      name: 'voyager',
-      url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-      attribution: '© OpenStreetMap · © CARTO',
-      subdomains: 'abcd',
-    },
+    { name: 'dark', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      attribution: '© OpenStreetMap contributors', subdomains: 'abc', className: 'dark-tiles' },
     {
       name: 'standard',
       url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -554,7 +547,7 @@
     if (tileLayer) map.removeLayer(tileLayer);
     tileLayer = L.tileLayer(s.url, {
       attribution: s.attribution,
-      subdomains: s.subdomains,
+      subdomains: s.subdomains, className: s.className || '',
       maxZoom: 18,
     }).addTo(map);
     els.mapBadge.textContent = s.name;
