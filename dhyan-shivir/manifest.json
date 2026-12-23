@@ -1,0 +1,15 @@
+{
+  "name": "Dhyan Shivir · Osho Meditation Camp",
+  "short_name": "Dhyan Shivir",
+  "description": "A voice-guided Osho meditation camp — one-day and three-day shivirs, guided end to end by a single facilitator.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#160a10",
+  "theme_color": "#160a10",
+  "categories": ["health", "lifestyle"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

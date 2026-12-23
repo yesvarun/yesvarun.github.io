@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>Dhyan Shivir · Osho Meditation Camp</title>
+<meta name="theme-color" content="#160a10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta+Mahee:wght@400;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#160a10;        /* aubergine-black base */
+  --ember:#220d12;       /* deep maroon panel */
+  --ember-2:#2c1117;     /* lifted panel */
+  --line:#3a1c20;        /* hairline */
+  --saffron:#e0883a;     /* the sun */
+  --gold:#e9c46a;        /* soft gold */
+  --rose:#d9553f;        /* terracotta-rose, catharsis */
+  --pale:#ead9a8;        /* pale gold */
+  --mist:#f0e4d0;        /* primary text */
+  --mist-dim:#b39a86;    /* secondary text */
+  --mist-faint:#7c6557;  /* tertiary */
+  --orb:var(--saffron);
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  background:var(--void);
+  color:var(--mist);
+  font-family:"Mukta Mahee",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  font-weight:400;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.55;
+}
+.serif{font-family:"Marcellus",Georgia,serif;font-weight:400;letter-spacing:.01em}
+.deva{font-family:"Tiro Devanagari Sanskrit","Mukta Mahee",serif}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* dawn atmosphere */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(120% 80% at 50% 118%, rgba(224,136,58,.30), rgba(224,136,58,0) 55%),
+    radial-gradient(90% 60% at 50% 128%, rgba(217,85,63,.22), rgba(217,85,63,0) 60%),
+    linear-gradient(180deg,#120810 0%, #160a10 40%, #1e0c12 100%);
+}
+.grain{position:fixed;inset:0;z-index:0;opacity:.05;pointer-events:none;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+.app{position:relative;z-index:1;min-height:100%;
+  padding:calc(var(--safe-t) + 8px) 0 calc(var(--safe-b) + 8px);
+  max-width:520px;margin:0 auto}
+.screen{display:none;animation:fade .5s ease both;padding:0 22px 40px}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- HOME ---------- */
+.brand{text-align:center;padding:48px 0 26px}
+.brand .om{font-size:34px;color:var(--saffron);line-height:1;margin-bottom:14px;opacity:.9}
+.brand h1{margin:0;font-size:40px;line-height:1.05;color:var(--mist)}
+.brand .sub-deva{font-size:15px;color:var(--gold);letter-spacing:.18em;margin-top:10px}
+.brand p{margin:14px auto 0;max-width:300px;color:var(--mist-dim);font-size:14.5px}
+
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mist-faint);
+  display:flex;align-items:center;gap:10px;margin:34px 2px 14px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.card{display:block;width:100%;text-align:left;background:linear-gradient(160deg,var(--ember-2),var(--ember));
+  border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px;margin-bottom:14px;
+  transition:transform .18s ease,border-color .18s ease;position:relative;overflow:hidden}
+.card:active{transform:scale(.985)}
+.card .sun{position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(224,136,58,.4),rgba(224,136,58,0) 70%);pointer-events:none}
+.card h3{margin:0;font-size:24px;color:var(--mist)}
+.card .k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--saffron);margin-bottom:8px}
+.card p{margin:8px 0 0;color:var(--mist-dim);font-size:14px;max-width:88%}
+.card .meta{margin-top:14px;display:flex;gap:16px;font-size:12.5px;color:var(--mist-faint)}
+.card .meta b{color:var(--pale);font-weight:600}
+
+.libitem{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:14px 8px;border-bottom:1px solid var(--line)}
+.libitem:last-child{border-bottom:0}
+.libitem .dot{width:9px;height:9px;border-radius:50%;background:var(--orb,var(--saffron));flex:none;box-shadow:0 0 12px currentColor}
+.libitem .nm{flex:1}
+.libitem .nm b{display:block;font-size:16px;color:var(--mist);font-weight:400;font-family:"Marcellus",serif}
+.libitem .nm span{font-size:12.5px;color:var(--mist-dim)}
+.libitem .dur{font-size:12.5px;color:var(--mist-faint);font-variant-numeric:tabular-nums}
+
+.footrow{display:flex;justify-content:center;gap:8px;margin-top:30px}
+.credit{text-align:center;margin:26px 0 6px;font-size:13px;line-height:1.7;color:rgba(234,217,160,.55);letter-spacing:.3px}
+.credit span{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(234,217,160,.32)}
+.ghost{font-size:13px;color:var(--mist-faint);padding:10px 16px;border:1px solid var(--line);border-radius:30px}
+.ghost:active{color:var(--mist)}
+
+/* ---------- CAMP OVERVIEW ---------- */
+.topbar{display:flex;align-items:center;gap:6px;padding:6px 0 18px}
+.back{font-size:22px;color:var(--mist-dim);padding:8px 10px;margin-left:-10px}
+.topbar h2{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mist-faint)}
+.camp-hero{padding:6px 0 8px}
+.camp-hero h2{margin:0;font-size:30px;color:var(--mist)}
+.camp-hero p{margin:10px 0 0;color:var(--mist-dim);font-size:14.5px}
+
+.dayblock{margin-top:26px}
+.daylabel{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.daylabel .n{font-family:"Marcellus",serif;font-size:13px;letter-spacing:.2em;color:var(--saffron);text-transform:uppercase}
+.daylabel .th{font-size:13px;color:var(--mist-faint)}
+
+.sess{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:15px 14px;border:1px solid var(--line);border-radius:15px;margin-top:10px;
+  background:rgba(44,17,23,.5);transition:border-color .18s ease,transform .15s ease}
+.sess:active{transform:scale(.99)}
+.sess.done{opacity:.62}
+.sess .ring{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);
+  display:grid;place-items:center;flex:none;color:var(--saffron);font-size:14px}
+.sess.done .ring{border-color:var(--saffron);background:var(--saffron);color:var(--void)}
+.sess .body{flex:1;min-width:0}
+.sess .body b{font-family:"Marcellus",serif;font-weight:400;font-size:17px;color:var(--mist);display:block}
+.sess .body span{font-size:12.5px;color:var(--mist-dim)}
+.sess .clock{font-size:12px;color:var(--saffron);letter-spacing:.06em;flex:none;
+  border:1px solid var(--line);border-radius:20px;padding:4px 10px}
+
+.cta{position:sticky;bottom:0;padding:14px 0 calc(var(--safe-b) + 6px);margin-top:24px;
+  background:linear-gradient(180deg,rgba(22,10,16,0),var(--void) 38%)}
+.btn{display:block;width:100%;text-align:center;padding:17px;border-radius:16px;font-size:16px;
+  letter-spacing:.04em;font-family:"Marcellus",serif;
+  background:linear-gradient(135deg,var(--saffron),var(--rose));color:#1c0b07;font-weight:600;
+  box-shadow:0 10px 30px -10px rgba(224,136,58,.6)}
+.btn:active{transform:scale(.99)}
+.btn.sec{background:transparent;color:var(--mist);border:1px solid var(--line);box-shadow:none;font-weight:400}
+.btn{position:relative;overflow:hidden}
+.cfill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.22);pointer-events:none;z-index:0}
+.btn.counting{box-shadow:0 0 0 2px rgba(255,255,255,.25),0 10px 30px -10px rgba(224,136,58,.6)}
+.btn>*{position:relative;z-index:1}
+#campReset{display:none;position:fixed;top:16px;left:16px;z-index:120;width:44px;height:44px;
+  align-items:center;justify-content:center;border-radius:50%;font-size:20px;
+  background:rgba(20,10,8,.62);color:var(--mist);border:1px solid var(--line);
+  backdrop-filter:blur(6px);box-shadow:0 6px 18px -8px rgba(0,0,0,.6)}
+#campReset:active{transform:scale(.94)}
+#campReset.armed{color:var(--saffron);border-color:var(--saffron);box-shadow:0 0 0 2px rgba(224,136,58,.4)}
+
+/* ---------- PLAYER ---------- */
+#player{position:fixed;inset:0;z-index:40;background:var(--void);display:none;flex-direction:column;
+  padding:calc(var(--safe-t) + 10px) 22px calc(var(--safe-b) + 16px)}
+#player.on{display:flex}
+#player .sky2{position:absolute;inset:0;z-index:0;pointer-events:none;transition:background 1.2s ease;
+  background:radial-gradient(120% 75% at 50% 120%, color-mix(in srgb,var(--orb) 34%, transparent), transparent 58%),
+             linear-gradient(180deg,#120810,#180a11 60%,#1e0c12)}
+.p-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;color:var(--mist-faint);font-size:12px}
+.p-top .sess-n{letter-spacing:.16em;text-transform:uppercase}
+.p-top .x{font-size:15px;padding:6px 8px;color:var(--mist-dim)}
+.p-name{position:relative;z-index:2;text-align:center;margin-top:14px}
+.p-name .deva-t{font-size:15px;color:var(--gold);letter-spacing:.12em}
+.p-name h2{margin:3px 0 0;font-size:26px;color:var(--mist)}
+
+.stagewrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.dial{position:relative;width:min(74vw,300px);aspect-ratio:1;display:grid;place-items:center}
+.orb{position:absolute;inset:14%;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,
+     color-mix(in srgb,var(--orb) 90%, white 6%),
+     color-mix(in srgb,var(--orb) 60%, transparent) 55%,
+     transparent 74%);
+  filter:blur(1px);will-change:transform,opacity}
+.dial svg{position:relative;width:100%;height:100%;transform:rotate(-90deg)}
+.dial .track{fill:none;stroke:var(--line);stroke-width:2}
+.dial .prog{fill:none;stroke:var(--orb);stroke-width:3.5;stroke-linecap:round;transition:stroke-dashoffset .35s linear,stroke 1s ease;filter:drop-shadow(0 0 6px var(--orb))}
+.dial .center{position:absolute;text-align:center}
+.dial .stage-label{font-family:"Marcellus",serif;font-size:19px;color:var(--mist);letter-spacing:.02em}
+.dial .stage-sub{font-size:12px;color:var(--mist-dim);margin-top:2px}
+.dial .time{font-size:46px;font-family:"Marcellus",serif;color:var(--pale);font-variant-numeric:tabular-nums;line-height:1.1;margin-top:8px}
+.dial .of{font-size:11px;color:var(--mist-faint);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+
+.dots{position:relative;z-index:2;display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap;max-width:90%}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:all .4s ease}
+.dots i.cur{background:var(--orb);box-shadow:0 0 10px var(--orb);transform:scale(1.25)}
+.dots i.past{background:var(--mist-faint)}
+
+.caption{position:relative;z-index:2;min-height:62px;text-align:center;color:var(--mist-dim);
+  font-size:14.5px;line-height:1.5;margin:16px auto 4px;max-width:330px;transition:opacity .6s ease}
+.caption.serif{font-family:"Marcellus",serif;color:var(--pale);font-size:16px}
+
+.controls{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.ctl{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
+  color:var(--mist);font-size:20px;background:rgba(44,17,23,.45);transition:transform .15s ease,border-color .15s}
+.ctl:active{transform:scale(.92)}
+.ctl.main{width:70px;height:70px;font-size:26px;border-color:var(--saffron);color:var(--saffron)}
+.ctl small{font-size:9px;letter-spacing:.1em}
+
+/* completion / bridge overlay */
+.veil{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 30px calc(var(--safe-b) + 30px);text-align:center;
+  background:radial-gradient(110% 70% at 50% 116%,rgba(224,136,58,.26),transparent 55%),rgba(18,8,14,.94);
+  backdrop-filter:blur(6px)}
+.veil.on{display:flex;animation:fade .6s ease both}
+.veil .om{font-size:30px;color:var(--saffron);margin-bottom:6px}
+.veil .k{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mist-faint);margin-bottom:14px}
+.veil h2{font-family:"Marcellus",serif;font-weight:400;margin:0;font-size:27px;color:var(--mist);max-width:340px}
+.veil p{color:var(--mist-dim);font-size:14.5px;max-width:330px;margin:14px 0 0}
+.veil .acts{margin-top:30px;width:100%;max-width:330px;display:flex;flex-direction:column;gap:10px}
+.veil .rest{font-size:13px;color:var(--saffron);margin-top:16px;font-variant-numeric:tabular-nums}
+
+/* ---------- SETTINGS ---------- */
+.field{margin-top:18px}
+.field label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist-faint);margin-bottom:7px}
+.field input,.field select{width:100%;padding:13px 14px;background:var(--ember-2);border:1px solid var(--line);
+  border-radius:12px;color:var(--mist);font-size:15px;font-family:inherit}
+.field .hint{font-size:12px;color:var(--mist-faint);margin-top:7px;line-height:1.5}
+.seg{display:flex;gap:6px;background:var(--ember);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{flex:1;padding:11px;border-radius:9px;font-size:13px;color:var(--mist-dim);letter-spacing:.03em}
+.seg button.on{background:var(--saffron);color:#1c0b07;font-weight:600}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid var(--line)}
+.toggle-row .t b{display:block;font-size:15px;color:var(--mist);font-weight:400}
+.toggle-row .t span{font-size:12.5px;color:var(--mist-faint)}
+.sw{width:48px;height:28px;border-radius:30px;background:var(--line);position:relative;transition:background .2s;flex:none}
+.sw.on{background:var(--saffron)}
+.sw::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--mist);top:3px;left:3px;transition:left .2s}
+.sw.on::after{left:23px}
+.note{background:var(--ember);border:1px solid var(--line);border-radius:13px;padding:14px 16px;margin-top:20px;
+  font-size:13px;color:var(--mist-dim);line-height:1.6}
+.note b{color:var(--pale);font-weight:600}
+.prep-bar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:12px;display:none}
+.prep-bar.on{display:block}
+.prep-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--saffron),var(--gold));transition:width .3s}
+.toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 24px);transform:translateX(-50%);z-index:80;
+  background:var(--ember-2);border:1px solid var(--line);color:var(--mist);padding:12px 18px;border-radius:30px;
+  font-size:13.5px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(-4px)}
+
+@media (prefers-reduced-motion:reduce){
+  .orb{animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="grain"></div>
+
+<div class="app">
+
+  <!-- HOME -->
+  <section id="home" class="screen on">
+    <div class="brand">
+      <div class="om">☀</div>
+      <h1 class="deva">ध्यान शिविर</h1>
+      <div class="sub-deva serif">DHYAN&nbsp;SHIVIR</div>
+      <p>एक ओशो ध्यान शिविर, जिसे एक ही आवाज़ शुरू से अंत तक ले चलती है। एक मार्ग चुनो और सूत्रधार को समय थामने दो।</p>
+    </div>
+
+    <div class="eyebrow">एक शिविर चुनो</div>
+    <button class="card" data-camp="one">
+      <div class="sun"></div>
+      <div class="k">एक-दिवसीय शिविर</div>
+      <h3 class="serif">बुद्धक्षेत्र में एक दिन</h3>
+      <p>पूरे दिन का स्वचालित शिविर — भोर के डायनैमिक से रात के प्रवचन तक। हर ध्यान से पहले पूरा मार्गदर्शन, बीच में विराम, अपने आप चलता हुआ।</p>
+      <div class="meta"><span><b>7:00</b> → रात</span><span>स्वतः · 1 दिन</span></div>
+    </button>
+    <button class="card" data-camp="three">
+      <div class="sun"></div>
+      <div class="k">तीन-दिवसीय शिविर</div>
+      <h3 class="serif">भीतर की ओर</h3>
+      <p>वही पूरा दिन, तीन दिन तक — हर ध्यान से पहले पूरा मार्गदर्शन, विराम, और वापसी की घंटियाँ, सब अपने आप।</p>
+      <div class="meta"><span><b>3</b> दिन</span><span>स्वतः</span></div>
+    </button>
+
+    <div class="eyebrow">या एक अकेला ध्यान</div>
+    <div id="lib"></div>
+
+    <div class="footrow">
+      <button class="ghost" id="toSettings">⚙ आवाज़ और सेटिंग्स</button>
+    </div>
+    <div class="credit serif">ओशो की कृपा से · वरुण दुग्गल द्वारा निर्मित<br><span>Created by Varun Duggal · by the grace of Osho</span></div>
+  </section>
+
+  <!-- CAMP OVERVIEW -->
+  <section id="camp" class="screen">
+    <div class="topbar"><button class="back" data-home>‹</button><h2>शिविर</h2></div>
+    <div class="camp-hero"><h2 class="serif" id="campTitle"></h2><p id="campBlurb"></p></div>
+    <div id="campSchedule"></div>
+    <div class="cta">
+      <button class="btn" id="beginBtn">शिविर शुरू करें</button>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings" class="screen">
+    <div class="topbar"><button class="back" data-home>‹</button><h2>आवाज़ और सेटिंग्स</h2></div>
+
+    <div class="field">
+      <label>सूत्रधार की आवाज़</label>
+      <div class="seg" id="voiceMode">
+        <button data-mode="ai">AI आवाज़ (ओशो)</button>
+        <button data-mode="browser">डिवाइस आवाज़</button>
+        <button data-mode="silent">सिर्फ़ टेक्स्ट</button>
+      </div>
+      <div class="hint">‘AI आवाज़’ = ओशो (Fish Audio)। हर निर्देश एक बार बनकर इसी डिवाइस पर कैश हो जाता है — फिर बिना इंटरनेट भी चलता है। ‘डिवाइस आवाज़’ फ़ोन की अपनी आवाज़ है (बैकअप)।</div>
+    </div>
+
+    <div id="aiFields">
+      <div class="note" style="margin-top:0">
+        <b>आवाज़: ओशो</b> — Fish Audio की OSHO आवाज़ पहले से सेट है। बस नीचे अपनी Fish key डालो। Key न हो तो फ़ोन की अपनी आवाज़ बोलेगी।
+      </div>
+      <div class="field">
+        <label>Proxy URL (वैकल्पिक)</label>
+        <input id="proxyUrl" placeholder="खाली छोड़ो" autocomplete="off" spellcheck="false">
+        <div class="hint">इसे खाली छोड़ो। यह सिर्फ़ तब चाहिए जब तुम्हारा अपना voice server हो।</div>
+      </div>
+      <div class="field">
+        <label>Fish API key</label>
+        <input id="apiKey" type="password" placeholder="Fish key — सिर्फ़ इसी फ़ोन में सेव" autocomplete="off" spellcheck="false">
+        <div class="hint">यह सिर्फ़ इसी डिवाइस पर सेव होती है।</div>
+      </div>
+      <div class="field">
+        <label>OSHO आवाज़ चुनो</label>
+        <div class="seg" id="voiceSeg">
+          <button data-vid="1f996a5bcfce4ce9a470bea4ed5dd74d">ओशो · आवाज़ 1</button>
+          <button data-vid="9fab47f00fa4411b837c02be066d8019">ओशो · आवाज़ 2</button>
+        </div>
+        <div class="hint">दोनों ओशो आवाज़ें हैं — जो पसंद हो चुनो। बदलने पर वही आवाज़ नए सिरे से बनकर कैश होगी।</div>
+      </div>
+      <div class="field">
+        <label>आवाज़ की गति</label>
+        <div class="seg" id="speedSeg">
+          <button data-sp="0.85">धीमी</button>
+          <button data-sp="1">सामान्य</button>
+          <button data-sp="1.15">तेज़</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>आवाज़ मॉडल (Fish)</label>
+        <div class="seg" id="modelSeg">
+          <button data-fm="s1">S1 · सहज</button>
+          <button data-fm="s2-pro">S2 Pro</button>
+        </div>
+        <div class="hint">Fish के generator में जो model है, वही चुनो — आवाज़ हूबहू वैसी लगेगी। S1 ज़्यादा स्वाभाविक/मानवीय है।</div>
+      </div>
+      <div class="field">
+        <label>उच्चारण ↔ भाव  ·  <span id="tempVal">0.70</span></label>
+        <input type="range" id="tempSlider" min="0.3" max="0.9" step="0.05" value="0.7" style="width:100%">
+        <div class="hint">बाएँ (कम) = साफ़, स्थिर हिंदी उच्चारण, कम लहजा। दाएँ (ज़्यादा) = ज़्यादा भावपूर्ण, पर लहजा आ सकता है। साफ़ हिंदी के लिए ~0.5 आज़माओ। बदलने पर वही पंक्ति नए सिरे से बनेगी।</div>
+      </div>
+      <div class="field">
+        <label>ध्यान की घंटी  ·  <span id="medBellVal">0.70</span></label>
+        <input type="range" id="medBellSlider" min="0" max="1" step="0.05" value="0.7" style="width:100%">
+        <div class="hint">ध्यान के चरण बदलने पर बजने वाली घंटी की आवाज़।</div>
+      </div>
+      <div class="field">
+        <label>वापसी की घंटी  ·  <span id="callBellVal">1.00</span></label>
+        <input type="range" id="callBellSlider" min="0" max="1" step="0.05" value="1" style="width:100%">
+        <div class="hint">विराम के बाद वापस बुलाने वाली घंटी की आवाज़ (आमतौर पर तेज़)।</div>
+      </div>
+      <button class="btn sec" id="testVoice" style="margin-top:6px">आवाज़ जाँचो</button>
+    </div>
+
+    <div class="toggle-row" id="gongRow">
+      <div class="t"><b>संक्रमण घंटियाँ</b><span>हर चरण के बीच एक घंटी, अंत में तीन</span></div>
+      <div class="sw on" id="gongSw"></div>
+    </div>
+    <div class="toggle-row" id="capRow">
+      <div class="t"><b>बोला गया पाठ दिखाओ</b><span>मार्गदर्शन को कैप्शन की तरह पढ़ो</span></div>
+      <div class="sw on" id="capSw"></div>
+    </div>
+    <div class="toggle-row" id="musicRow">
+      <div class="t"><b>पृष्ठभूमि संगीत</b><span>ध्यान के नीचे उसी ध्यान का संगीत, आवाज़ के समय मद्धम</span></div>
+      <div class="sw on" id="musicSw"></div>
+    </div>
+    <div class="field" id="musicUrlField">
+      <label>ध्यान-संगीत URL (वैकल्पिक)</label>
+      <input id="musicUrl" autocomplete="off" spellcheck="false" placeholder="अपना MP3 link (जैसे archive.org)">
+      <div class="hint">हर ध्यान का अपना संगीत पहले से सेट है। अगर कोई न चले, तो यहाँ अपना MP3 URL डालो — वही सब ध्यानों के नीचे बजेगा।</div>
+    </div>
+
+    <div class="note">
+      <b>शिविर को ऑफ़लाइन के लिए तैयार करो।</b> हर बोले जाने वाले वाक्य को पहले से बनाकर कैश कर लो, ताकि आवाज़ कभी अटके नहीं और बिना सिग्नल भी चले।
+      <div class="field" style="margin-top:12px">
+        <select id="prepScope">
+          <option value="one">एक-दिवसीय शिविर</option>
+          <option value="three">तीन-दिवसीय शिविर</option>
+          <option value="all">सब कुछ (पूरी सूची + शिविर)</option>
+        </select>
+      </div>
+      <button class="btn sec" id="prepBtn" style="margin-top:12px">आवाज़ तैयार करो</button>
+      <div class="prep-bar" id="prepBar"><i></i></div>
+    </div>
+
+    <div class="note">
+      <b>आवाज़ चलाने के लिए:</b> इस ऐप को Chrome में या इंस्टॉल किए गए ऐप की तरह खोलो, किसी और ऐप के भीतर के ब्राउज़र में नहीं, वरना आवाज़ म्यूट रह सकती है।
+      <div style="margin-top:10px"><button class="ghost" id="clearCache">कैश साफ़ करो</button></div>
+    </div>
+  </section>
+
+  <!-- SINGLE-MED CONFIRM (reuses camp overview pattern) -->
+</div>
+
+<!-- PLAYER -->
+<div id="player">
+  <div class="sky2" id="sky2"></div>
+  <div class="p-top">
+    <span class="sess-n" id="pSess"></span>
+    <button class="x" id="pClose">✕ समाप्त</button>
+  </div>
+  <div class="p-name">
+    <div class="deva-t deva" id="pDeva"></div>
+    <h2 class="serif" id="pName"></h2>
+  </div>
+
+  <div class="stagewrap">
+    <div class="dial">
+      <div class="orb" id="orb"></div>
+      <svg viewBox="0 0 300 300">
+        <circle class="track" cx="150" cy="150" r="132"></circle>
+        <circle class="prog" id="prog" cx="150" cy="150" r="132"></circle>
+      </svg>
+      <div class="center">
+        <div class="stage-label serif" id="stLabel"></div>
+        <div class="stage-sub" id="stSub"></div>
+        <div class="time" id="stTime">00:00</div>
+        <div class="of" id="stOf"></div>
+      </div>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="caption serif" id="caption"></div>
+  </div>
+
+  <div class="controls">
+    <button class="ctl" id="repeatBtn" title="निर्देश दोहराओ">↺</button>
+    <button class="ctl main" id="pauseBtn">❚❚</button>
+    <button class="ctl" id="skipBtn" title="चरण छोड़ो">⏭</button>
+  </div>
+</div>
+
+<!-- OVERLAY -->
+<button id="campReset" title="शिविर शुरू से" aria-label="शिविर शुरू से">↺</button>
+<div class="veil" id="veil">
+  <div class="om">☀</div>
+  <div class="k" id="veilK"></div>
+  <h2 class="serif" id="veilH"></h2>
+  <p id="veilP"></p>
+  <div class="rest" id="veilRest"></div>
+  <div class="acts" id="veilActs"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   DHYAN SHIVIR — Osho meditation camp facilitator
+   single-file PWA · vanilla JS
+   ============================================================ */
+
+/* ---- preset: Fish Audio "OSHO" voice is baked in below ---- */
+const PRESET_VOICE_ID = "1f996a5bcfce4ce9a470bea4ed5dd74d";   // Fish Audio "OSHO" voice (reference_id)
+const PRESET_PROVIDER  = "fish";
+const PRESET_PROXY     = "";  // GitHub Pages has no server: paste a Fish key in settings, else the phone voice speaks
+
+/* ---------- meditation library ----------
+   each stage: label, sub, min (minutes), motion (drives the orb + colour),
+   cue (spoken when the stage opens), mid [{at:sec, text}] spoken mid-stage. */
+const M = 60; // seconds per minute
+const MEDS = {
+  dynamic:{ name:"डायनैमिक", deva:"ओशो सक्रिय ध्यान", when:"सूर्योदय · खाली पेट",
+    blurb:"पुराने ढाँचे तोड़कर जागकर आने के पाँच चरण।",
+    stages:[
+      {label:"अराजक श्वास", sub:"10 मिनट", min:10, motion:"cathartic",
+        cue:"पहला चरण। नाक से अराजक श्वास लो — तेज़, गहरी, बिना किसी लय के। सारा ध्यान बाहर जाती श्वास पर रखो; भीतर आती श्वास अपने आप आ जाएगी। शरीर को हिलने दो, ऊर्जा जगाओ। श्वास ही बन जाओ। कुछ मत बचाओ।",
+        mid:[{at:5*M,text:"और तेज़। और गहरी। श्वास को तूफ़ान बन जाने दो। थकान के पार चले जाओ।"}]},
+      {label:"रेचन", sub:"10 मिनट · विस्फोट", min:10, motion:"cathartic",
+        cue:"दूसरा चरण। फूट पड़ो! जो भी भीतर भरा है, सब बाहर निकाल दो — चीखो, रोओ, चिल्लाओ, हँसो, कूदो, नाचो। जो वर्षों से रुका था, आज बहने दो। पूरे पागल हो जाओ। कुछ मत रोको।",
+        mid:[{at:5*M,text:"इसे संभालो मत — इसका साथ दो। पागलपन को पूरी तरह अपने ऊपर ले लेने दो।"}]},
+      {label:"हू!", sub:"10 मिनट · कूदो", min:10, motion:"shake",
+        cue:"तीसरा चरण। हाथ ऊपर उठाओ और कूदो। जब पैर ज़मीन पर पड़ें, गहराई से चीखो — हू! हू! हू! इस ध्वनि को अपने केंद्र तक चोट करने दो। अपने को पूरी तरह निचोड़ दो।",
+        mid:[{at:5*M,text:"और गहरे। हू को पेट से उठने दो। जो बचा है, सब दे दो।"}]},
+      {label:"रुको", sub:"15 मिनट · साक्षी", min:15, motion:"still",
+        cue:"रुको! जहाँ हो वहीं ठहर जाओ। शरीर को सुधारो मत, हिलो मत। भीतर जो हो रहा है, उसके साक्षी बन जाओ। खाँसो मत, हिलो मत, ऊर्जा को मत बिखेरो। बस देखो।",
+        mid:[{at:7*M,text:"तुम शरीर नहीं हो, मन नहीं हो। तुम साक्षी हो। बस देखते रहो।"}]},
+      {label:"उत्सव", sub:"15 मिनट · नाचो", min:15, motion:"celebrate",
+        cue:"अब उत्सव मनाओ। नाचो, गाओ, अपने पूरे अस्तित्व को कृतज्ञता से भर जाने दो। इस जीवंतता को पूरे दिन साथ ले चलो। तुम जीवित हो — इसका उत्सव मनाओ।",
+        mid:[{at:8*M,text:"आनंद को छलकने दो। ऐसे नाचो जैसे कोई देख नहीं रहा।"}]},
+    ]},
+
+  kundalini:{ name:"कुंडलिनी", deva:"ओशो कुंडलिनी ध्यान", when:"सूर्यास्त",
+    blurb:"दिन को हिलाकर ढीला करो, फिर मौन में डूब जाओ।",
+    stages:[
+      {label:"कंपन", sub:"15 मिनट", min:15, motion:"shake",
+        cue:"पहला चरण। ढीले खड़े हो जाओ, घुटने नरम, पैर धरती पर। कंपन को आने दो — इसे करो मत। इसे पैरों से उठते महसूस करो, और जब कँपकँपी शुरू हो, उसका स्वागत करो। कंपन ही बन जाओ। अपने भीतर जो कुछ ठोस है, उसे पिघल जाने दो।",
+        mid:[{at:8*M,text:"नियंत्रण मत करो। थोड़ा और छोड़ो। तरल हो जाओ, बहने लगो।"}]},
+      {label:"नृत्य", sub:"15 मिनट", min:15, motion:"dance",
+        cue:"दूसरा चरण। अब नाचो — शरीर जैसे चाहे वैसे। जो ऊर्जा उठी है उसे नृत्य में बहने दो। खेल भाव से। आनंद को तुम्हें ले चलने दो।",
+        mid:[{at:8*M,text:"जितने आनंदित, उतनी ऊर्जा ऊपर उठती है।"}]},
+      {label:"साक्षी", sub:"15 मिनट · स्थिर", min:15, motion:"still",
+        cue:"तीसरा चरण। अब स्थिर हो जाओ — बैठे या खड़े, आँखें बंद। बस साक्षी बनो, भीतर और बाहर। सब कुछ बैठ जाने दो। ऊर्जा को रीढ़ के साथ ऊपर उठते देखो।",
+        mid:[]},
+      {label:"विश्राम", sub:"15 मिनट · लेट जाओ", min:15, motion:"still",
+        cue:"अंतिम चरण। लेट जाओ, आँखें बंद, पूरी तरह स्थिर। ऊर्जा को अपने भीतर बैठ जाने दो। बस होश की एक छोटी लौ बची रहे। विश्राम करो।",
+        mid:[]},
+    ]},
+
+  nadabrahma:{ name:"नादब्रह्म", deva:"ओशो गुंजन ध्यान", when:"कभी भी · खाली पेट",
+    blurb:"गुंजन और धीमे हाथ तुम्हारे हर हिस्से को लय में ले आते हैं।",
+    stages:[
+      {label:"गुंजन", sub:"30 मिनट", min:30, motion:"hum",
+        cue:"पहला चरण। आराम से बैठो, आँखें बंद, होंठ हल्के से मिले हुए। गुंजन शुरू करो — इतना कि सुनाई दे, और पूरा शरीर कंपित हो जाए। एक खोखला पात्र बन जाओ, बस ध्वनि से भरा। एक क्षण आएगा जब गुंजन अपने आप चलने लगेगा, और तुम सुनने वाले बन जाओगे।",
+        mid:[{at:15*M,text:"गुंजन को हर कोशिका में भर जाने दो। अब कोई गुंजन करने वाला नहीं — बस ध्वनि है।"}]},
+      {label:"हाथ · देना", sub:"7½ मिनट · हथेली ऊपर", min:7.5, motion:"hum",
+        cue:"दूसरा चरण। हाथों को नाभि तक लाओ, हथेलियाँ ऊपर। उन्हें धीरे-धीरे बाहर की ओर दो बड़े वृत्तों में घुमाओ — अपनी ऊर्जा को ब्रह्मांड को देते हुए। इतने धीरे कि कभी लगे कोई गति ही नहीं।",
+        mid:[]},
+      {label:"हाथ · लेना", sub:"7½ मिनट · हथेली नीचे", min:7.5, motion:"hum",
+        cue:"अब हथेलियाँ नीचे कर लो। हाथों को भीतर की ओर, नाभि की ओर लाओ — ऊर्जा को ग्रहण करते हुए। धीरे, और धीरे।",
+        mid:[]},
+      {label:"स्थिरता", sub:"15 मिनट", min:15, motion:"still",
+        cue:"अंतिम चरण। हाथों को विश्राम दो। पूरी तरह स्थिर और मौन बैठ जाओ। गुंजन की लय तुम्हें थामे रहे। बस हो रहो।",
+        mid:[]},
+    ]},
+
+  nataraj:{ name:"नटराज", deva:"ओशो नृत्य ध्यान", when:"कभी भी",
+    blurb:"तब तक नाचो जब तक नर्तक मिट जाए और बस नृत्य बचे।",
+    stages:[
+      {label:"नृत्य", sub:"40 मिनट · आँखें बंद", min:40, motion:"dance",
+        cue:"पहला चरण। आँखें बंद। ऐसे नाचो जैसे कोई आविष्ट हो। अपने अचेतन को पूरी तरह बागडोर सौंप दो। नियंत्रण मत करो, देखो मत — नृत्य में खो जाओ। नर्तक को भूल जाओ। नृत्य ही बन जाओ।",
+        mid:[{at:20*M,text:"अब कोई नाचने वाला नहीं। बस नृत्य बचा है। उसे तुम्हें चलाने दो।"}]},
+      {label:"स्थिरता", sub:"20 मिनट · लेट जाओ", min:20, motion:"still",
+        cue:"जब संगीत रुके, तुरंत लेट जाओ। आँखें बंद, मौन, स्थिर। नृत्य को भीतर मौन में चलते रहने दो।",
+        mid:[{at:10*M,text:"कुछ करने को नहीं। शरीर को पूर्ण मौन हो जाने दो।"}]},
+      {label:"उत्सव", sub:"5 मिनट", min:5, motion:"celebrate",
+        cue:"अब उठो और उत्सव में नाचो। आनंद को छलकने दो। आनंदित हो जाओ।",
+        mid:[]},
+    ]},
+
+  gourishankar:{ name:"गौरीशंकर", deva:"ओशो गौरीशंकर ध्यान", when:"रात",
+    blurb:"श्वास, कोमल दृष्टि और समर्पण तुम्हें एक ऊँचे शिखर तक उठाते हैं।",
+    stages:[
+      {label:"श्वास", sub:"15 मिनट", min:15, motion:"breath",
+        cue:"पहला चरण। आँखें बंद करके बैठो। नाक से गहरी श्वास भरो, फेफड़े भर लो, और जितनी देर रोक सको रोको। फिर मुँह से धीरे छोड़ो, और फेफड़ों को जितनी देर खाली रख सको रखो। इस चक्र को चलने दो — धीमा और भरा-पूरा।",
+        mid:[{at:7*M,text:"रोको… और खाली करो। श्वास को तुम्हें एक ऊँचे, स्वच्छ शिखर की ओर उठाने दो।"}]},
+      {label:"कोमल दृष्टि", sub:"15 मिनट", min:15, motion:"gaze",
+        cue:"दूसरा चरण। श्वास को सामान्य होने दो। अब सामने जलती लौ को कोमलता से देखो — एक नरम, बिना तनाव की दृष्टि। स्थिर रहो। देखना सहज हो जाने दो।",
+        mid:[]},
+      {label:"शरीर को बहने दो", sub:"15 मिनट", min:15, motion:"dance",
+        cue:"तीसरा चरण। आँखें बंद करो। ढीले और ग्रहणशील खड़े रहो। सूक्ष्म ऊर्जा को अपने शरीर को अपने आप चलाने दो। गति को करो मत — होने दो। अपने को चलने दो।",
+        mid:[]},
+      {label:"स्थिरता", sub:"15 मिनट · लेट जाओ", min:15, motion:"still",
+        cue:"अंतिम चरण। लेट जाओ, आँखें बंद। मौन और स्थिर। सब कुछ शांति में बैठ जाने दो।",
+        mid:[]},
+    ]},
+
+  mandala:{ name:"मंडल", deva:"ओशो मंडल ध्यान", when:"कभी भी · खाली पेट",
+    blurb:"ऊर्जा का वृत्त बनाओ और उस केंद्र को पाओ जो हिलता नहीं।",
+    stages:[
+      {label:"दौड़", sub:"15 मिनट · घुटने ऊँचे", min:15, motion:"run",
+        cue:"पहला चरण। एक ही जगह दौड़ो, घुटनों को ऊँचा उठाते हुए। गहरी और सम श्वास लो। चलते रहो, ऊर्जा का एक वृत्त बनाते हुए। रुको मत — ऊर्जा को इकट्ठा होने दो।",
+        mid:[{at:8*M,text:"घुटने और ऊँचे। श्वास और गहरी। ऊर्जा को उठने दो।"}]},
+      {label:"झूलना", sub:"15 मिनट · घूमना", min:15, motion:"dance",
+        cue:"दूसरा चरण। बैठ जाओ, आँखें बंद, मुँह नरम और खुला। नाभि से शरीर को घुमाना शुरू करो — हवा में डोलते सरकंडे की तरह। आगे, बगल, पीछे, गोल। वृत्त को बड़ा होने दो।",
+        mid:[]},
+      {label:"आँखों का घूमना", sub:"15 मिनट · पीठ के बल", min:15, motion:"gaze",
+        cue:"तीसरा चरण। पीठ के बल लेट जाओ, आँखें खोलो। सिर को स्थिर रखते हुए आँखों को घुमाओ — दक्षिणावर्त, पूरा वृत्त, जैसे किसी विशाल चक्र का अनुसरण कर रहे हो। बस आँखें चलें।",
+        mid:[]},
+      {label:"स्थिरता", sub:"15 मिनट", min:15, motion:"still",
+        cue:"अंतिम चरण। आँखें बंद कर लो। पूरी तरह स्थिर हो जाओ। केंद्र को तुम्हें थामने दो। विश्राम करो।",
+        mid:[]},
+    ]},
+
+  devavani:{ name:"देववाणी", deva:"ओशो देववाणी ध्यान", when:"कभी भी · या सोने से पहले",
+    blurb:"एक दिव्य, अनजानी वाणी तुम्हारे भीतर से बोलती है और मन को शिथिल करती है।",
+    stages:[
+      {label:"मौन", sub:"15 मिनट", min:15, motion:"still",
+        cue:"पहला चरण। चुपचाप बैठो, आँखें बंद। ध्वनि और संगीत को अपने ऊपर बहने दो। बैठ जाओ। खाली हो जाओ, एक पात्र की तरह जो भरे जाने की प्रतीक्षा में है।",
+        mid:[]},
+      {label:"देववाणी ध्वनियाँ", sub:"15 मिनट · बैठे", min:15, motion:"gibberish",
+        cue:"दूसरा चरण। कोमल निरर्थक ध्वनियाँ निकालना शुरू करो — ला, ला, ला — और अपरिचित, शब्द-जैसी ध्वनियों को उठने दो। दिव्य वाणी को अपने भीतर से बोलने दो, वह भाषा जो तुम शब्दों से पहले जानते थे। कोमल, एक बच्चे की तरह।",
+        mid:[]},
+      {label:"ध्वनि के साथ गति", sub:"15 मिनट · खड़े", min:15, motion:"gibberish",
+        cue:"तीसरा चरण। खड़े हो जाओ, ध्वनियाँ जारी रहने दो। शरीर को उनके साथ कोमलता से चलने दो — अपनी इच्छा से नहीं, बल्कि ऊर्जा से ही। नरम, बहता, जीवंत।",
+        mid:[]},
+      {label:"स्थिरता", sub:"15 मिनट · लेट जाओ", min:15, motion:"still",
+        cue:"अंतिम चरण। लेट जाओ। मौन। स्थिर। ऊर्जा को एक गहरी, गहरी शांति में बैठ जाने दो।",
+        mid:[]},
+    ]},
+
+  nomind:{ name:"अ-मन", deva:"ओशो नो-माइंड", when:"कभी भी",
+    blurb:"मन को जिबरिश में बाहर फेंको, फिर साफ़ हुए मौन में गिर जाओ।",
+    stages:[
+      {label:"जिबरिश", sub:"30 मिनट", min:30, motion:"gibberish",
+        cue:"पहला चरण। आँखें बंद करो। जिबरिश बोलो — हर ध्वनि, हर निरर्थक शब्द जो बाहर आना चाहे। कोई भी जानी हुई भाषा मत बोलो। मन को बाहर फेंक दो, उसकी सारी बकवास, जो कभी कहा नहीं गया। होशपूर्वक पागल हो जाओ। अपने को पूरी तरह खाली कर दो।",
+        mid:[{at:15*M,text:"रुको मत। और बाहर फेंको। मन को अपने को थका देने दो।"}]},
+      {label:"मौन", sub:"30 मिनट · छोड़ दो", min:30, motion:"still",
+        cue:"दूसरा चरण। रुको। मौन हो जाओ। भीतर की ओर छोड़ो — और गहरे, और गहरे। यदि शरीर गिरना चाहे, गिरने दो। जिबरिश ने जो मौन साफ़ किया है, उसमें डूब जाओ। अ-मन हो जाओ।",
+        mid:[{at:15*M,text:"अब कुछ करने को नहीं। कहीं जाने को नहीं। बस यह मौन। बस यह।"}]},
+    ]},
+
+  vipassana:{ name:"विपश्यना", deva:"ओशो विपश्यना", when:"कभी भी · बैठकर",
+    blurb:"श्वास को देखो, और देखने वाले को देखो। मौन का मार्ग।",
+    stages:[
+      {label:"श्वास का साक्षी", sub:"40 मिनट", min:40, motion:"breath",
+        cue:"सीधे और आराम से बैठो, आँखें कोमलता से बंद। श्वास को देखो — जैसे वह भीतर आती है, और जैसे बाहर जाती है। नथुनों पर, या पेट के उठने-गिरने पर। उसे बदलो मत। बस देखो। जब मन भटके, कोमलता से श्वास पर लौट आओ। बार-बार।",
+        mid:[{at:13*M,text:"विचार बादलों की तरह आते-जाते हैं। न उनसे लड़ो, न उनके पीछे जाओ। श्वास के साथ रहो।"},
+             {at:27*M,text:"बस साक्षी। बस यह श्वास। बस यह क्षण।"}]},
+    ]},
+
+  whirling:{ name:"वर्तुल", deva:"ओशो घूर्णन ध्यान", when:"कभी भी · खाली पेट",
+    blurb:"एक सूफ़ी की तरह घूमो जब तक तुम चक्र का स्थिर केंद्र न बन जाओ।",
+    stages:[
+      {label:"घूर्णन", sub:"45 मिनट", min:45, motion:"dance",
+        cue:"पहला चरण। घूमना शुरू करो, एक सूफ़ी की तरह — वामावर्त, दायाँ हाथ ऊपर हथेली आकाश की ओर, बायाँ हाथ नीचे हथेली धरती की ओर। आँखें खुली पर शिथिल। शरीर को एक चक्र बन जाने दो, और तुम उसके केंद्र — स्थिर धुरी। पहले धीरे, फिर तेज़।",
+        mid:[{at:22*M,text:"संसार को धुंधला हो जाने दो। तुम केंद्र हो, अचल, जबकि सब कुछ घूम रहा है।"}]},
+      {label:"विश्राम", sub:"15 मिनट · पेट के बल", min:15, motion:"still",
+        cue:"जब तुम्हें लगे कि गिर रहे हो, अपने को गिरने दो — कोमलता से, पेट के बल, नाभि धरती से, जैसे कोई बच्चा धरती की गोद में सिमट जाए। पूरी तरह स्थिर हो जाओ। घूर्णन को धरती को सौंप दो।",
+        mid:[]},
+    ]},
+
+  evening:{ name:"सांध्य उत्सव", deva:"ओशो संध्या", when:"रात · दिन को विदा करने के लिए",
+    blurb:"जिबरिश, मौन और नृत्य — बुद्धक्षेत्र का मिलन।",
+    stages:[
+      {label:"जिबरिश", sub:"10 मिनट", min:10, motion:"gibberish",
+        cue:"आँखें बंद करो। दिन को जिबरिश में बाहर फेंक दो — हर ध्वनि, हर निरर्थकता, मन का सारा शोर। भीतर के आकाश को साफ़ कर दो।",
+        mid:[]},
+      {label:"मौन", sub:"20 मिनट", min:20, motion:"still",
+        cue:"अब मौन हो जाओ। बैठो, छोड़ दो, और इस घड़ी की इकट्ठी हुई स्थिरता में डूब जाओ। दिन के ये कुछ क्षण सबसे मूल्यवान हैं। बस यहाँ हो रहो।",
+        mid:[{at:10*M,text:"बस उपस्थिति। बस मौन। कुछ पाने को नहीं।"}]},
+      {label:"उत्सव", sub:"15 मिनट · नाचो", min:15, motion:"celebrate",
+        cue:"और अब — उत्सव मनाओ। नाचो, हँसो, कृतज्ञता को अपने शरीर में बहने दो। दिन आनंद में विदा हो।",
+        mid:[]},
+    ]},
+};
+
+/* ---------- camps ---------- */
+const CAMPS = {
+  one:{
+    title:"बुद्धक्षेत्र में एक दिन", type:"one",
+    blurb:"भोर के डायनैमिक के तूफ़ान से लेकर रात के अ-मन के शून्य तक — पूरी यात्रा एक ही दिन में। हल्का भोजन करो, सत्रों के बीच विश्राम करो, और अपने साथ रहो।",
+    intro:"बुद्धक्षेत्र में एक दिन में तुम्हारा स्वागत है। आज हम पूरे चाप से गुज़रेंगे — रेचन, लय, नृत्य, समर्पण, और शून्य। इसे एक अखंड दिन की तरह लो। जब तैयार हो, शुरू करो।",
+    days:[{ n:"", theme:"", sessions:[
+      {med:"dynamic",   clock:"भोर",      bridge:"हम भोर के अँधेरे में शुरू करते हैं। डायनैमिक — रात और पुराने को बाहर फेंकने के लिए, और ताज़ा होकर आने के लिए। खाली पेट, ढीले कपड़े, आँखें बंद। जब तैयार हो, शुरू करते हैं।", rest:30},
+      {med:"vipassana", clock:"पूर्वाह्न", bridge:"तूफ़ान के बाद, शांति। अब हम बस बैठते हैं और श्वास को देखते हैं, ऊर्जा को साक्षी में बैठ जाने देते हैं।", rest:60},
+      {med:"nadabrahma",clock:"दोपहर",    bridge:"दोपहर में, नादब्रह्म। गुंजन से तुम्हारे बिखरे हिस्से एक लय में आ जाते हैं।", rest:90},
+      {med:"nataraj",   clock:"अपराह्न",  bridge:"जैसे अपराह्न खुलता है, नाचो। नटराज — नर्तक को खो दो, नृत्य बन जाओ।", rest:60},
+      {med:"kundalini", clock:"सूर्यास्त", bridge:"सूर्यास्त में, कुंडलिनी — पूरे दिन को हिलाकर ढीला कर दो, फिर उसे मौन में उठने दो।", rest:45},
+      {med:"nomind",    clock:"रात",       bridge:"दिन को विदा करने के लिए, अ-मन। मन को जिबरिश में बाहर फेंको, फिर जो मौन बचे उसमें डूब जाओ।", rest:0},
+    ]}],
+  },
+  three:{
+    title:"भीतर की ओर", type:"three",
+    blurb:"तीन दिन जो गहरे उतरते हैं — पहले शुद्धि, फिर ऊर्जा और हृदय, फिर मौन। हर दिन पिछले पर टिका है। सरल रखो: ध्यान करो, विश्राम करो, हल्का खाओ, सत्रों के बीच मौन रहो।",
+    intro:"तीन-दिवसीय शिविर में स्वागत है। इन दिनों में हम भीतर उतरते हैं — पहले खाली होना, फिर उठना, फिर मौन में बैठ जाना। हर दिन तुम्हें थोड़ा और गहरे ले जाए।",
+    days:[
+      { n:"पहला दिन", theme:"शुद्धि — बाहर फेंकना",
+        intro:"पहला दिन। शुद्धि। आज हम बाहर फेंकते हैं — श्वास, शरीर, रुके हुए भाव। कुछ मत रोको। जितना गहरा खाली होगे, उतना गहरा मौन आएगा।",
+        sessions:[
+          {med:"dynamic",  clock:"भोर",   bridge:"भोर में डायनैमिक। खाली पेट, आँखें बंद। पुराने को पूरी तरह बाहर फेंक दो।", rest:60},
+          {med:"vipassana",clock:"सुबह",  bridge:"अब बैठो, और श्वास को देखो। तूफ़ान को स्थिरता में बैठ जाने दो।", rest:90},
+          {med:"kundalini",clock:"सूर्यास्त", bridge:"सूर्यास्त में, कुंडलिनी से दिन को हिलाकर ढीला कर दो।", rest:45},
+          {med:"nomind",   clock:"रात",   bridge:"दिन को अ-मन के साथ समाप्त करो — जिबरिश, फिर मौन।", rest:0},
+        ]},
+      { n:"दूसरा दिन", theme:"ऊर्जा और हृदय — उठना, नाचना",
+        intro:"दूसरा दिन। ऊर्जा और हृदय। कल जो ऊर्जा मुक्त हुई, आज वह उठने और नाचने लगती है। उसे बहने दो। उसे गाने दो।",
+        sessions:[
+          {med:"dynamic",   clock:"भोर",     bridge:"भोर में फिर डायनैमिक — पर महसूस करो शरीर आज कितना मुक्त है।", rest:60},
+          {med:"nadabrahma",clock:"दोपहर",   bridge:"दोपहर में नादब्रह्म। गुंजन से अपने को लय में ले आओ।", rest:90},
+          {med:"nataraj",   clock:"अपराह्न", bridge:"नटराज। तब तक नाचो जब तक बस नृत्य बचे।", rest:60},
+          {med:"kundalini", clock:"सूर्यास्त",bridge:"सूर्यास्त में कुंडलिनी — कंपन और नृत्य से आनंद में।", rest:45},
+          {med:"devavani",  clock:"रात",     bridge:"देववाणी के साथ समाप्त करो — दिव्य वाणी तुम्हें नींद तक ले जाए।", rest:0},
+        ]},
+      { n:"तीसरा दिन", theme:"मौन और साक्षी — बैठ जाना",
+        intro:"तीसरा दिन। मौन। आज हम बैठ जाते हैं — कम बाहर फेंकना, अधिक साक्षी। सब कुछ केंद्र में आकर ठहर जाए।",
+        sessions:[
+          {med:"dynamic",  clock:"भोर",     bridge:"भोर में एक आख़िरी डायनैमिक, ज़मीन से जुड़ने और साफ़ होने के लिए।", rest:60},
+          {med:"mandala",  clock:"सुबह",    bridge:"मंडल। वृत्त बनाओ, फिर उस केंद्र को पाओ जो हिलता नहीं।", rest:90},
+          {med:"vipassana",clock:"अपराह्न", bridge:"एक लंबी विपश्यना। बस श्वास। बस साक्षी।", rest:60},
+          {med:"kundalini",clock:"सूर्यास्त",bridge:"सूर्यास्त में एक कोमल कुंडलिनी।", rest:45},
+          {med:"evening",  clock:"रात",     bridge:"और सांध्य उत्सव — जिबरिश, मौन, और शिविर को विदा करने के लिए एक नृत्य।", rest:0},
+        ]},
+    ],
+  },
+};
+
+/* library display order */
+const LIB_ORDER = ["dynamic","kundalini","nadabrahma","nataraj","gourishankar","mandala","devavani","whirling","nomind","vipassana","evening"];
+
+/* ---------- settings persistence ---------- */
+const LS="oshoShivir.";
+const cfg = {
+  mode:   localStorage.getItem(LS+"mode") || "ai",
+  voiceId:localStorage.getItem(LS+"voiceId") || "",
+  apiKey: localStorage.getItem(LS+"apiKey") || "",
+  model:  localStorage.getItem(LS+"model") || "_unused",
+  provider: "fish",
+  fishModel: localStorage.getItem(LS+"fishModel") || "s1",
+  temp:   parseFloat(localStorage.getItem(LS+"temp")) || 0.7,
+  medBell: (()=>{const v=parseFloat(localStorage.getItem(LS+"medBell")); return isNaN(v)?0.7:v;})(),
+  callBell:(()=>{const v=parseFloat(localStorage.getItem(LS+"callBell")); return isNaN(v)?1.0:v;})(),
+  proxy:  localStorage.getItem(LS+"proxy") || PRESET_PROXY,
+  gong:   localStorage.getItem(LS+"gong") !== "0",
+  caps:   localStorage.getItem(LS+"caps") !== "0",
+  music:  localStorage.getItem(LS+"music") !== "0",
+  speed:  parseFloat(localStorage.getItem(LS+"speed")) || 1.0,
+  musicUrl: localStorage.getItem(LS+"musicUrl") || "",
+};
+function voiceId(){ return (cfg.voiceId && cfg.voiceId.trim()) || PRESET_VOICE_ID; }
+function saveCfg(){
+  localStorage.setItem(LS+"mode",cfg.mode);
+  localStorage.setItem(LS+"voiceId",cfg.voiceId);
+  localStorage.setItem(LS+"apiKey",cfg.apiKey);
+  localStorage.setItem(LS+"model",cfg.model);
+  localStorage.setItem(LS+"provider",cfg.provider);
+  localStorage.setItem(LS+"fishModel",cfg.fishModel);
+  localStorage.setItem(LS+"temp",String(cfg.temp));
+  localStorage.setItem(LS+"medBell",String(cfg.medBell));
+  localStorage.setItem(LS+"callBell",String(cfg.callBell));
+  localStorage.setItem(LS+"proxy",cfg.proxy);
+  localStorage.setItem(LS+"gong",cfg.gong?"1":"0");
+  localStorage.setItem(LS+"caps",cfg.caps?"1":"0");
+  localStorage.setItem(LS+"music",cfg.music?"1":"0");
+  localStorage.setItem(LS+"speed",String(cfg.speed));
+  localStorage.setItem(LS+"musicUrl",cfg.musicUrl);
+}
+function progKey(c){return LS+"done."+c;}
+function getDone(c){try{return new Set(JSON.parse(localStorage.getItem(progKey(c))||"[]"));}catch(e){return new Set();}}
+function setDone(c,set){localStorage.setItem(progKey(c),JSON.stringify([...set]));}
+
+/* ---------- audio: context, gong, tts ---------- */
+let actx=null, unlocked=false;
+const sharedAudio = new Audio();
+sharedAudio.preload="auto";
+function ensureAudio(){
+  if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+  if(actx && actx.state==="suspended") actx.resume();
+}
+function unlockAudio(){
+  ensureAudio();
+  if(unlocked) return;
+  try{
+    if(actx){ const b=actx.createBuffer(1,1,22050); const s=actx.createBufferSource(); s.buffer=b; s.connect(actx.destination); s.start(0); }
+    sharedAudio.muted=true; sharedAudio.play().catch(()=>{}); sharedAudio.pause(); sharedAudio.muted=false;
+    if("speechSynthesis" in window){ const u=new SpeechSynthesisUtterance(""); u.volume=0; speechSynthesis.speak(u); }
+  }catch(e){}
+  unlocked=true;
+}
+
+function gong(strikes=1, vol=null){
+  if(!cfg.gong || !actx) return;
+  const peak=0.5*((vol==null?(cfg.medBell!=null?cfg.medBell:0.7):vol));
+  const base=146.83; // soft, low bell
+  for(let n=0;n<strikes;n++){
+    const t0=actx.currentTime + n*1.1;
+    const partials=[1,2.0,2.76,3.9];
+    const gains=[1,.5,.32,.18];
+    const out=actx.createGain();
+    out.gain.value=0.0001; out.connect(actx.destination);
+    out.gain.setValueAtTime(0.0001,t0);
+    out.gain.exponentialRampToValueAtTime(Math.max(0.02,peak),t0+0.02);
+    out.gain.exponentialRampToValueAtTime(0.0001,t0+3.4);
+    partials.forEach((p,i)=>{
+      const o=actx.createOscillator(); o.type="sine"; o.frequency.value=base*p;
+      const g=actx.createGain(); g.gain.value=gains[i];
+      o.connect(g); g.connect(out); o.start(t0); o.stop(t0+3.6);
+    });
+  }
+}
+
+/* ---------- meditation music bed: real per-meditation tracks, ducked under the voice ---------- */
+// each meditation -> its archive.org item identifier (resolved to an MP3 via the metadata API)
+const ARCHIVE_ID = {
+  dynamic:"dynamic_202605",
+  kundalini:"Oshokundalinimeditation",
+  nadabrahma:"osho-nadbrahma",
+  nataraj:"osho-natraj_202605",
+  gourishankar:"osho-gourishankar-meditation-tm-mp-3-160-k",
+  mandala:"osho-mandala-meditation-tm-mp-3-160-k",
+  devavani:"osho-devavani-meditation-tm-mp-3-160-k",
+  nomind:"osho-no-mind",
+  vipassana:"ananpansati-yog",
+  whirling:"no-dimension",
+  evening:"satsang-01"
+};
+const archiveUrlCache = {};
+async function resolveArchiveUrl(identifier){
+  if(archiveUrlCache[identifier]) return archiveUrlCache[identifier];
+  const meta = await fetch("https://archive.org/metadata/"+identifier).then(r=>r.json());
+  if(!meta || !meta.files) throw new Error("no metadata");
+  let chosen = meta.files.find(f=>f.format==="VBR MP3");
+  if(!chosen) chosen = meta.files.find(f=>f.name && f.name.toLowerCase().endsWith(".mp3"));
+  if(!chosen) throw new Error("no mp3");
+  const url = "https://archive.org/download/"+identifier+"/"+encodeURIComponent(chosen.name);
+  archiveUrlCache[identifier]=url;
+  return url;
+}
+const bed = new Audio(); bed.preload="auto"; bed.loop=true; bed.crossOrigin=null;
+let bedBase=0.55, bedToken=0;
+async function startBed(id){ const _bedVol=()=>{ try{ bed.volume = duckCount>0 ? bedBase*0.30 : bedBase; }catch(e){} };
+  if(!cfg.music) return;
+  const my=++bedToken;
+  try{
+    const override = cfg.musicUrl && cfg.musicUrl.trim();
+    let url;
+    if(override){ url=override; }
+    else { const ident=ARCHIVE_ID[id]; if(!ident) return; url=await resolveArchiveUrl(ident); }
+    if(my!==bedToken || !cfg.music) return;   // meditation changed/closed while resolving
+    bed.src=url; bed.loop=true; bed.currentTime=0; _bedVol();
+    bed.play().catch(()=>{ /* track unreachable — voice still works */ });
+  }catch(e){ /* music unavailable; voice continues */ }
+}
+let duckCount=0;
+function duckMusic(){ duckCount++; try{ bed.volume = bedBase*0.30; }catch(e){} }   // low under the voice
+function restoreMusic(){ duckCount=Math.max(0,duckCount-1); try{ if(duckCount===0) bed.volume = bedBase; }catch(e){} }
+function pauseBed(){ try{ bed.pause(); }catch(e){} }
+function resumeBed(){ if(cfg.music && bed.getAttribute("src")){ try{ bed.play().catch(()=>{}); }catch(e){} } }
+function stopBed(){ bedToken++; try{ bed.pause(); bed.removeAttribute("src"); bed.load(); }catch(e){} }
+
+/* djb2 hash for cache keys */
+function hash(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return h.toString(36);}
+
+async function generateBlob(text){
+  // 1) proxy first (Fish key stays server-side, fixes CORS)
+  if(cfg.proxy){
+    try{
+      const r=await fetch(cfg.proxy,{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({text,voiceId:voiceId(),model:cfg.fishModel,provider:"fish",speed:cfg.speed,temperature:cfg.temp})});
+      if(r.ok) return await r.blob();
+      const detail=await r.text().catch(()=> "");
+      if(!cfg.apiKey) throw new Error("proxy "+r.status+": "+detail);
+    }catch(e){ if(!cfg.apiKey) throw e; }
+  }
+  // 2) direct Fish Audio (needs key pasted in app)
+  if(!voiceId()) throw new Error("no-voice");
+  if(!cfg.apiKey) throw new Error("no-credentials");
+  const r=await fetch("https://api.fish.audio/v1/tts",{method:"POST",
+    headers:{"Authorization":"Bearer "+cfg.apiKey,"Content-Type":"application/json","model":cfg.fishModel},
+    body:JSON.stringify({text,reference_id:voiceId(),temperature:cfg.temp,top_p:0.7,prosody:{speed:cfg.speed,volume:0},chunk_length:300,normalize:true,format:"mp3",sample_rate:44100,mp3_bitrate:128,latency:"normal"})});
+  if(!r.ok) throw new Error("fish "+r.status);
+  return await r.blob();
+}
+async function cachedBlob(text,{generate=true}={}){
+  const key="https://shivir.voice/"+cfg.provider+"/"+voiceId()+"/"+(cfg.provider==="fish"?cfg.fishModel:cfg.model)+"/sp"+cfg.speed+"/t"+cfg.temp+"/"+hash(text);
+  let cache=null;
+  try{ cache=await caches.open("osho-voice-v3"); const hit=await cache.match(key); if(hit) return await hit.blob(); }catch(e){}
+  if(!generate) return null;
+  const blob=await generateBlob(text);
+  try{ if(cache) await cache.put(key,new Response(blob,{headers:{"Content-Type":"audio/mpeg"}})); }catch(e){}
+  return blob;
+}
+
+let speakToken=0;
+function browserSpeak(text){
+  return new Promise(res=>{
+    if(!("speechSynthesis" in window)) return res();
+    try{
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text);
+      const vs=speechSynthesis.getVoices();
+      const pick=vs.find(v=>/hi-IN|hi_IN/i.test(v.lang))||vs.find(v=>/Hindi/i.test(v.name))
+        ||vs.find(v=>/en-IN/i.test(v.lang))||vs.find(v=>/India|Lekha|Rishi/i.test(v.name))
+        ||vs.find(v=>v.default)||vs[0];
+      if(pick) u.voice=pick;
+      u.rate=0.84; u.pitch=0.96; u.volume=1;
+      u.onend=res; u.onerror=res;
+      speechSynthesis.speak(u);
+    }catch(e){res();}
+  });
+}
+/* speak: returns a promise resolving when audio finishes.
+   long text is split into sentence-sized chunks -> each a small, reliable
+   request (no timeouts / "media not parsed"), with a contemplative pause between. */
+function splitForSpeech(text){
+  const raw=String(text).replace(/\s+/g," ").trim();
+  if(raw.length<=160) return [raw];
+  const toks=raw.split(/(?<=[।.?!])\s+/);
+  const parts=[]; let buf="";
+  for(let t of toks){ t=t.trim(); if(!t) continue;
+    if((buf+" "+t).trim().length>420){ if(buf)parts.push(buf.trim()); buf=t; }
+    else buf=buf?buf+" "+t:t; }
+  if(buf.trim())parts.push(buf.trim());
+  return parts.length?parts:[raw];
+}
+async function speakOne(text, myToken){
+  try{
+    const blob=await cachedBlob(text);
+    if(myToken!==speakToken) return;
+    if(!blob || blob.size<400) throw new Error("empty-audio");   // bad/empty -> device voice
+    const u=URL.createObjectURL(blob);
+    return await new Promise(res=>{
+      const done=()=>{URL.revokeObjectURL(u);res();};
+      sharedAudio.onended=done;
+      sharedAudio.onerror=()=>{ URL.revokeObjectURL(u); browserSpeak(text).then(res); }; // decode fail -> device
+      sharedAudio.muted=false; sharedAudio.volume=1;
+      sharedAudio.src=u; sharedAudio.play().catch(()=>{ URL.revokeObjectURL(u); browserSpeak(text).then(res); });
+    });
+  }catch(e){
+    if(myToken!==speakToken) return;
+    if(String(e.message).startsWith("proxy")) toast("Proxy नहीं चला — Netlify function/Key जाँचो");
+    else if(e.message==="no-credentials"||e.message==="no-voice") toast("सेटिंग्स में Fish key या proxy डालो");
+    return browserSpeak(text);
+  }
+}
+function ttsClean(t){
+  return String(t)
+    .replace(/…/g, ", ")
+    .replace(/\.\.\./g, ", ")
+    .replace(/\s*—\s*/g, ", ")
+    .replace(/\s*–\s*/g, ", ")
+    .replace(/,\s*,/g, ", ")
+    .replace(/\s+/g, " ")
+    .replace(/\s+([।,.?!])/g, "$1")
+    .trim();
+}
+async function speak(text){
+  if(!text) return;
+  if(cfg.mode==="silent") return;
+  const myToken=++speakToken;
+  if(cfg.mode==="browser" || (!cfg.proxy && !cfg.apiKey)) return browserSpeak(text);   // no Fish key: use the phone voice quietly
+  const parts=splitForSpeech(ttsClean(text));
+  duckMusic();
+  try{
+    for(let i=0;i<parts.length;i++){
+      if(myToken!==speakToken) return;
+      if(parts[i+1]) cachedBlob(parts[i+1]).catch(()=>{});  // prefetch next chunk -> no gap
+      await speakOne(parts[i], myToken);
+      if(myToken!==speakToken) return;
+      if(i<parts.length-1) await new Promise(r=>setTimeout(r,40));
+    }
+  } finally {
+    if(myToken===speakToken) restoreMusic();
+  }
+}
+function stopSpeak(){ speakToken++; try{sharedAudio.pause();}catch(e){} if("speechSynthesis" in window)speechSynthesis.cancel(); }
+let seqToken=0;
+async function speakSequence(arr){
+  const my=++seqToken;
+  const list=Array.isArray(arr)?arr:[arr];
+  for(const t of list){ if(my!==seqToken) return; await speak(t); if(my!==seqToken) return; await new Promise(r=>setTimeout(r,350)); }
+}
+function stopSequence(){ seqToken++; stopSpeak(); }
+
+/* ---------- tiny UI helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let toastT=null;
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),2600);}
+function show(id){ cancelCountdown(); if(typeof showReset==="function")showReset(false); $$(".screen").forEach(s=>s.classList.remove("on"));$("#"+id).classList.add("on");window.scrollTo(0,0);}
+function fmt(s){s=Math.max(0,Math.round(s));const m=Math.floor(s/60),x=s%60;return m+":"+String(x).padStart(2,"0");}
+
+/* ---------- build library list ---------- */
+function buildLib(){
+  const wrap=$("#lib"); wrap.innerHTML="";
+  LIB_ORDER.forEach(id=>{
+    const m=MEDS[id]; const total=m.stages.reduce((a,s)=>a+s.min,0);
+    const b=document.createElement("button"); b.className="libitem";
+    b.style.setProperty("--orb", motionColor(m.stages[0].motion));
+    b.innerHTML=`<span class="dot"></span>
+      <span class="nm"><b>${m.name}</b><span>${m.blurb}</span></span>
+      <span class="dur">${total}m</span>`;
+    b.onclick=()=>startSingle(id);
+    wrap.appendChild(b);
+  });
+}
+
+/* ---------- camp overview ---------- */
+let activeCamp=null;
+function openCamp(type, autoStart){
+  activeCamp=type; const c=CAMPS[type]; const done=getDone(type);
+  $("#campTitle").textContent=c.title;
+  $("#campBlurb").textContent=c.blurb;
+  const sch=$("#campSchedule"); sch.innerHTML="";
+  let gi=0;
+  c.days.forEach(day=>{
+    const block=document.createElement("div"); block.className="dayblock";
+    if(day.n){ block.innerHTML=`<div class="daylabel"><span class="n">${day.n}</span><span class="th">${day.theme}</span></div>`; }
+    day.sessions.forEach(s=>{
+      const idx=gi++; const m=MEDS[s.med]; const total=m.stages.reduce((a,st)=>a+st.min,0);
+      const el=document.createElement("button");
+      el.className="sess"+(done.has(idx)?" done":"");
+      el.innerHTML=`<span class="ring">${done.has(idx)?"✓":(idx+1)}</span>
+        <span class="body"><b>${m.name}</b><span>${total} min · ${m.blurb}</span></span>
+        <span class="clock">${s.clock}</span>`;
+      el.onclick=()=>{ cancelCountdown(); unlockAudio(); runCampSession(type,idx); };
+      block.appendChild(el);
+    });
+    sch.appendChild(block);
+  });
+  // begin button → first not-done (auto-starts after a 6s countdown)
+  const beginAction=()=>{
+    unlockAudio();
+    const flat=flatSessions(type); const done2=getDone(type);
+    let start=flat.findIndex((_,i)=>!done2.has(i)); if(start<0) start=0;
+    startCampIntro(type,start);
+  };
+  $("#beginBtn").innerHTML=""; const bl=document.createElement("span"); bl.textContent="शिविर शुरू करें"; $("#beginBtn").appendChild(bl);
+  $("#beginBtn").onclick=beginAction;
+  show("camp");
+  if(autoStart) armCountdown($("#beginBtn"), 6, beginAction);
+}
+function flatSessions(type){ const out=[]; CAMPS[type].days.forEach((d,di)=>d.sessions.forEach(s=>out.push({...s,dayIndex:di}))); return out; }
+
+/* ---------- session / intro flow ---------- */
+const EXPLAIN = {
+  dynamic: "डायनैमिक ध्यान ओशो की दी हुई सबसे शक्तिशाली विधि है। यह सुबह के लिए है, जब सूरज उगने को होता है और भीतर की नींद भी टूटनी चाहिए। आधुनिक मनुष्य इतना दमित है, इतना कुछ रोके बैठा है, कि सीधे शांत बैठना उसके लिए कठिन है। बैठते ही भीतर का तूफ़ान शुरू हो जाता है। इसलिए ओशो कहते हैं — पहले उस तूफ़ान को बाहर निकालो, रेचन करो, और फिर शांति अपने आप उतरती है। यह ध्यान पाँच चरणों में होता है, और बीच में रुकना नहीं है। आँखें बंद रहें, पूरे प्राण से इसमें उतरो। पहला चरण — दस मिनट नाक से अराजक, गहरी, तेज़ साँस। कोई लय नहीं, कोई ढंग नहीं। साँस को जंगली होने दो, अंदर-बाहर, अंदर-बाहर, जैसे धौंकनी चलती है। साँस पर ही पूरा ध्यान रहे; साँस ही तुम्हारी ऊर्जा को जगाएगी। शरीर अपने आप हिलने लगे तो हिलने दो, रोको मत। यह साँस भीतर सोई हुई ऊर्जा को छेड़ देती है। दूसरा चरण — दस मिनट पूरा विस्फोट, कैथार्सिस। जो भी भीतर उठे उसे बाहर आने दो। रोना हो तो रोओ, चीखना हो तो चीखो, हँसना हो तो हँसो, नाचना, कूदना, ज़मीन पर लोटना — कुछ भी। कुछ रोको मत, कुछ सोचो मत। पागल हो जाओ इन दस मिनटों के लिए। यह तुम्हारे वर्षों का दमन है जो बाहर निकल रहा है। अभिनय मत करो, असली होने दो। जितना पूरा निकलेगा, उतने हलके हो जाओगे। तीसरा चरण — दस मिनट दोनों हाथ ऊपर उठाकर ऊपर-नीचे कूदते हुए गहरे से नाद करो — हू! हू! हू! कूदते समय पूरे पैरों के तलवे ज़मीन पर पड़ें, और हर बार हू की चोट तुम्हारे नाभि-केंद्र पर लगे। यह हू की ध्वनि सोई हुई काम-ऊर्जा को, कुंडलिनी को, ऊपर की ओर उठाती है। थक जाओ तो भी थोड़ा और — अपने को पूरा उँडेल दो, कुछ बचाओ मत। चौथा चरण — रुक जाओ! जहाँ हो, जैसे हो, वहीं ठहर जाओ — मूर्ति की तरह। हिलना नहीं, खाँसना नहीं, खुजलाना नहीं। शरीर की कोई भी मुद्रा हो, उसी में जम जाओ। अब सिर्फ़ साक्षी रहो। भीतर जो ऊर्जा जागी है उसे बहने दो, और तुम सिर्फ़ देखते रहो — एक मौन गवाह। यही चरम क्षण है; यहीं ध्यान घटता है। पाँचवाँ चरण — पंद्रह मिनट उत्सव। नाचो, गाओ, धन्यवाद से भर जाओ। जो आनंद भीतर जागा है उसे पूरे शरीर से प्रकट होने दो। इस उत्सव को दिन भर अपने साथ ले चलो। याद रखो — पहले तीन चरण सफ़ाई हैं, चौथा साक्षी है, पाँचवाँ कृतज्ञता। पूरे प्राण से करो; अधूरा मन कुछ नहीं देगा। तैयार हो? तो चलें।",
+  kundalini: "कुंडलिनी ध्यान शाम के डूबते सूरज के लिए है। दिन भर का तनाव, थकान, इकट्ठा हुआ बोझ — यह विधि उसे झाड़ देती है, जैसे कोई वृक्ष हवा में अपने सूखे पत्ते गिरा देता है। डायनैमिक अगर तूफ़ान है, तो कुंडलिनी एक कोमल बहाव है। बहुत सरल, और बहुत गहरी। चार चरण, हर एक पंद्रह मिनट का। पहले दो चरणों में आँखें खुली या बंद, जैसा सहज लगे; आख़िरी दो में बंद। पहला चरण — खड़े होकर शरीर को कंपित होने दो, थरथराने दो। शेकिंग। ऐसा मत करो कि तुम हिला रहे हो; बल्कि शिथिल खड़े हो जाओ और होने दो कि कंपन अपने आप ऊपर उठे — पैरों से, घुटनों से, कमर से, होते हुए पूरे शरीर में फैल जाए। तुम सिर्फ़ राह दे दो। जितने तुम ढीले छोड़ोगे, उतना गहरा कंपन होगा। यह कंपन जमे हुए तनाव को, पथरीली ऊर्जा को पिघला देता है। तुम कंपन के कर्ता मत बनो — कंपन हो रहा है, और तुम उसमें घुल रहे हो। दूसरा चरण — अब नाचो। जो भी नृत्य भीतर से उठे, उसे होने दो। कोई सीखा हुआ नाच नहीं — तुम्हारा अपना, जंगली, स्वतंत्र। शरीर जैसे चाहे बहे। पूरे शरीर से नाचो, पाँव से सिर तक डूब जाओ। नाचने वाला मिट जाए, सिर्फ़ नाच रह जाए — यही इस चरण का रस है। तीसरा चरण — रुक जाओ। खड़े या बैठे, आँखें बंद, स्थिर। अब कुछ नहीं करना। जो ऊर्जा कंपन और नृत्य से जागी है, उसे भीतर बसने दो। बस साक्षी रहो — जो भी भीतर हो रहा है उसे चुपचाप देखते रहो, बिना छुए, बिना बदले। चौथा चरण — लेट जाओ, बिलकुल शांत, मौन। आँखें बंद। पृथ्वी पर पूरा भार छोड़ दो, जैसे माँ की गोद में बच्चा। अब तुम कहीं नहीं जा रहे, कुछ नहीं कर रहे। बस हो। इस गहरी विश्रांति में डूब जाओ। कुंडलिनी का सार यही है — पहले हिलाकर जमा हुआ खोलना, फिर नाच में उसे बहाना, फिर ठहरकर देखना, और अंत में पूरी तरह विश्राम में पिघल जाना। शाम इसके लिए सबसे सुंदर समय है। तैयार हो? तो शुरू करें।",
+  nadabrahma: "नादब्रह्म एक प्राचीन तिब्बती विधि है, जिसे ओशो ने हमें फिर से दिया। यह गुनगुनाहट का ध्यान है — आवाज़ की एक भीतरी मालिश। इसे सुबह खाली पेट या रात सोने से पहले किया जा सकता है। इसके बाद कम-से-कम पंद्रह मिनट विश्राम करना अच्छा है, इसलिए जल्दी में मत करना। यह एक घंटे का है, तीन चरणों में, और पूरे समय आँखें बंद रहती हैं। पहला चरण — तीस मिनट। होंठ बंद, दाँत थोड़े अलग, और गहरी गुनगुनाहट शुरू करो — मम्म्म्म, जैसे कोई भँवरा गुनगुना रहा हो। इतनी ऊँची कि दूसरे सुन सकें, और इतनी गहरी कि तुम्हारा पूरा शरीर उससे कंपित हो जाए। गुनगुनाहट को सिर से, छाती से, पेट से — हर कोशिका से गुज़रने दो। थोड़ी देर में करने वाला खो जाएगा, सिर्फ़ नाद रह जाएगा, और तुम उस नाद के भीतर तैरने लगोगे। साँस सहज रूप से आती-जाती रहे; बीच-बीच में शरीर हलके से डोले तो डोलने दो। दूसरा चरण — पंद्रह मिनट हाथों की कोमल गति में। पहले साढ़े सात मिनट — दोनों हाथ हथेलियाँ ऊपर की ओर, नाभि के पास से शुरू करके बाहर की ओर, बड़े गोल घेरे में आगे ले जाओ — दोनों हाथ अलग-अलग दिशा में बाहर। यह देना है — तुम अपनी ऊर्जा समस्त अस्तित्व को उँडेल रहे हो। फिर अगले साढ़े सात मिनट — हथेलियाँ नीचे की ओर पलट दो, और उल्टे घेरे में गति को भीतर की ओर, अपनी ओर लाओ। यह लेना है — तुम ब्रह्मांड की ऊर्जा को अपने भीतर ग्रहण कर रहे हो। गति बहुत धीमी, बहुत कोमल, जैसे पानी पर तैरती हो। तीसरा चरण — पंद्रह मिनट बिलकुल स्थिर, मौन। हाथ रुक जाएँ, शरीर रुक जाए। बस बैठे रहो, या लेट जाओ, और जो घटा है उसे भीतर बसने दो। कुछ करना नहीं — सिर्फ़ होना। नादब्रह्म का राज़ यही है — नाद से शरीर के भीतर सामंजस्य बैठ जाता है, टूटे हुए तार फिर से सुर में आ जाते हैं। देना और लेना, साँस की तरह, संतुलन में आ जाते हैं। तैयार हो? तो चलें भीतर की ओर।",
+  nataraj: "नटराज नृत्य का ध्यान है। नटराज यानी शिव का वह रूप जिसमें वे नर्तक हैं — जहाँ नाचने वाला और नाच एक हो जाते हैं। साधारण नाच में नर्तक बना रहता है, वह नाच को करता है। ध्यान के नाच में नर्तक मिट जाता है, सिर्फ़ नाच बचता है। और जब नाचने वाला नहीं रहता — तभी ध्यान घटता है। यह पैंसठ मिनट का है, तीन चरणों में। आँखें बंद रखो तो और गहरे उतरोगे। पहला चरण — चालीस मिनट। आँखें बंद, और नाचो — जैसे आविष्ट हो गए हो, जैसे कोई दीवानगी उतर आई हो। होश मत रखो कि कौन देख रहा है, कैसा दिख रहा हूँ। पूरे शरीर को संगीत में बह जाने दो। कोई योजना मत बनाओ कि अब यह कदम, अब वह — नाच को अपने आप उठने दो, तुम्हारे भीतर से बहने दो। इतने पूरे डूब जाओ कि नाचने वाला खो जाए, बस नाच की एक लहर रह जाए। यही चरम क्षण है — जहाँ तुम नहीं हो, सिर्फ़ ऊर्जा का उत्सव है। दूसरा चरण — बीस मिनट। जैसे ही संगीत रुके, तुम भी रुक जाओ और तुरंत लेट जाओ — बिलकुल शांत, मौन, स्थिर। आँखें बंद। जो ऊर्जा नाच में जागी थी, अब वह भीतर शांत झील की तरह फैल रही है। कुछ मत करो, बस लेटे रहो और उस तरंग को भीतर बैठने दो। यह विश्राम उतना ही गहरा है जितना नाच गहरा था — एक ही सिक्के के दो पहलू। तीसरा चरण — पाँच मिनट उत्सव। उठो, और फिर से नाचो — पर अब आभार से, धन्यवाद से। जीवन के इस क्षण के लिए, इस शरीर के लिए, इस अस्तित्व के लिए। प्रसन्न होकर नाचो। नटराज का सार — नाच इतना गहरा हो जाए कि करने वाला बचे ही नहीं, और फिर उस शून्य में पूरी तरह विश्राम कर लो। यही नृत्य से समाधि तक का पुल है। तैयार हो? तो नाचने दो भीतर के नटराज को।",
+  gourishankar: "गौरीशंकर ध्यान का नाम एवरेस्ट के संस्कृत नाम से है — गौरीशंकर, सबसे ऊँचा शिखर। यह ध्यान भी तुम्हें भीतर के उसी शिखर तक ले जाता है, जहाँ मन की हवा रुक जाती है। यह रात के लिए सुंदर है। पहला चरण तुम्हें इतना शिथिल कर देता है, मानो किसी नशे में हो — पर यह नशा प्राण-ऊर्जा का है। एक घंटा, चार चरण, हर एक पंद्रह मिनट। पहला चरण — पंद्रह मिनट विशेष श्वास। आँखें बंद। नाक से पूरी, गहरी साँस भीतर भरो — फेफड़ों को पूरा भर दो। फिर साँस को जितनी देर सहज रोक सको, रोको। फिर मुँह से धीरे-धीरे पूरी बाहर निकालो, और बाहर खाली में भी थोड़ी देर रुको। फिर से भरो। यह धीमा, गहरा श्वास-चक्र तुम्हारे रक्त में, मस्तिष्क में एक नई ताज़गी, एक हल्की मादकता भर देता है। बिना जल्दबाज़ी के, अपनी सहज सीमा में करो — कोई ज़बरदस्ती नहीं। दूसरा चरण — पंद्रह मिनट कोमल दृष्टि। एक छोटी जलती लौ या मद्धम रोशनी पर आँखें टिका दो, पलक यथासंभव न झपकाओ। बस देखते रहो — उस रोशनी में डूब जाओ। पलक झपके भी तो ठीक है, फिर लौट आओ। इस एकटक देखने में विचार अपने आप थमने लगते हैं, मन एक बिंदु पर ठहर जाता है। तीसरा चरण — पंद्रह मिनट लतीहान। खड़े हो जाओ, आँखें बंद, और शरीर को ढीला छोड़ दो — इतना ढीला कि वह अपने आप हिलने लगे। तुम हिलाओ मत; होने दो। शरीर जिधर बहना चाहे बहे, झुके, घूमे, डोले। तुम सिर्फ़ अनुमति दो और देखते रहो। यह शरीर का अपना ज्ञान है, जो जागकर उसे सहज गति देता है। चौथा चरण — पंद्रह मिनट लेट जाओ, स्थिर, मौन। आँखें बंद। सब रुक जाए। अब कुछ करना नहीं, कहीं जाना नहीं। उस ऊँचे शिखर के मौन में बस पड़े रहो, जहाँ कोई विचार नहीं पहुँचता। गौरीशंकर का सार — साँस से शरीर को रसमय करना, दृष्टि से मन को थामना, लतीहान से शरीर को मुक्त करना, और अंत में पूर्ण मौन में डूब जाना। तैयार हो? तो चढ़ें भीतर के शिखर पर।",
+  mandala: "मंडल ध्यान एक ऊर्जा का वर्तुल बनाता है — मंडल यानी घेरा, वर्तुल। हर चरण ऊर्जा को इकट्ठा करके केंद्र की ओर मोड़ता है। यह विधि शरीर के केंद्र, नाभि को जगाती है और बिखरी हुई ऊर्जा को एक बिंदु पर ले आती है। एक घंटा, चार चरण, हर एक पंद्रह मिनट। पहला चरण — पंद्रह मिनट एक ही जगह दौड़ो, घुटनों को जितना ऊँचा उठा सको उतना ऊँचा उठाते हुए। आँखें खुली। गहरी, सम साँस लेते रहो। यह दौड़ शरीर में सोई हुई ऊर्जा को जगा देती है, उसे ऊपर की ओर धकेलती है। थको तो भी थोड़ा और — पर अपनी सहज सीमा में रहो। दूसरा चरण — पंद्रह मिनट बैठ जाओ, आँखें बंद, मुँह खुला और ढीला। अब कमर से ऊपर के शरीर को झुलाओ — एक झंझावात की तरह आगे-पीछे, इधर-उधर, जैसे तेज़ हवा में बाँस झूमता है। पेट से, नाभि से यह झूलना उठे। पहले चरण में जो ऊर्जा जागी, वह अब केंद्र पर आकर मथने लगती है। तीसरा चरण — पंद्रह मिनट पीठ के बल लेट जाओ, आँखें खोलो, और अब सिर्फ़ आँखों की पुतलियों को घुमाओ — घड़ी की दिशा में बड़े गोल घेरे में। सिर स्थिर, सिर्फ़ आँखें घूमें, जितनी पूरी गोलाई बना सको। मुँह खुला, जबड़ा ढीला, साँस कोमल। यह आँखों की गति बिखरी हुई ऊर्जा को इकट्ठा करके तीसरे नेत्र पर, माथे के केंद्र पर ले आती है। चौथा चरण — पंद्रह मिनट आँखें बंद, बिलकुल स्थिर लेटे रहो। सब रुक जाए। जो ऊर्जा का वर्तुल बना है, उसे भीतर बसने दो। बस मौन में पड़े रहो, साक्षी मात्र। मंडल का सार — दौड़ से जगाना, झूलने से केंद्र पर लाना, आँखों की गति से तीसरे नेत्र पर इकट्ठा करना, और मौन में उसे थिर होने देना। तैयार हो? तो बनाएँ भीतर ऊर्जा का मंडल।",
+  devavani: "देवावाणी का अर्थ है — दैवी वाणी, वह भाषा जो मन से नहीं, किसी अनजाने स्रोत से उतरती है। इसे लतीहान ध्यान भी कहते हैं। इसमें तुम अर्थहीन ध्वनियाँ बोलते हो — कोई भाषा नहीं जो तुम जानते हो, बस ध्वनियाँ जो अपने आप बहें। यह मन को बिलकुल शांत कर देती है, जैसे किसी बच्चे को माँ की लोरी सुला देती है। यह सोने से पहले करने पर गहरी, शांत नींद आती है। एक घंटा, चार चरण, हर एक पंद्रह मिनट। आँखें पूरे समय बंद। पहला चरण — पंद्रह मिनट चुप बैठो, आँखें बंद, हाथ गोद में। बस मौन में बैठे रहो, भीतर जो भी चल रहा है उसे शांत होने दो, बैठने दो। एक प्रतीक्षा, एक खुलापन। दूसरा चरण — पंद्रह मिनट अर्थहीन ध्वनियाँ शुरू करो — ला-ला, गा-गा, बा-दा, कुछ भी — जो कोई जानी-पहचानी भाषा न हो। पहले शायद बनाकर शुरू करना पड़े, पर जल्दी ही ध्वनियाँ अपने आप बहने लगेंगी, जैसे कोई छोटा बच्चा अपनी ही तुतली बोली में बोलता है। उन्हें बहने दो — कभी ऊँची, कभी धीमी, कभी हँसती, कभी रोती। मन से मत बोलो, ध्वनि को अपने से उठने दो। यह बकबक करने वाले मन को थका देती है, खाली कर देती है। तीसरा चरण — पंद्रह मिनट खड़े हो जाओ और ध्वनियों के साथ शरीर को भी बहने दो। अब वाणी और गति एक साथ — शरीर जैसे चाहे डोले, झुके, हाथ उठें, घूमें। एक कोमल पागलपन, पर भीतर से सहज। ध्वनि और गति मिलकर तुम्हें और गहरे खाली कर देती हैं। चौथा चरण — पंद्रह मिनट लेट जाओ, मौन, स्थिर, आँखें बंद। सब थम जाए। अब वह गहरी शांति उतरती है जो खाली हुए मन में ही उतर सकती है। बस पड़े रहो, इस मौन में घुल जाओ। देवावाणी का सार — अर्थहीन वाणी से मन का बोझ उतर जाता है, और पीछे एक निर्दोष, बच्चे जैसा मौन रह जाता है। तैयार हो? तो उतरने दो भीतर की देवावाणी को।",
+  nomind: "अ-मन, यानी नो-माइंड, ओशो की एक अनूठी विधि है। मन निरंतर बोलता रहता है — एक भीतरी बकबक जो कभी रुकती नहीं। इस ध्यान में हम उस बकबक को बाहर उगल देते हैं, और जब वह पूरी तरह बाहर निकल जाती है, तो भीतर वह मौन बचता है जो मन के पार है। यह एक प्रयोग के रूप में इक्कीस दिन लगातार करने पर बहुत गहरा उतरता है। यह एक घंटे का है, दो बराबर चरणों में — तीस मिनट और तीस मिनट। आँखें बंद। पहला चरण — तीस मिनट जिबरिश, यानी अर्थहीन बकवास। ज़ोर से, बेतुकी, पागल आवाज़ें और शब्द बोलो — किसी भी भाषा में नहीं, बस ऊटपटाँग ध्वनियाँ। जो भी मन में कूड़ा भरा है, उसे आवाज़ बनाकर बाहर फेंको। हाथ हिलाओ, चेहरा बनाओ, जैसे किसी अनजानी ज़बान में झगड़ा कर रहे हो, गा रहे हो, रो रहे हो। कुछ रोको मत, कुछ अर्थपूर्ण मत बोलो। यह मन को उसके ही खेल में हरा देता है — जो विचार भीतर घूम रहे होते उन्हें ध्वनि में बदलकर बाहर निकाल दो। जितना पूरा उँडेलोगे, उतने खाली हो जाओगे। बीच-बीच में रुक मत जाओ — मन फिर भरने लगेगा, इसलिए लगातार उगलते रहो। दूसरा चरण — तीस मिनट गहरा मौन। बिलकुल स्थिर बैठो, आँखें बंद, शरीर शांत। अब कुछ नहीं करना — न बोलना, न करना, न सोचने से लड़ना। जिबरिश ने मन को खाली कर दिया है; अब उस खालीपन में बस रहो। विचार आएँ तो उन्हें आने-जाने दो, उनसे उलझो मत, बस साक्षी रहो। धीरे-धीरे एक गहरा सन्नाटा उतरेगा — वही नो-माइंड है, मन के पार की अवस्था। अ-मन का सार बहुत सीधा है — पहले मन को पूरा उगल दो, फिर उस खाली आकाश में मौन होकर बैठ जाओ। बोलना सफ़ाई है, मौन पुरस्कार है। तैयार हो? तो उगल दो भीतर का सारा शोर।",
+  vipassana: "विपस्सना गौतम बुद्ध की दी हुई विधि है — शायद पृथ्वी पर सबसे ज़्यादा लोगों ने इसी से जागरण पाया है। यह बहुत सरल है, और इसीलिए बहुत गहरी। इसमें कुछ करना नहीं — बस साँस को देखना है। न साँस बदलनी है, न उस पर कोई नियंत्रण — सिर्फ़ साक्षी होना है। यह सत्र चालीस मिनट का है, और पूरे समय बस एक ही काम — होश। बैठ जाओ, रीढ़ सीधी पर तनी हुई नहीं, शरीर शिथिल पर सजग। आँखें कोमलता से बंद। और अब अपनी सहज साँस को देखना शुरू करो। दो रास्ते हैं, जो सहज लगे चुन लो। पहला — नाक के उस सिरे पर ध्यान रखो जहाँ साँस भीतर जाती और बाहर आती है। उस हल्के स्पर्श को महसूस करते रहो — आती हुई साँस की ठंडक, जाती हुई साँस की गरमी। बस यही देखते रहो। दूसरा — पेट पर, नाभि के पास ध्यान रखो, जहाँ साँस के साथ पेट उठता और गिरता है। उस उठने और गिरने को चुपचाप देखते रहो। उठना… गिरना… उठना… गिरना। मन बार-बार भागेगा — किसी विचार में, किसी याद में, किसी योजना में खो जाएगा। यह स्वाभाविक है, इससे लड़ो मत, अपने को दोष मत दो। जैसे ही याद आए कि मैं भटक गया, कोमलता से, बिना किसी झुंझलाहट के, वापस साँस पर लौट आओ। यही लौटना ही साधना है — हर बार लौटना तुम्हारे होश को मज़बूत करता है। हज़ार बार भटको, हज़ार बार लौट आओ। न साँस गिनना है, न कोई शब्द दोहराना — बस देखना, सिर्फ़ देखना। धीरे-धीरे विचार कम होंगे, अंतराल बढ़ेंगे, और उन अंतरालों में वह शांति झलकेगी जो तुम्हारा असली स्वभाव है। साँस और साक्षी के बीच जो जगह है, वहीं तुम्हारा घर है। विपस्सना का सार — कुछ करना नहीं, सिर्फ़ जागकर साँस को देखना। इसी सादगी में बुद्धत्व छिपा है। तैयार हो? तो बैठ जाओ, और बस देखो।",
+  whirling: "घूर्णन ध्यान सूफ़ी फ़कीरों की विधि है — वही जिसे मौलाना रूमी ने जिया और जिससे दरवेश घूमते हैं। घूमना मनुष्य की सबसे पुरानी ध्यान-विधियों में से एक है। जब तुम घूमते हो, तो एक घड़ी आती है जब घूमने वाला केंद्र स्थिर हो जाता है और सिर्फ़ परिधि घूमती रहती है। तुम चक्र की धुरी बन जाते हो — गति के बीच एक अचल बिंदु। यह साठ मिनट का है, दो चरणों में। आँखें खुली रहें, पर किसी चीज़ पर टिकें नहीं — खुली पर देखती हुई नहीं। पहला चरण — लगभग पैंतालीस मिनट घूमना। बाएँ हाथ की दिशा में, यानी घड़ी की उल्टी दिशा में घूमना शुरू करो। दायाँ हाथ ऊपर की ओर, हथेली आकाश की ओर खुली — ग्रहण करती हुई; बायाँ हाथ नीचे की ओर, हथेली ज़मीन की ओर — देती हुई। तुम आकाश और धरती के बीच एक सेतु हो, जिसमें से ऊर्जा बहती है। धीरे शुरू करो, फिर अपने आप गति बढ़ने दो। शरीर को घूमने दो, तुम सिर्फ़ केंद्र में रहो। चक्कर आएँ तो भी घूमते रहो — शरीर जल्दी ही अपना संतुलन पा लेता है। अगर गिरने जैसा लगे, तो पेट के बल ज़मीन पर लेट जाओ, मानो किसी शिशु की तरह माँ-धरती से लिपट गए। दूसरा चरण — लगभग पंद्रह मिनट विश्राम। जब घूमना बंद हो, तुरंत पेट के बल ज़मीन पर लेट जाओ — पेट और धरती मिल जाएँ, आँखें बंद। ऐसे, जैसे तुम धरती की गोद में समा रहे हो, अपनी सारी ऊर्जा उसे लौटा रहे हो। बिलकुल स्थिर, मौन पड़े रहो। जो भँवर भीतर बना था, वह अब शांत झील बन रहा है। एक बात ध्यान रहे — घूर्णन खाली पेट करना, भोजन के तीन घंटे बाद। और घूमने को एक करतब मत बनाओ; यह प्रदर्शन नहीं, प्रार्थना है। घूर्णन का सार — गति में अचल केंद्र को पाना, और फिर धरती में पूरी तरह घुल जाना। तैयार हो? तो घूमने दो, और भीतर के स्थिर बिंदु को खोज लो।",
+  evening: "यह संध्या-सत्र, ध्यान-शिविर की एक सुंदर परंपरा है — दिन के अंत में सब साथ बैठकर मन को उँडेलते हैं, फिर मौन में डूबते हैं, और फिर उत्सव में फूट पड़ते हैं। यह तीन चरणों में है, और मन को रात की गहरी शांति के लिए तैयार करता है। आँखें बंद रखो। पहला चरण — लगभग दस मिनट जिबरिश, अर्थहीन बकवास। दिन भर जो भी भीतर इकट्ठा हुआ — हर विचार, हर चिंता, हर अधूरी बात — उसे बेतुकी आवाज़ों में बदलकर बाहर फेंक दो। किसी भाषा में नहीं, बस ऊटपटाँग ध्वनियाँ, हाव-भाव, पागलपन। मन का सारा कूड़ा उगल दो, ताकि भीतर जगह बने। कुछ रोको मत, बहने दो। दूसरा चरण — लगभग बीस मिनट गहरा मौन। बिलकुल स्थिर बैठो, आँखें बंद, शरीर शांत। जिबरिश ने जगह बना दी है; अब उस खाली जगह में बस रहो। विचार आएँ-जाएँ, तुम साक्षी रहो — न पकड़ो, न धकेलो। धीरे-धीरे एक गहरा सन्नाटा उतरेगा, दिन की थकान घुल जाएगी, और एक शीतल शांति भीतर भर जाएगी। यही इस सत्र का हृदय है। तीसरा चरण — लगभग पंद्रह मिनट उत्सव। उठो, और कृतज्ञता से नाचो, गाओ, झूमो। इस दिन के लिए, इस जीवन के लिए, इस संग-साथ के लिए धन्यवाद। मौन के बाद का यह उत्सव और भी मीठा होता है, क्योंकि अब वह किसी गहराई से उठ रहा है। संध्या-सत्र का सार — उगलना, फिर मौन, फिर उत्सव। दिन को धन्यवाद के साथ विदा करो, और रात को खुले, हलके हृदय से गले लगाओ। तैयार हो? तो बैठें साथ, इस संध्या में।",
+};
+
+function startCampIntro(type,idx){
+  const c=CAMPS[type]; const flat=flatSessions(type); const s=flat[idx];
+  const newDay = idx===0 || flat[idx].dayIndex!==(flat[idx-1]?flat[idx-1].dayIndex:-1);
+  const intros=[];
+  if(idx===0 && c.intro) intros.push(c.intro);
+  if(newDay && c.days[s.dayIndex].intro) intros.push(c.days[s.dayIndex].intro);
+  if(s.bridge) intros.push(s.bridge);
+  if(EXPLAIN[s.med]) intros.push(EXPLAIN[s.med]);
+  bridgeOverlay({
+    k:c.days[s.dayIndex].n||"एक-दिवसीय शिविर",
+    h: newDay && c.days[s.dayIndex].n ? c.days[s.dayIndex].n : MEDS[s.med].name,
+    p: (s.bridge||"")+" — परिचय सुनो, फिर ‘शुरू करें’ दबाओ।",
+    speakText: intros,
+    actLabel:MEDS[s.med].name+" शुरू करें",
+    onAct:()=>runCampSession(type,idx), auto:true,
+  });
+}
+function runCampSession(type,idx){
+  const flat=flatSessions(type); const s=flat[idx];
+  startMeditation(s.med,{camp:type, idx, total:flat.length, restAfter:s.rest});
+}
+
+/* bridge / completion overlay */
+/* visible auto-advance: a progress fill sweeps the button, then it presses itself.
+   tapping the button (or navigating away) fires/cancels immediately. */
+let activeCountdown=null;
+function cancelCountdown(){ if(activeCountdown){ try{activeCountdown();}catch(e){} activeCountdown=null; } }
+function armCountdown(btn, secs, action){
+  cancelCountdown();
+  if(!btn){ action&&action(); return; }
+  let done=false, t=null;
+  let fill=btn.querySelector(".cfill");
+  if(!fill){ fill=document.createElement("span"); fill.className="cfill"; btn.appendChild(fill); }
+  btn.classList.add("counting");
+  fill.style.transition="none"; fill.style.width="0%"; void fill.offsetWidth;
+  fill.style.transition="width "+secs+"s linear"; fill.style.width="100%";
+  const clean=()=>{ if(t){clearTimeout(t);t=null;} btn.classList.remove("counting"); if(fill){fill.style.transition="none"; fill.style.width="0%";} if(activeCountdown===canceller) activeCountdown=null; };
+  const fire=()=>{ if(done)return; done=true; clean(); action&&action(); };
+  const canceller=()=>{ done=true; clean(); };
+  t=setTimeout(fire, secs*1000);
+  btn.onclick=fire;
+  activeCountdown=canceller;
+}
+let overlayGen=0;
+function bridgeOverlay({k,h,p,speakText,actLabel,onAct,secLabel,onSec,rest,auto}){
+  const myGen=++overlayGen;
+  $("#veilK").textContent=k||"";
+  $("#veilH").textContent=h||"";
+  $("#veilP").textContent=p||"";
+  $("#veilRest").textContent="";
+  let advanced=false;
+  const clearAuto=()=>cancelCountdown();
+  const acts=$("#veilActs"); acts.innerHTML="";
+  const a=document.createElement("button"); a.className="btn"; const aLab=document.createElement("span"); aLab.textContent=actLabel; a.appendChild(aLab);
+  const go=()=>{ if(advanced)return; advanced=true; clearAuto(); stopSequence(); $("#veil").classList.remove("on"); onAct&&onAct(); };
+  a.onclick=go;
+  acts.appendChild(a);
+  if(secLabel){ const b=document.createElement("button"); b.className="btn sec"; b.textContent=secLabel;
+    b.onclick=()=>{ advanced=true; clearAuto(); stopSequence(); $("#veil").classList.remove("on"); onSec&&onSec(); }; acts.appendChild(b); }
+  $("#veil").classList.add("on");
+  unlockAudio();
+  const armNow=()=>{ if(auto && !advanced && myGen===overlayGen && $("#veil").classList.contains("on")) armCountdown(a, 6, go); };
+  if(speakText){ speakSequence(speakText).then(armNow); }
+  else if(auto){ armNow(); }
+  if(rest&&rest>0) startRestCountdown(rest);
+}
+let restT=null;
+function startRestCountdown(min){
+  clearInterval(restT); let left=min*60;
+  const el=$("#veilRest");
+  const tick=()=>{ el.textContent="सुझाया विश्राम · "+fmt(left)+" — या जब तैयार हो जारी रखो"; if(left<=0){clearInterval(restT);el.textContent="जब तैयार हो।";} left--; };
+  tick(); restT=setInterval(tick,1000);
+}
+
+/* ---------- single meditation ---------- */
+function startSingle(id){
+  unlockAudio();
+  const m=MEDS[id];
+  bridgeOverlay({
+    k:"एकल ध्यान", h:m.name, p:m.when+"। "+m.blurb+" — परिचय सुनो, फिर ‘शुरू करें’ दबाओ।",
+    speakText:EXPLAIN[id]?[EXPLAIN[id]]:"", actLabel:m.name+" शुरू करें",
+    onAct:()=>startMeditation(id,{single:true}), auto:true,
+  });
+}
+
+/* ============================================================
+   PLAYER ENGINE
+   ============================================================ */
+const motionColors={
+  breath:"#e0883a", cathartic:"#d9553f", shake:"#e0663c", dance:"#e8a33d",
+  hum:"#e9c46a", still:"#caa24e", gaze:"#ead9a0", gibberish:"#d9663f",
+  celebrate:"#f0c25a", run:"#e0883a",
+};
+function motionColor(m){return motionColors[m]||"#e0883a";}
+const orbAnim={
+  breath:["orbBreath","7s"], cathartic:["orbPulseFast","0.9s"], shake:["orbShake","0.5s"],
+  dance:["orbPulse","1.5s"], hum:["orbHum","3.4s"], still:["orbStill","11s"],
+  gaze:["orbGaze","5s"], gibberish:["orbPulseFast","0.7s"], celebrate:["orbCelebrate","1.1s"],
+  run:["orbPulse","1.1s"],
+};
+
+let P=null; // player state
+const PROG_C = 2*Math.PI*132;
+$("#prog").style.strokeDasharray=PROG_C;
+
+function startMeditation(id,ctx={}){
+  ensureAudio(); unlockAudio();
+  const m=MEDS[id];
+  P={
+    id, m, ctx,
+    stages:m.stages,
+    si:-1,
+    stageStart:0, pausedAccum:0, pauseStart:0, paused:false,
+    totalDur:m.stages.reduce((a,s)=>a+s.min*60,0),
+    elapsedBefore:0,
+    firedMids:new Set(),
+  };
+  // header
+  $("#pDeva").textContent=m.deva;
+  $("#pName").textContent=m.name;
+  if(ctx.camp){ $("#pSess").textContent="सत्र "+(ctx.idx+1)+" / "+ctx.total; }
+  else { $("#pSess").textContent=m.when; }
+  // dots
+  const dots=$("#dots"); dots.innerHTML="";
+  m.stages.forEach(()=>{const i=document.createElement("i");dots.appendChild(i);});
+  $("#player").classList.add("on");
+  document.body.style.overflow="hidden";
+  $("#pauseBtn").textContent="❚❚"; 
+  enterStage(0, true);
+  loopStart();
+  startBed(id);
+}
+function enterStage(si, first){
+  P.si=si; const st=P.stages[si];
+  P.firedMids=new Set();
+  P.elapsedBefore=P.stages.slice(0,si).reduce((a,s)=>a+s.min*60,0);
+  P.stageStart=performance.now(); P.pausedAccum=0; P.pauseStart=0;
+  // visuals
+  const col=motionColor(st.motion);
+  document.documentElement.style.setProperty("--orb",col);
+  $("#sky2").style.setProperty("--orb",col);
+  $("#prog").style.stroke=col;
+  const [an,dur]=orbAnim[st.motion]||["orbBreath","7s"];
+  const orb=$("#orb");
+  orb.style.animation="none"; void orb.offsetWidth;
+  orb.style.animation=`${an} ${dur} ease-in-out infinite`;
+  $("#stLabel").textContent=st.label;
+  $("#stSub").textContent=st.sub||"";
+  // dots state
+  $$("#dots i").forEach((d,i)=>{d.className=i<si?"past":i===si?"cur":"";});
+  // caption + cue
+  setCaption(st.cue);
+  // speak opening cue (slightly after the gong on transitions)
+  const delay=first?500:950;
+  setTimeout(()=>{ if(P&&P.si===si) speakCue(st.cue); }, delay);
+}
+function speakCue(text){ setCaption(text); speak(text); }
+function setCaption(text){
+  const el=$("#caption");
+  if(!cfg.caps){ el.style.opacity=0; return; }
+  el.style.opacity=0;
+  setTimeout(()=>{ el.textContent=text; el.style.opacity=1; },220);
+}
+
+let rafId=null;
+function loopStart(){ if(rafId) clearInterval(rafId); tick(); rafId=setInterval(tick,250); }
+function tick(){
+  if(!P){return;}
+  if(!P.paused){
+    const now=performance.now();
+    const elapsed=(now-P.stageStart-P.pausedAccum)/1000;
+    const st=P.stages[P.si];
+    const stageDur=st.min*60;
+    const remStage=stageDur-elapsed;
+    // ring
+    const prog=Math.min(1,Math.max(0,elapsed/stageDur));
+    $("#prog").style.strokeDashoffset=PROG_C*(1-prog);
+    $("#stTime").textContent=fmt(remStage);
+    const totalElapsed=P.elapsedBefore+Math.min(elapsed,stageDur);
+    $("#stOf").textContent="चरण "+(P.si+1)+" / "+P.stages.length+"  ·  "+fmt(P.totalDur-totalElapsed)+" शेष";
+    // mids
+    if(st.mid) st.mid.forEach((md,i)=>{
+      if(elapsed>=md.at && !P.firedMids.has(i)){ P.firedMids.add(i); speakCue(md.text); }
+    });
+    // boundary
+    if(remStage<=0){
+      if(P.si>=P.stages.length-1){ finishMeditation(); return; }
+      gong(1);
+      enterStage(P.si+1,false);
+    }
+  }
+}
+
+function pauseToggle(){
+  if(!P)return;
+  if(!P.paused){
+    P.paused=true; P.pauseStart=performance.now();
+    try{sharedAudio.pause();}catch(e){} if("speechSynthesis" in window)speechSynthesis.pause();
+    $("#pauseBtn").textContent="▶";
+    $("#orb").style.animationPlayState="paused";
+    pauseBed();
+  }else{
+    P.paused=false; P.pausedAccum+=performance.now()-P.pauseStart;
+    try{sharedAudio.play();}catch(e){} if("speechSynthesis" in window)speechSynthesis.resume();
+    $("#pauseBtn").textContent="❚❚";
+    $("#orb").style.animationPlayState="running";
+    resumeBed();
+  }
+}
+function seekBedTo(sec){ try{ if(bed && bed.getAttribute("src")){ const d=bed.duration; bed.currentTime=(isFinite(d)&&d>0)?Math.min(sec,Math.max(0,d-1)):sec; } }catch(e){} }
+function skipStage(){
+  if(!P)return;
+  stopSpeak();
+  if(P.si>=P.stages.length-1){ finishMeditation(); return; }
+  gong(1); enterStage(P.si+1,false);
+  seekBedTo(P.elapsedBefore);   // jump the music to this stage's place in the track
+}
+function exitPlayer(){
+  clearInterval(rafId); rafId=null;
+  stopSpeak(); stopBed();
+  $("#player").classList.remove("on");
+  document.body.style.overflow="";
+  const ctx=P?P.ctx:{}; P=null;
+  return ctx;
+}
+
+function finishMeditation(){
+  const m=P.m; const ctx=P.ctx;
+  gong(3);
+  clearInterval(rafId); rafId=null;
+  $("#player").classList.remove("on");
+  document.body.style.overflow="";
+  P=null; stopSpeak(); stopBed();
+
+  if(ctx.daily){
+    setTimeout(()=>bridgeOverlay({
+      k:"पूर्ण", h:m.name+" पूर्ण", p:"कुछ क्षण इसमें बैठो, फिर हम आगे बढ़ते हैं।",
+      speakText:"", auto:true, actLabel:"आगे ▸",
+      onAct:()=>{ $("#veil").classList.remove("on"); runDaily(ctx.idx+1); }
+    }),700);
+    return;
+  }
+
+  if(ctx.single){
+    setTimeout(()=>bridgeOverlay({
+      k:"पूर्ण", h:m.name+" पूर्ण", p:"कुछ मिनट मौन रहो और इसे बैठ जाने दो। जब तैयार हो।",
+      speakText:"", actLabel:"वापस", onAct:()=>{ $("#veil").classList.remove("on"); show("home"); }
+    }),700);
+    return;
+  }
+  // camp: mark done, offer next
+  const type=ctx.camp; const flat=flatSessions(type);
+  const done=getDone(type); done.add(ctx.idx); setDone(type,done);
+  const nextIdx=ctx.idx+1;
+  const integration="सुंदर। जो बचा है उसमें थोड़ी देर बैठो। संसार में लौटने की जल्दी मत करो। मौन को तुम्हें थामे रहने दो।";
+  if(nextIdx>=flat.length){
+    const closeWords="शिविर पूरा हुआ। पर ध्यान कोई ऐसी चीज़ नहीं जो समाप्त हो जाए — इस साक्षीभाव को अपने साधारण दिन में साथ ले चलो। चलते हुए, खाते हुए, सोते हुए इसमें रहो। बुद्धक्षेत्र तुम्हारे साथ चलता है।";
+    setTimeout(()=>bridgeOverlay({
+      k:"शिविर पूर्ण", h:"तुम आ गए", p:closeWords,
+      speakText:integration+"  "+closeWords, actLabel:"घर लौटो",
+      onAct:()=>{ $("#veil").classList.remove("on"); openCamp(type); }
+    }),700);
+    return;
+  }
+  const next=flat[nextIdx]; const nm=MEDS[next.med];
+  setTimeout(()=>bridgeOverlay({
+    k:"सत्र पूर्ण", h:m.name+" पूर्ण",
+    p:"आगे: "+nm.name+" — "+next.clock+"। थोड़ा ठहरो — फिर हम आगे बढ़ते हैं।",
+    speakText:integration, auto:true,
+    actLabel:nm.name+" · जारी रखो", onAct:()=>{ clearInterval(restT); startCampIntro(type,nextIdx); },
+    secLabel:"शिविर रोको", onSec:()=>{ clearInterval(restT); openCamp(type); }
+  }),700);
+}
+
+
+/* ============================================================
+   DAILY full-day shivir — runs every block hands-free
+   ============================================================ */
+const TANTRA1 = "तंत्र की एक सरल विधि — साँसों के बीच के ठहराव को देखना। आराम से बैठ जाओ, रीढ़ सीधी, आँखें कोमलता से बंद। सहज साँस लो, उसे बदलो मत। जब साँस पूरी भीतर आ जाए, तो एक क्षण के लिए वह अपने आप ठहरती है — उस छोटे से ठहराव को देखो। फिर साँस बाहर जाती है, और जब पूरी बाहर निकल जाए, तो फिर एक ठहराव आता है — उसे भी देखो। साँस को खींचो मत, रोको मत; सिर्फ़ उन दो ठहरावों को पहचानो — भीतर भरने के बाद, और बाहर खाली होने के बाद। इन्हीं अंतरालों में, जहाँ साँस नहीं है, वहाँ तुम्हारा असली स्वभाव झलकता है। बस इन खाली क्षणों में बार-बार लौटते रहो। विचार आएँ तो उन्हें आने-जाने दो, और कोमलता से फिर उसी ठहराव पर लौट आओ। अब कुछ देर इसी में डूबे रहो — साँस, ठहराव, साँस, ठहराव — और उस मौन को अपने भीतर फैलने दो।";
+
+const DAILY = [
+  {t:"7:00",  type:"open",  name:"स्वागत · परिचय",
+    dir:"बुद्धक्षेत्र में तुम्हारा स्वागत है। आज का पूरा दिन ध्यान को समर्पित है — भोर के तूफ़ान से रात के मौन तक। हर सत्र में पूरे प्राण से उतरो, बीच के विरामों में अपने साथ रहो, हल्का खाओ, और जहाँ तक हो सके मौन बनाए रखो। चलो, साथ चलें।"},
+  {t:"7:15",  type:"med", med:"dynamic", name:"डायनैमिक ध्यान",
+    dir:"दिन की शुरुआत डायनैमिक से। खाली पेट, ढीले कपड़े, आँखें बंद। रात और पुराने को बाहर फेंको, और ताज़ा होकर उठो।"},
+  {t:"8:15",  type:"break", name:"नाश्ता", min:60, food:true},
+  {t:"9:15",  type:"audio", name:"ओशो श्रवण", archiveId:"HindiAudio-OshoPravashanOdioMp3", min:60,
+    dir:"अब कुछ देर ओशो को सुनो — सिर्फ़ सुनना, समझने की कोशिश नहीं। शब्दों को बहने दो, और जहाँ शब्द रुकें वहाँ मौन में बैठ जाओ। आँखें बंद, शरीर शिथिल।"},
+  {t:"10:15", type:"break", name:"जल-विराम", min:15},
+  {t:"10:30", type:"audio", name:"नो-डाइमेंशन्स", archiveId:"no-dimension", min:75,
+    dir:"नो-डाइमेंशन्स — एक सक्रिय ध्यान। संगीत के साथ हाथों और शरीर की गतियों में डूब जाओ, फिर घूमो, और अंत में रुककर मौन हो जाओ। संगीत तुम्हें ले चलेगा; बस उसके साथ पूरे प्राण से बहो।"},
+  {t:"11:45", type:"break", name:"जल-विराम", min:15},
+  {t:"12:00", type:"guided", med:"tantra1", name:"तंत्र-ध्यान", min:30},
+  {t:"12:30", type:"break", name:"भोजन", min:60, food:true},
+  {t:"13:30", type:"audio", name:"ओशो प्रवचन", archiveId:"HindiAudio-OshoPravashanOdioMp3", min:60,
+    dir:"भोजन के बाद, ओशो का प्रवचन। आराम से बैठो, रीढ़ सीधी, और सुनो — जैसे कोई गीत सुनते हो, अर्थ की पकड़ छोड़कर।"},
+  {t:"14:30", type:"audio", name:"प्रश्न-उत्तर", archiveId:"HindiAudio-OshoPravashanOdioMp3", min:30,
+    dir:"प्रश्न-उत्तर का समय। यदि भीतर कोई प्रश्न हो तो उसे मौन में रखो, और ओशो के उत्तरों को अपने ऊपर बरसने दो। जो उत्तर तुम्हारे प्रश्न का हो, वह अपने आप तुम्हें छू लेगा।"},
+  {t:"15:00", type:"break", name:"विराम", min:30},
+  {t:"15:30", type:"med", med:"kundalini", name:"कुंडलिनी ध्यान",
+    dir:"दिन भर का बोझ झाड़ने का समय। कुंडलिनी — काँपो, नाचो, ठहरो, और लेट जाओ। शरीर को ढीला छोड़ दो।"},
+  {t:"16:45", type:"break", name:"चाय", min:75},
+  {t:"18:00", type:"audio", name:"मिलन · नृत्य", archiveId:"osho-natraj_202605", min:20,
+    dir:"शाम का मिलन। साथ इकट्ठा होकर नाचो, झूमो, आनंद मनाओ — व्हाइट रोब की तैयारी में हृदय को खोलो।"},
+  {t:"18:20", type:"med", med:"evening", name:"व्हाइट रोब ब्रदरहुड",
+    dir:"व्हाइट रोब ब्रदरहुड — साथ बैठकर मन को उँडेलो, फिर गहरे मौन में डूबो, फिर उत्सव में फूट पड़ो।"},
+  {t:"19:20", type:"audio", name:"ओशो प्रवचन", archiveId:"HindiAudio-OshoPravashanOdioMp3", min:30,
+    dir:"दिन का अंतिम प्रवचन। मौन होकर सुनो, और इस संध्या को अपने भीतर बैठ जाने दो।"},
+  {t:"19:50", type:"close", name:"भोजन · विश्राम",
+    dir:"आज का शिविर पूरा हुआ। हल्का भोजन करो, मौन बनाए रखो, और इस साक्षीभाव के साथ सो जाओ। कल फिर भोर में मिलेंगे।"},
+];
+
+function fmtMS(s){ s=Math.max(0,Math.floor(s)); const m=Math.floor(s/60), ss=s%60; return m+":"+(ss<10?"0":"")+ss; }
+
+let dDay=1, dTotal=1, campToken=0, dailyTimers=[];
+let wakeLock=null, campActive=false;
+async function reqWake(){ try{ if(("wakeLock" in navigator) && document.visibilityState==="visible"){ wakeLock=await navigator.wakeLock.request("screen"); } }catch(e){} }
+function relWake(){ try{ if(wakeLock) wakeLock.release(); }catch(e){} wakeLock=null; }
+document.addEventListener("visibilitychange",()=>{ if(campActive && document.visibilityState==="visible") reqWake(); });
+function dT(id){ dailyTimers.push(id); return id; }
+function clrDailyTimers(){ dailyTimers.forEach(id=>{ clearTimeout(id); clearInterval(id); }); dailyTimers=[]; }
+function showReset(on){ const r=document.getElementById("campReset"); if(r) r.style.display=on?"flex":"none"; }
+function resetCamp(){
+  campToken++; clrDailyTimers(); cancelCountdown(); stopSequence(); stopSpeak(); stopBed();
+  try{ if(rafId){ clearInterval(rafId); rafId=null; } }catch(e){}
+  P=null; const pl=document.getElementById("player"); if(pl) pl.classList.remove("on");
+  $("#veil").classList.remove("on"); document.body.style.overflow="";
+  toast("शिविर शुरू से…"); dDay=1; runDaily(0);
+}
+function startDaily(total){ dTotal=total||1; dDay=1; campToken++; clrDailyTimers(); showReset(true); campActive=true; reqWake(); runDaily(0); }
+function runDaily(i){
+  cancelCountdown();
+  if(i>=DAILY.length){ if(dDay<dTotal){ dDay++; runDaily(0); } else { showReset(false); campActive=false; relWake(); show("home"); } return; }
+  const b=DAILY[i];
+  if(b.type==="break"){ runBreak(i); return; }
+  const isMed=b.type==="med";
+  const dayTag = dTotal>1 ? ("दिन "+dDay+"/"+dTotal+" · ") : "";
+  bridgeOverlay({
+    k: dayTag+b.t, h:b.name, p:b.dir||"",
+    speakText: isMed && EXPLAIN[b.med] ? [EXPLAIN[b.med]] : (b.dir ? [b.dir] : ""),
+    auto: b.type!=="close",
+    actLabel: b.type==="close" ? (dDay<dTotal?"अगला दिन ▸":"घर लौटो") : (isMed? b.name+" शुरू करें" : (b.type==="open"? "शुरू करें" : "आगे ▸")),
+    onAct:()=>{
+      if(b.type==="open"){ runDaily(i+1); }
+      else if(b.type==="close"){ if(dDay<dTotal){ dDay++; runDaily(0); } else { showReset(false); campActive=false; relWake(); show("home"); } }
+      else if(b.type==="med"){ startMeditation(b.med,{daily:true, idx:i}); }
+      else if(b.type==="guided"){ runGuided(i); }
+      else { runAudio(i); }
+    }
+  });
+}
+
+/* audio block: play an archive.org track (discourse / listening / active-music meditation) */
+function runAudio(i){
+  const b=DAILY[i];
+  $("#veilK").textContent=b.t; $("#veilH").textContent=b.name; $("#veilP").textContent=b.dir||"";
+  $("#veilRest").textContent="चल रहा है…";
+  const acts=$("#veilActs"); acts.innerHTML="";
+  let advanced=false;
+  const next=()=>{ if(advanced)return; advanced=true; bed.onended=null; stopBed(); $("#veil").classList.remove("on"); runDaily(i+1); };
+  const nx=document.createElement("button"); nx.className="btn"; const nl=document.createElement("span"); nl.textContent="आगे ▸ अगला"; nx.appendChild(nl);
+  nx.onclick=next; acts.appendChild(nx);
+  $("#veil").classList.add("on"); unlockAudio();
+  (async()=>{
+    try{
+      let url=b.url || (b.archiveId? await resolveArchiveUrl(b.archiveId):"");
+      if(!url){ veilTimer(b.min||30, next); return; }
+      bed.src=url; bed.loop=false; bed.volume=0.92; bed.currentTime=0;
+      bed.onended=()=>{ bed.onended=null; next(); };
+      bed.play().catch(()=>{ veilTimer(b.min||30, next); });
+    }catch(e){ veilTimer(b.min||30, next); }
+  })();
+}
+
+/* guided block: speak an original meditation, then sit in silence for the rest */
+function runGuided(i){
+  const b=DAILY[i];
+  $("#veilK").textContent=b.t; $("#veilH").textContent=b.name; $("#veilP").textContent="तंत्र की एक कोमल विधि — मार्गदर्शन सुनो, फिर मौन में बैठो।";
+  $("#veilRest").textContent="";
+  const acts=$("#veilActs"); acts.innerHTML="";
+  let advanced=false, gt=null;
+  const next=()=>{ if(advanced)return; advanced=true; if(gt)clearInterval(gt); stopSpeak(); $("#veil").classList.remove("on"); runDaily(i+1); };
+  const nx=document.createElement("button"); nx.className="btn"; const nl=document.createElement("span"); nl.textContent="आगे ▸"; nx.appendChild(nl);
+  nx.onclick=next; acts.appendChild(nx);
+  $("#veil").classList.add("on"); unlockAudio();
+  speakSequence([TANTRA1]).then(()=>{
+    let left=Math.max(60,(b.min||30)*60-180);
+    $("#veilRest").textContent=fmtMS(left);
+    gt=dT(setInterval(()=>{ left--; $("#veilRest").textContent=fmtMS(left); if(left<=0){ clearInterval(gt); gong(2); next(); } },1000));
+  });
+}
+
+/* break: sign off, count down, then a 1-minute bell call to return, then a welcome */
+function durPhrase(min){
+  min=Math.round(min||0);
+  if(min<60) return min+" मिनट";
+  const h=Math.floor(min/60), m=min%60;
+  return h+" घंटे"+(m?(" "+m+" मिनट"):"");
+}
+function clockPhrase(t){ // "9:15" -> "9 बजकर 15 मिनट" ; "13:30" -> 12-hour spoken
+  if(!t || t.indexOf(":")<0) return t||"";
+  let [h,m]=t.split(":").map(x=>parseInt(x,10));
+  if(isNaN(h)) return t;
+  const suffix = h<12 ? "सुबह" : (h<16?"दोपहर":(h<19?"शाम":"रात"));
+  let h12=h%12; if(h12===0) h12=12;
+  return suffix+" "+h12+(m?(" बजकर "+m+" मिनट"):" बजे");
+}
+function runBreak(i){
+  const b=DAILY[i];
+  const nextT=(DAILY[i+1]&&DAILY[i+1].t)?DAILY[i+1].t:"";
+  const durTxt=durPhrase(b.min);
+  const backTxt=nextT?(" ठीक "+clockPhrase(nextT)+" पर बुद्धक्षेत्र में वापस आ जाना।"):"";
+  const signoff=b.name+" का समय। उठो, थोड़ा हाथ-मुँह धो लो, पानी पी लो, ताज़ा हो जाओ"+(b.food?", और हल्का भोजन लो":"")+"। यह विराम "+durTxt+" का है।"+backTxt+" मौन बनाए रखो, और अपने साथ रहो। समय होने पर मैं तुम्हें घंटियों से बुला लूँगा।";
+  $("#veilK").textContent=b.t; $("#veilH").textContent=b.name+" — विराम";
+  $("#veilP").textContent=durTxt+" का विराम"+(nextT?(" · वापसी "+nextT+" बजे"):"");
+  const acts=$("#veilActs"); acts.innerHTML="";
+  let advanced=false, bt=null;
+  const endBreak=()=>{ if(advanced)return; advanced=true; if(bt)clearInterval(bt); returnCall(i+1); };
+  const skip=document.createElement("button"); skip.className="btn sec"; skip.textContent="विराम छोड़ो ▸"; skip.onclick=endBreak; acts.appendChild(skip);
+  $("#veil").classList.add("on"); unlockAudio();
+  speakSequence([signoff]);
+  let left=(b.min||15)*60;
+  $("#veilRest").textContent="विराम: "+fmtMS(left);
+  bt=dT(setInterval(()=>{ left--; $("#veilRest").textContent="विराम: "+fmtMS(left); if(left<=0){ clearInterval(bt); endBreak(); } },1000));
+}
+
+/* loud 1-minute call with bells to come back, then proceed to next block */
+function returnCall(nextIdx){
+  $("#veilH").textContent="वापस आओ"; $("#veilRest").textContent="";
+  const acts=$("#veilActs"); acts.innerHTML="";
+  const skip=document.createElement("button"); skip.className="btn sec"; skip.textContent="अभी शुरू करो ▸";
+  let fired=false, gi=null, to=null, c1=null, c2=null;
+  const proceed=()=>{ if(fired)return; fired=true; if(gi)clearInterval(gi); if(to)clearTimeout(to); if(c1)clearTimeout(c1); if(c2)clearTimeout(c2); $("#veil").classList.remove("on"); runDaily(nextIdx); };
+  skip.onclick=proceed; acts.appendChild(skip);
+  $("#veil").classList.add("on"); unlockAudio();
+  $("#veilP").textContent="घंटियाँ बज रही हैं — धीरे-धीरे लौट आओ।";
+  const callText="वापस आओ। सत्र शुरू होने वाला है। अपनी जगह पर आ जाओ, और तैयार हो जाओ।";
+  gong(3, cfg.callBell);
+  // bells through the 45 seconds (callBell volume)
+  gi=dT(setInterval(()=>{ if(!fired) gong(2, cfg.callBell); }, 5000));
+  // Osho calls twice
+  c1=dT(setTimeout(()=>{ if(!fired){ $("#veilP").textContent="सत्र शुरू होने वाला है — अपनी जगह पर आ जाओ।"; speakSequence([callText]); } }, 8000));
+  c2=dT(setTimeout(()=>{ if(!fired){ speakSequence([callText]); } }, 28000));
+  // auto-advance after 45 seconds
+  to=dT(setTimeout(proceed, 45000));
+}
+
+/* simple fallback timer shown in the veil when an audio track can't load */
+function veilTimer(min, done){
+  let left=(min||15)*60;
+  $("#veilRest").textContent=fmtMS(left);
+  const t=dT(setInterval(()=>{ left--; $("#veilRest").textContent=fmtMS(left); if(left<=0){ clearInterval(t); done&&done(); } },1000));
+}
+
+/* ---------- player controls ---------- */
+$("#pauseBtn").onclick=pauseToggle;
+$("#skipBtn").onclick=skipStage;
+$("#repeatBtn").onclick=()=>{ if(P){ stopSpeak(); speakCue(P.stages[P.si].cue); } };
+$("#pClose").onclick=()=>{
+  const ctx=exitPlayer();
+  if(ctx&&ctx.camp) openCamp(ctx.camp); else show("home");
+};
+
+/* ============================================================
+   SETTINGS WIRING
+   ============================================================ */
+function syncSettingsUI(){
+  $$("#voiceMode button").forEach(b=>b.classList.toggle("on",b.dataset.mode===cfg.mode));
+  $("#aiFields").style.display = cfg.mode==="ai" ? "block":"none";
+  $("#apiKey").value=cfg.apiKey;
+  $("#proxyUrl").value=cfg.proxy;
+  $("#gongSw").classList.toggle("on",cfg.gong);
+  $("#capSw").classList.toggle("on",cfg.caps);
+  $("#musicSw").classList.toggle("on",cfg.music);
+  $$("#voiceSeg button").forEach(b=>b.classList.toggle("on", b.dataset.vid===(cfg.voiceId||PRESET_VOICE_ID)));
+  $("#musicUrl").value = cfg.musicUrl;
+  $$("#speedSeg button").forEach(b=>b.classList.toggle("on", parseFloat(b.dataset.sp)===cfg.speed));
+  $$("#modelSeg button").forEach(b=>b.classList.toggle("on", b.dataset.fm===cfg.fishModel));
+  if($("#tempSlider")){ $("#tempSlider").value=cfg.temp; $("#tempVal").textContent=cfg.temp.toFixed(2); }
+  if($("#medBellSlider")){ $("#medBellSlider").value=cfg.medBell; $("#medBellVal").textContent=cfg.medBell.toFixed(2); }
+  if($("#callBellSlider")){ $("#callBellSlider").value=cfg.callBell; $("#callBellVal").textContent=cfg.callBell.toFixed(2); }
+  $("#prepScope").value = activeCamp || "one";
+}
+$$("#voiceMode button").forEach(b=>b.onclick=()=>{ cfg.mode=b.dataset.mode; saveCfg(); syncSettingsUI(); });
+$$("#voiceSeg button").forEach(b=>b.onclick=()=>{ cfg.voiceId=b.dataset.vid; saveCfg(); syncSettingsUI(); });
+$("#apiKey").oninput=e=>{cfg.apiKey=e.target.value.trim();saveCfg();};
+$("#musicSw").onclick=()=>{ cfg.music=!cfg.music; saveCfg(); syncSettingsUI(); if(!cfg.music) stopBed(); else if(P) startBed(P.id); };
+$("#proxyUrl").oninput=e=>{cfg.proxy=e.target.value.trim();saveCfg();};
+$("#musicUrl").oninput=e=>{cfg.musicUrl=e.target.value.trim();saveCfg(); if(P){ if(cfg.music) startBed(P.id); }};
+$$("#speedSeg button").forEach(b=>b.onclick=()=>{ cfg.speed=parseFloat(b.dataset.sp); saveCfg(); syncSettingsUI(); });
+$$("#modelSeg button").forEach(b=>b.onclick=()=>{ cfg.fishModel=b.dataset.fm; saveCfg(); syncSettingsUI(); });
+$("#tempSlider").oninput=e=>{ cfg.temp=parseFloat(e.target.value); $("#tempVal").textContent=cfg.temp.toFixed(2); saveCfg(); };
+$("#medBellSlider").oninput=e=>{ cfg.medBell=parseFloat(e.target.value); $("#medBellVal").textContent=cfg.medBell.toFixed(2); saveCfg(); };
+$("#medBellSlider").onchange=()=>{ unlockAudio(); gong(1, cfg.medBell); };
+$("#callBellSlider").oninput=e=>{ cfg.callBell=parseFloat(e.target.value); $("#callBellVal").textContent=cfg.callBell.toFixed(2); saveCfg(); };
+$("#callBellSlider").onchange=()=>{ unlockAudio(); gong(1, cfg.callBell); };
+$("#gongSw").onclick=()=>{cfg.gong=!cfg.gong;saveCfg();syncSettingsUI();ensureAudio();if(cfg.gong)gong(1);};
+$("#capSw").onclick=()=>{cfg.caps=!cfg.caps;saveCfg();syncSettingsUI();};
+$("#testVoice").onclick=async()=>{
+  unlockAudio();
+  const probe="स्वागत है। बैठ जाओ।";
+  // direct proxy probe so we can show the EXACT result
+  if(cfg.proxy){
+    toast("Proxy जाँच रहे…");
+    try{
+      const r=await fetch(cfg.proxy,{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({text:probe,voiceId:voiceId(),model:cfg.fishModel,provider:"fish",speed:cfg.speed,temperature:cfg.temp})});
+      if(r.ok){
+        const b=await r.blob();
+        if(b && b.size>500){ const u=URL.createObjectURL(b); sharedAudio.src=u; sharedAudio.play().catch(()=>{}); toast("✓ ओशो आवाज़ चली ("+Math.round(b.size/1024)+" KB)"); return; }
+        toast("Proxy ने खाली ऑडियो दिया ("+b.size+" bytes)"); return;
+      }
+      const detail=await r.text().catch(()=> "");
+      toast("Proxy त्रुटि "+r.status+": "+detail.slice(0,120)); 
+      alert("Proxy error "+r.status+":\n"+detail.slice(0,400));
+      return;
+    }catch(e){ toast("Proxy तक नहीं पहुँचा: "+String(e.message).slice(0,80)); return; }
+  }
+  toast("बन रहा है…"); await speak(probe);
+};
+$("#clearCache").onclick=async()=>{ try{await caches.delete("osho-voice-v3");}catch(e){} toast("कैश साफ़ हुआ"); };
+
+/* prepare (pre-cache) */
+function collectCues(scope){
+  const ids = scope==="all" ? Object.keys(MEDS)
+    : [...new Set(flatSessions(scope).map(s=>s.med))];
+  const set=new Set();
+  // camp intros/bridges
+  if(scope!=="all"){
+    const c=CAMPS[scope]; if(c.intro)set.add(c.intro);
+    c.days.forEach(d=>{ if(d.intro)set.add(d.intro); d.sessions.forEach(s=>{ if(s.bridge)set.add(s.bridge); }); });
+  }
+  ids.forEach(id=>{
+    if(EXPLAIN[id])set.add(EXPLAIN[id]);
+    MEDS[id].stages.forEach(st=>{
+      if(st.cue)set.add(st.cue);
+      (st.mid||[]).forEach(md=>set.add(md.text));
+    });
+  });
+  return [...set];
+}
+function collectChunks(scope){
+  const out=new Set();
+  collectCues(scope).forEach(t=>splitForSpeech(t).forEach(c=>out.add(c)));
+  return [...out];
+}
+$("#prepBtn").onclick=async()=>{
+  if(cfg.mode!=="ai"){ toast("पहले AI आवाज़ चुनो"); return; }
+  if(!cfg.proxy && !cfg.apiKey){ toast("Fish key या proxy URL चाहिए"); return; }
+  const scope=$("#prepScope").value;
+  const cues=collectChunks(scope);
+  const bar=$("#prepBar"); const fill=bar.querySelector("i"); bar.classList.add("on"); fill.style.width="0%";
+  $("#prepBtn").textContent="तैयार हो रहा है…"; $("#prepBtn").disabled=true;
+  let ok=0, fail=0;
+  for(let i=0;i<cues.length;i++){
+    try{ await cachedBlob(cues[i]); ok++; }catch(e){ fail++; }
+    fill.style.width=Math.round(((i+1)/cues.length)*100)+"%";
+  }
+  $("#prepBtn").textContent="आवाज़ तैयार करो"; $("#prepBtn").disabled=false;
+  toast(fail? `${ok} तैयार, ${fail} असफल — key/CORS जाँचो` : `आवाज़ तैयार · ${ok} वाक्य कैश हुए`);
+  setTimeout(()=>bar.classList.remove("on"),1500);
+};
+
+/* warm speechSynthesis voices */
+if("speechSynthesis" in window){ speechSynthesis.onvoiceschanged=()=>{}; speechSynthesis.getVoices(); }
+
+/* ---------- navigation ---------- */
+$$("[data-camp]").forEach(b=>b.onclick=()=>{ unlockAudio(); startDaily(b.dataset.camp==="three"?3:1); });
+(function(){
+  const r=document.getElementById("campReset"); if(!r) return;
+  let armed=null;
+  r.onclick=()=>{
+    if(armed){ clearTimeout(armed); armed=null; r.classList.remove("armed"); resetCamp(); }
+    else { r.classList.add("armed"); toast("फिर से दबाओ — शिविर शुरू से शुरू होगा"); armed=setTimeout(()=>{ armed=null; r.classList.remove("armed"); },4000); }
+  };
+})();
+$$("[data-home]").forEach(b=>b.onclick=()=>show("home"));
+$("#toSettings").onclick=()=>{ syncSettingsUI(); show("settings"); };
+document.addEventListener("click",unlockAudio,{once:true});
+
+/* ---------- boot ---------- */
+buildLib();
+syncSettingsUI();
+if(!cfg.voiceId && !PRESET_VOICE_ID && cfg.mode==="ai"){ cfg.mode="browser"; saveCfg(); }
+
+/* service worker (optional, for offline shell) */
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+
+<style>
+/* orb keyframes */
+@keyframes orbBreath{0%,100%{transform:scale(.9);opacity:.78}50%{transform:scale(1.16);opacity:1}}
+@keyframes orbStill{0%,100%{transform:scale(.94);opacity:.6}50%{transform:scale(1.02);opacity:.78}}
+@keyframes orbHum{0%,100%{transform:scale(.96);opacity:.8}50%{transform:scale(1.08);opacity:1}}
+@keyframes orbPulse{0%,100%{transform:scale(.95);opacity:.82}50%{transform:scale(1.12);opacity:1}}
+@keyframes orbPulseFast{0%,100%{transform:scale(.96);opacity:.8}50%{transform:scale(1.1);opacity:1}}
+@keyframes orbCelebrate{0%{transform:scale(.95) rotate(0)}50%{transform:scale(1.14)}100%{transform:scale(.95) rotate(0)}}
+@keyframes orbGaze{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.04);opacity:1}}
+@keyframes orbShake{0%{transform:translate(0,0) scale(1.04)}20%{transform:translate(-3px,2px) scale(1.06)}40%{transform:translate(3px,-2px) scale(1.02)}60%{transform:translate(-2px,-2px) scale(1.07)}80%{transform:translate(2px,2px) scale(1.03)}100%{transform:translate(0,0) scale(1.04)}}
+</style>
+</body>
+</html>
