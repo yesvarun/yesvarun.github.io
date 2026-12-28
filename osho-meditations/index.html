@@ -11,7 +11,7 @@
   <title>Osho Meditations</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
@@ -100,7 +100,7 @@
   <div id="info">
     <div class="container" style="padding: 16px 24px 40px;">
       <div style="display: flex; align-items: center; padding: 4px 0 16px;">
-        <button class="icon-btn" onclick="closeInfo()" aria-label="Back">
+        <button class="icon-btn" onclick="goBack()" aria-label="Back">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
         </button>
       </div>
@@ -118,7 +118,7 @@
     <div class="player-glow"></div>
     <div class="container" style="display: flex; flex-direction: column; height: 100vh; height: 100dvh; position: relative; padding: 16px 24px 24px;">
       <div style="display: flex; justify-content: space-between; align-items: center;">
-        <button class="icon-btn" onclick="closePlayer()" aria-label="Back">
+        <button class="icon-btn" onclick="goBack()" aria-label="Back">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
         </button>
         <div id="player-title" class="display" style="font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; text-align: center; flex: 1; padding: 0 8px;">—</div>
@@ -473,6 +473,7 @@
       $('#info-content').innerHTML = html;
       $('#info').classList.remove('closing');
       $('#info').classList.add('open');
+      markOverlay();
     }
     function closeInfo() {
       const m = $('#info');
@@ -516,6 +517,7 @@
       setTimeout(() => {
         $('#player').classList.remove('closing');
         $('#player').classList.add('open');
+        markOverlay();
         audio.play().then(startTimer).catch(err => {
           console.error('Play failed:', err);
           showToast('Tap ▶ to begin');
@@ -609,10 +611,43 @@
     document.addEventListener('keydown', (e) => {
       if (e.code === 'Space' && $('#player').classList.contains('open')) { e.preventDefault(); togglePlay(); }
       if (e.key === 'Escape') {
-        if ($('#player').classList.contains('open')) closePlayer();
-        else if ($('#info').classList.contains('open')) closeInfo();
+        if ($('#player').classList.contains('open') || $('#info').classList.contains('open')) goBack();
       }
     });
+
+    // ============================================================
+    //  PHONE BACK BUTTON — closes the open screen, not the whole app
+    // ============================================================
+    function markOverlay() {
+      if (!(history.state && history.state.overlay)) history.pushState({ overlay: true }, '');
+    }
+    function closeTopScreen() {
+      if ($('#player').classList.contains('open')) closePlayer();
+      else if ($('#info').classList.contains('open')) closeInfo();
+    }
+    function goBack() {
+      if (history.state && history.state.overlay) history.back(); else closeTopScreen();
+    }
+    window.addEventListener('popstate', closeTopScreen);
+
+    // ============================================================
+    //  LOCK SCREEN / NOTIFICATION CONTROLS
+    //  Tells Android this is real media, so it keeps playing with the screen off.
+    // ============================================================
+    if ('mediaSession' in navigator) {
+      const ms = navigator.mediaSession;
+      const on = (a, f) => { try { ms.setActionHandler(a, f); } catch (e) {} };
+      on('play', () => { if (audio.paused) togglePlay(); });
+      on('pause', () => { if (!audio.paused) togglePlay(); });
+      audio.addEventListener('playing', () => {
+        if (current) ms.metadata = new MediaMetadata({
+          title: current.name, artist: 'Osho', album: 'Osho Meditations',
+          artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }]
+        });
+        ms.playbackState = 'playing';
+      });
+      audio.addEventListener('pause', () => { ms.playbackState = 'paused'; });
+    }
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
